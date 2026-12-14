@@ -334,7 +334,7 @@ export function AutomationSuiteSection({
               href={AUTOMATION_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-700 dark:bg-[#111726] dark:text-white dark:hover:bg-neutral-800"
+              className="btn-3d-neutral inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-xs font-semibold text-neutral-900 hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-700 dark:bg-[#111726] dark:text-white dark:hover:bg-neutral-800"
             >
               <span>
                 {language === 'hi' ? 'ऑटोमेशन वेब पोर्टल खोलें' : 'Open Automation Portal'}
@@ -351,7 +351,7 @@ export function AutomationSuiteSection({
                     : 'WhatsApp Automation Bot & UPI Reminders'
                 )
               }
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF] whitespace-nowrap dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+              className="btn-3d-blue inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1E40AF] whitespace-nowrap dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
             >
               <span>
                 {language === 'hi' ? 'ऑटोमेशन सेटअप बुक करें' : 'Deploy For My Business'}

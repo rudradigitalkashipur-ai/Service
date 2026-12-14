@@ -16,7 +16,7 @@ const NAV_LINKS: { href: string; en: string; hi: string }[] = [
 export function Navbar({ language, onBookAudit }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-[#F8F9FC]/95 backdrop-blur-md dark:border-neutral-800 dark:bg-[#070A12]/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-2.5 sm:px-6 md:py-3.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:gap-8 md:py-3.5">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#home"

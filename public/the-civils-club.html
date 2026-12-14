@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>The Civils Club | Interactive Demo · Shivay Growth Studio</title>
+<style>
+:root{
+ --brand:#0f172a;
+ --brand-dark:#020617;
+ --dark:#111827;
+ --muted:#52525b;
+ --border:#e4e4e7;
+ --bg:#fafafa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ background:var(--bg);color:var(--dark);
+ padding-bottom:92px;line-height:1.5;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+ background:#fff;position:sticky;top:0;z-index:20;
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ max-width:1160px;margin:auto;padding:12px 18px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.logo{font-size:21px;font-weight:800;color:var(--brand);letter-spacing:-0.02em}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{
+ border:0;padding:10px 15px;border-radius:10px;font-weight:700;font-size:13px;
+ background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ transition:background .15s;white-space:nowrap;
+}
+.btn:hover{background:var(--brand-dark)}
+.btn.outline{background:#fff;color:var(--dark);border:1px solid #d4d4d8}
+.btn.outline:hover{background:#f4f4f5}
+.btn.dark{background:var(--dark);color:#fff}
+.hero{
+ max-width:1124px;margin:20px auto;padding:34px 26px;border-radius:20px;color:#fff;
+ background:linear-gradient(105deg,rgba(17,24,39,0.92),rgba(17,24,39,0.68)),
+ url('./src/assets/images/sector_education_campus_1797234727849.jpg') center/cover no-repeat,
+ linear-gradient(120deg,#0f172a,#020617);
+ min-height:220px;display:flex;align-items:center;
+}
+.hero-inner{max-width:600px}
+.hero h1{font-size:clamp(26px,4.5vw,42px);line-height:1.15;margin-bottom:10px}
+.hero p{color:#e4e4e7;font-size:15px;margin-bottom:18px}
+.container{max-width:1160px;margin:auto;padding:10px 18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 18px}
+.search{
+ flex:1;min-width:240px;padding:13px 15px;border:1px solid var(--border);
+ border-radius:12px;background:#fff;outline:none;font-size:14px;
+}
+.search:focus{border-color:var(--brand)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.cat{
+ flex-shrink:0;border:1px solid var(--border);background:#fff;padding:9px 15px;
+ border-radius:999px;font-size:13px;font-weight:600;color:var(--dark);
+}
+.cat.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+ background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;
+ display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,0.06)}
+.card img{width:100%;height:145px;object-fit:cover;display:block}
+.card-body{padding:15px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.tag{font-size:11px;font-weight:700;color:var(--brand)}
+.card h3{font-size:17px;margin:4px 0}
+.card p{font-size:13px;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #f4f4f5}
+.price{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{
+ border:1px solid var(--border);background:#f4f4f5;color:var(--dark);
+ width:28px;height:28px;border-radius:8px;font-weight:800;
+}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0}
+.hidden{display:none!important}
+.back{background:none;border:0;color:var(--brand);font-weight:700;margin:8px 0 12px;display:inline-flex;align-items:center;gap:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin:10px 0}
+.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;padding:11px 12px;border:1px solid #d4d4d8;border-radius:10px;background:#fff;font-size:14px;
+}
+.line{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f4f4f5;gap:12px}
+.line:last-child{border-bottom:0}
+.cart-float{
+ position:fixed;bottom:14px;left:14px;right:14px;max-width:540px;margin:auto;z-index:30;
+ background:var(--dark);color:#fff;border-radius:14px;padding:13px 16px;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ box-shadow:0 10px 28px rgba(0,0,0,0.28);
+}
+.success-box{
+ background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;
+ border-radius:16px;padding:24px;text-align:center;
+}
+.summary-pre{
+ background:#fff;color:var(--dark);border:1px solid #d1fae5;border-radius:12px;
+ padding:14px;text-align:left;white-space:pre-wrap;font-size:13px;margin:14px 0;
+}
+.toast{
+ position:fixed;top:74px;left:50%;transform:translateX(-50%);
+ background:var(--dark);color:#fff;padding:10px 18px;border-radius:10px;
+ z-index:100;display:none;font-size:13px;font-weight:600;
+}
+footer{
+ background:var(--dark);color:#e4e4e7;margin-top:44px;padding:28px 18px;text-align:center;font-size:13px;line-height:1.8;
+}
+@media(max-width:860px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero{margin:12px;padding:24px 18px}
+}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <div>
+   <div class="logo" id="hdrBrand">The Civils Club</div>
+   <div class="sub" id="hdrSub">UPSC व राज्य PCS · स्मार्ट सिलेबस व एडमिशन</div>
+  </div>
+  <div class="nav-actions">
+   <a class="btn outline" href="./">← Studio</a>
+   <button class="btn outline" type="button" id="langBtn" onclick="toggleLang()">English</button>
+   <button class="btn dark" type="button" onclick="openCart()">🛒 <span id="navCount">0</span></button>
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="hero">
+ <div class="hero-inner">
+  <h1 id="heroTitle">आपका लक्ष्य IAS, हमारी ज़िम्मेदारी सटीक मार्गदर्शन!</h1>
+  <p id="heroDesc">UPSC फ़ाउंडेशन और राज्य PCS बैच की तुलना करें और सीधे मेंटर एडमिशन स्लॉट बुक करें।</p>
+  <button class="btn" type="button" onclick="document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" id="heroCta">अभी देखें और चुनें →</button>
+ </div>
+</section>
+
+<main class="container">
+ <section id="catalogSection">
+  <div class="toolbar">
+   <input class="search" id="searchInput" placeholder="🔍 खोजें (Search items)..." oninput="renderGrid()">
+   <div class="cats" id="catBar"></div>
+  </div>
+  <div class="grid" id="itemGrid"></div>
+ </section>
+
+ <section id="cartSection" class="hidden">
+  <button class="back" type="button" onclick="showCatalog()" id="backCatalogBtn">← वापस मेन्यू / लिस्ट पर जाएं</button>
+  <div class="panel">
+   <h2 style="font-size:20px;margin-bottom:10px" id="cartHeading">आपकी चुनी गई सूची</h2>
+   <div id="cartLines"></div>
+  </div>
+
+  <div class="panel" id="checkoutPanel">
+   <h3 style="font-size:17px;margin-bottom:12px" id="formHeading">ग्राहक विवरण और WhatsApp बुकिंग</h3>
+   <div class="form-grid">
+    <div class="form-group">
+     <label for="custName" id="lblName">आपका नाम *</label>
+     <input id="custName" type="text" placeholder="जैसे: राहुल वर्मा">
+    </div>
+    <div class="form-group">
+     <label for="custPhone" id="lblPhone">10-अंकों का मोबाइल नंबर *</label>
+     <input id="custPhone" type="tel" maxlength="10" placeholder="9876543210">
+    </div>
+   </div>
+   <div class="form-grid">
+    <div class="form-group">
+     <label for="custVariant">Target Exam</label>
+     <select id="custVariant">
+      <option value="UPSC CSE 2027">UPSC CSE 2027</option><option value="UKPSC / UPPCS">UKPSC / UPPCS</option><option value="2-Year College Plan">2-Year College Plan</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label for="custCity" id="lblAddress">पता / शहर (Address or City)</label>
+     <input id="custCity" type="text" placeholder="काशीपुर, उत्तराखंड">
+    </div>
+   </div>
+   <div class="form-group">
+    <label for="custNote" id="lblNote">विशेष निर्देश (Optional Notes)</label>
+    <input id="custNote" type="text" placeholder="कोई ख़ास जानकारी लिखें...">
+   </div>
+   <div id="billSummary" style="margin:14px 0;font-size:15px;font-weight:700"></div>
+   <button class="btn" style="width:100%;padding:14px" type="button" onclick="submitOrder()" id="submitBtn">
+    स्मार्ट एडमिशन बुक करें →
+   </button>
+  </div>
+ </section>
+
+ <section id="successSection" class="hidden">
+  <div class="success-box">
+   <h2 style="font-size:22px;margin-bottom:8px" id="successTitle">🎉 विवरण तैयार है!</h2>
+   <p id="successMsg"></p>
+   <div class="summary-pre" id="successPre"></div>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <a class="btn" id="waLink" href="https://wa.me/919259638078" target="_blank" rel="noopener noreferrer">WhatsApp पर भेजें →</a>
+    <button class="btn dark" type="button" onclick="showCatalog()">वापस होम पर जाएं</button>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="cart-float hidden" id="floatBar">
+ <div>
+  <div style="font-weight:700" id="floatText">0 items</div>
+  <div style="font-size:12px;color:#d4d4d8">The Civils Club</div>
+ </div>
+ <button class="btn" type="button" onclick="openCart()" id="floatBtn">आगे बढ़ें →</button>
+</div>
+
+<footer>
+ <strong>The Civils Club · Live Interactive Demo</strong>
+ <p>Powered by Shivay Growth Studio · Sugar Factory Road, Kashipur · WhatsApp: +91 92596 38078</p>
+ <p style="margin-top:6px"><a href="./" style="color:#93c5fd;text-decoration:underline">← Return to Shivay Growth Studio</a></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STUDIO_WA = '919259638078';
+const META = {"brand":"The Civils Club","brandHi":"द सिविल्स क्लब","subEn":"UPSC & State PCS · Smart Syllabus Explorer & Mentorship","subHi":"UPSC व राज्य PCS · स्मार्ट सिलेबस व एडमिशन","heroEn":"Your Aim Is IAS, Our Mission Is Guidance","heroHi":"आपका लक्ष्य IAS, हमारी ज़िम्मेदारी सटीक मार्गदर्शन!","descEn":"Compare UPSC Foundation and State PCS batches, inspect GS subject modules, and book a smart admission slot.","descHi":"UPSC फ़ाउंडेशन और राज्य PCS बैच की तुलना करें और सीधे मेंटर एडमिशन स्लॉट बुक करें।","actionEn":"Select Module","actionHi":"मॉड्यूल चुनें","ctaEn":"Book Smart Admission →","ctaHi":"स्मार्ट एडमिशन बुक करें →","categories":["All","Foundation","State PCS","Test Series","Free Demo"],"items":[{"id":"cc1","cat":"Foundation","emoji":"⚖️","name":"UPSC Civil Services Foundation","nameHi":"UPSC सिविल सेवा फाउंडेशन","desc":"History, Polity, Economy, Geography, Ethics & CSAT","descHi":"इतिहास, राजव्यवस्था, अर्थव्यवस्था, भूगोल व CSAT","price":75000,"tag":"12-Month Full","img":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020617%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2296%22%20r%3D%2252%22%20fill%3D%22rgba(255%2C255%2C255%2C0.16)%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2256%22%3E%E2%9A%96%EF%B8%8F%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3EUPSC%20Civil%20Services%20Foundation%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"cc2","cat":"State PCS","emoji":"🏛️","name":"State PCS Complete Batch","nameHi":"स्टेट PCS कम्प्लीट बैच","desc":"General Studies + State Special GK + Interview Mock","descHi":"सामान्य अध्ययन + राज्य विशेष GK + मॉक इंटरव्यू","price":55000,"tag":"Full Batch","img":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020617%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2296%22%20r%3D%2252%22%20fill%3D%22rgba(255%2C255%2C255%2C0.16)%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2256%22%3E%F0%9F%8F%9B%EF%B8%8F%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3EState%20PCS%20Complete%20Batch%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"cc3","cat":"Foundation","emoji":"📖","name":"Optional Subject Mentorship","nameHi":"वैकल्पिक विषय मेंटरशिप","desc":"PSIR, History, Geography & Sociology guided batches","descHi":"PSIR, इतिहास, भूगोल व समाजशास्त्र बैच","price":22000,"tag":"Optional","img":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020617%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2296%22%20r%3D%2252%22%20fill%3D%22rgba(255%2C255%2C255%2C0.16)%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2256%22%3E%F0%9F%93%96%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3EOptional%20Subject%20Mentorship%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"cc4","cat":"Test Series","emoji":"📝","name":"Prelims + Mains Test Series (35 Tests)","nameHi":"प्रीलिम्स + मेन्स टेस्ट सीरीज़ (35 टेस्ट)","desc":"Detailed evaluation within 48 hours + mentor debrief","descHi":"48 घंटे में कॉपी जांच व मेंटर फ़ीडबैक","price":6500,"tag":"Test Series","img":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020617%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2296%22%20r%3D%2252%22%20fill%3D%22rgba(255%2C255%2C255%2C0.16)%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2256%22%3E%F0%9F%93%9D%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3EPrelims%20%2B%20Mains%20Test%20Series%20(35%20Tests)%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"cc5","cat":"Free Demo","emoji":"🎙️","name":"Interview & DAF Mock Panel","nameHi":"इंटरव्यू व DAF मॉक पैनल","desc":"Personalized DAF analysis & mock board session","descHi":"DAF विश्लेषण और मॉक इंटरव्यू अभ्यास","price":0,"tag":"Free Merit","img":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020617%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2296%22%20r%3D%2252%22%20fill%3D%22rgba(255%2C255%2C255%2C0.16)%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2256%22%3E%F0%9F%8E%99%EF%B8%8F%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3EInterview%20%20DAF%20Mock%20Panel%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"cc6","cat":"Free Demo","emoji":"🏫","name":"2-Day Smart Library & Demo Pass","nameHi":"2-दिन की स्मार्ट लाइब्रेरी व डेमो पास","desc":"Experience classroom lectures & reading room","descHi":"क्लासरूम और लाइब्रेरी अनुभव करें","price":0,"tag":"Free Pass","img":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23020617%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2296%22%20r%3D%2252%22%20fill%3D%22rgba(255%2C255%2C255%2C0.16)%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22115%22%20text-anchor%3D%22middle%22%20font-size%3D%2256%22%3E%F0%9F%8F%AB%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3E2-Day%20Smart%20Library%20%20Demo%20Pass%3C%2Ftext%3E%3C%2Fsvg%3E"}]};
+
+let lang = 'hi';
+let activeCat = 'All';
+let cart = [];
+
+function toast(msg) {
+ const t = document.getElementById('toast');
+ t.textContent = msg;
+ t.style.display = 'block';
+ clearTimeout(toast._t);
+ toast._t = setTimeout(() => { t.style.display = 'none'; }, 2400);
+}
+
+function toggleLang() {
+ lang = lang === 'hi' ? 'en' : 'hi';
+ document.getElementById('langBtn').textContent = lang === 'hi' ? 'English' : 'हिंदी';
+ document.getElementById('hdrBrand').textContent = lang === 'hi' ? META.brandHi : META.brand;
+ document.getElementById('hdrSub').textContent = lang === 'hi' ? META.subHi : META.subEn;
+ document.getElementById('heroTitle').textContent = lang === 'hi' ? META.heroHi : META.heroEn;
+ document.getElementById('heroDesc').textContent = lang === 'hi' ? META.descHi : META.descEn;
+ document.getElementById('heroCta').textContent = lang === 'hi' ? 'अभी देखें और चुनें →' : 'Explore & Select →';
+ document.getElementById('submitBtn').textContent = lang === 'hi' ? META.ctaHi : META.ctaEn;
+ document.getElementById('cartHeading').textContent = lang === 'hi' ? 'आपकी चुनी गई सूची' : 'Selected Items';
+ document.getElementById('formHeading').textContent = lang === 'hi' ? 'ग्राहक विवरण और WhatsApp बुकिंग' : 'Customer Details & WhatsApp Dispatch';
+ renderCats();
+ renderGrid();
+ if (!document.getElementById('cartSection').classList.contains('hidden')) renderCart();
+}
+
+function renderCats() {
+ document.getElementById('catBar').innerHTML = META.categories.map(c =>
+  '<button class="cat' + (c === activeCat ? ' active' : '') + '" type="button" onclick="setCat(\'' + c + '\')">' + c + '</button>'
+ ).join('');
+}
+
+function setCat(c) {
+ activeCat = c;
+ renderCats();
+ renderGrid();
+}
+
+function renderGrid() {
+ const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+ const list = META.items.filter(item => {
+  const catOk = activeCat === 'All' || item.cat === activeCat;
+  if (!catOk) return false;
+  if (!q) return true;
+  return (item.name + ' ' + item.nameHi + ' ' + item.desc + ' ' + item.descHi + ' ' + item.cat).toLowerCase().includes(q);
+ });
+
+ const grid = document.getElementById('itemGrid');
+ if (!list.length) {
+  grid.innerHTML = '<div class="panel" style="grid-column:1/-1;text-align:center">' + (lang === 'hi' ? 'कोई आइटम नहीं मिला।' : 'No matching items found.') + '</div>';
+  return;
+ }
+
+ grid.innerHTML = list.map(item => {
+  const found = cart.find(c => c.id === item.id);
+  const priceText = item.price > 0 ? '₹' + item.price.toLocaleString('en-IN') : (lang === 'hi' ? 'मुफ़्त / Free' : 'Free / Enquiry');
+  const title = lang === 'hi' ? item.nameHi : item.name;
+  const desc = lang === 'hi' ? item.descHi : item.desc;
+  const ctrl = found
+   ? '<div class="qty"><button type="button" onclick="changeQty(\'' + item.id + '\',-1)">-</button><span>' + found.qty + '</span><button type="button" onclick="changeQty(\'' + item.id + '\',1)">+</button></div>'
+   : '<button class="btn" type="button" onclick="addItem(\'' + item.id + '\')">+ ' + (lang === 'hi' ? META.actionHi : META.actionEn) + '</button>';
+
+  return '<article class="card">' +
+   '<img src="' + item.img + '" alt="' + item.name + '">' +
+   '<div class="card-body">' +
+    '<div><span class="tag">' + item.cat + ' · ' + item.tag + '</span><h3>' + title + '</h3><p>' + desc + '</p></div>' +
+    '<div class="card-foot"><span class="price">' + priceText + '</span>' + ctrl + '</div>' +
+   '</div>' +
+  '</article>';
+ }).join('');
+}
+
+function addItem(id) {
+ const item = META.items.find(x => x.id === id);
+ if (!item) return;
+ const existing = cart.find(c => c.id === id);
+ if (existing) existing.qty += 1;
+ else cart.push({ ...item, qty: 1 });
+ updateSummary();
+ renderGrid();
+ toast((lang === 'hi' ? item.nameHi : item.name) + ' ✓');
+}
+
+function changeQty(id, delta) {
+ const idx = cart.findIndex(c => c.id === id);
+ if (idx === -1) return;
+ cart[idx].qty += delta;
+ if (cart[idx].qty <= 0) cart.splice(idx, 1);
+ updateSummary();
+ renderGrid();
+ if (!document.getElementById('cartSection').classList.contains('hidden')) renderCart();
+}
+
+function updateSummary() {
+ const count = cart.reduce((s, c) => s + c.qty, 0);
+ const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+ document.getElementById('navCount').textContent = count;
+ const floatBar = document.getElementById('floatBar');
+ const catalogVisible = !document.getElementById('catalogSection').classList.contains('hidden');
+ if (count > 0 && catalogVisible) {
+  floatBar.classList.remove('hidden');
+  document.getElementById('floatText').textContent = count + (lang === 'hi' ? ' चयनित' : ' selected') + (total > 0 ? ' · ₹' + total.toLocaleString('en-IN') : '');
+ } else {
+  floatBar.classList.add('hidden');
+ }
+}
+
+function showCatalog() {
+ document.getElementById('hero').classList.remove('hidden');
+ document.getElementById('catalogSection').classList.remove('hidden');
+ document.getElementById('cartSection').classList.add('hidden');
+ document.getElementById('successSection').classList.add('hidden');
+ updateSummary();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCart() {
+ document.getElementById('hero').classList.add('hidden');
+ document.getElementById('catalogSection').classList.add('hidden');
+ document.getElementById('cartSection').classList.remove('hidden');
+ document.getElementById('successSection').classList.add('hidden');
+ updateSummary();
+ renderCart();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCart() {
+ const lines = document.getElementById('cartLines');
+ const panel = document.getElementById('checkoutPanel');
+ if (!cart.length) {
+  lines.innerHTML = '<p style="color:#666;padding:12px 0">' + (lang === 'hi' ? 'अभी कोई आइटम नहीं चुना गया है। ऊपर वापस जाकर कम से कम 1 आइटम चुनें।' : 'No items selected yet. Go back and select at least 1 item.') + '</p>';
+  panel.classList.add('hidden');
+  return;
+ }
+ panel.classList.remove('hidden');
+ const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+ lines.innerHTML = cart.map(c =>
+  '<div class="line">' +
+   '<div><strong>' + (lang === 'hi' ? c.nameHi : c.name) + '</strong><div style="font-size:12px;color:#666">' + (c.price > 0 ? '₹' + c.price.toLocaleString('en-IN') + ' × ' + c.qty : 'Enquiry / Free Slot') + '</div></div>' +
+   '<div class="qty"><button type="button" onclick="changeQty(\'' + c.id + '\',-1)">-</button><span>' + c.qty + '</span><button type="button" onclick="changeQty(\'' + c.id + '\',1)">+</button></div>' +
+  '</div>'
+ ).join('');
+ document.getElementById('billSummary').textContent = (lang === 'hi' ? 'कुल अनुमानित राशि: ' : 'Estimated Total: ') + (total > 0 ? '₹' + total.toLocaleString('en-IN') : (lang === 'hi' ? 'मुफ़्त / कस्टम कोट' : 'Free / Custom Quote'));
+}
+
+function submitOrder() {
+ if (!cart.length) return;
+ const name = document.getElementById('custName').value.trim();
+ const phone = document.getElementById('custPhone').value.trim().replace(/\D/g, '');
+ const variant = document.getElementById('custVariant').value;
+ const city = document.getElementById('custCity').value.trim() || 'Kashipur, Uttarakhand';
+ const note = document.getElementById('custNote').value.trim();
+
+ if (!name) { toast(lang === 'hi' ? 'कृपया अपना नाम लिखें' : 'Please enter your name'); return; }
+ if (!/^[6-9]\d{9}$/.test(phone)) { toast(lang === 'hi' ? 'कृपया सही 10-अंकों का नंबर लिखें' : 'Please enter valid 10-digit phone'); return; }
+
+ const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+ const refId = 'SGS-' + String(Math.floor(1000 + Math.random() * 9000));
+ const lines = cart.map(c => '• ' + (lang === 'hi' ? c.nameHi : c.name) + ' × ' + c.qty + (c.price > 0 ? ' (₹' + (c.price * c.qty).toLocaleString('en-IN') + ')' : '')).join('\n');
+
+ const msg =
+  '*' + META.brand + ' — Enquiry / Order (' + refId + ')*\n\n' +
+  lines + '\n\n' +
+  (total > 0 ? '*Total: ₹' + total.toLocaleString('en-IN') + '*\n' : '') +
+  'Preference: ' + variant + '\n' +
+  'Customer: ' + name + '\n' +
+  'Phone: ' + phone + '\n' +
+  'Location: ' + city +
+  (note ? '\nNote: ' + note : '');
+
+ cart = [];
+ updateSummary();
+ document.getElementById('cartSection').classList.add('hidden');
+ document.getElementById('successSection').classList.remove('hidden');
+ document.getElementById('successMsg').textContent = (lang === 'hi' ? 'आपका संदर्भ नंबर ' : 'Your reference ID is ') + refId + '.';
+ document.getElementById('successPre').textContent = msg;
+ document.getElementById('waLink').href = 'https://wa.me/' + STUDIO_WA + '?text=' + encodeURIComponent(msg);
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderCats();
+renderGrid();
+updateSummary();
+</script>
+</body>
+</html>

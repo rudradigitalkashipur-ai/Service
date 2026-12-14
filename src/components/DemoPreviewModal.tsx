@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Check, ExternalLink, MessageSquare, Minus, Plus, X } from 'lucide-react';
 import { buildWhatsAppUrl, BusinessDemo, Language } from '../data/studioData';
+import { FoodCostaApp } from './FoodCostaApp';
 
 export type ModalPanelView = 'web' | 'whatsapp';
 
@@ -118,7 +119,7 @@ export function DemoPreviewModal({
         </div>
 
         {/* Mode Tabs */}
-        <div className="border-b border-neutral-200 bg-neutral-50 px-5 py-2.5 sm:px-6 dark:border-neutral-800 dark:bg-neutral-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 px-5 py-2.5 sm:px-6 dark:border-neutral-800 dark:bg-neutral-900/60">
           <div className="inline-flex items-center gap-1 rounded-xl bg-neutral-200/70 p-1 dark:bg-neutral-800">
             <button
               type="button"
@@ -144,11 +145,26 @@ export function DemoPreviewModal({
               <span>{language === 'hi' ? 'WhatsApp बॉट फ़्लो' : 'WhatsApp Automation'}</span>
             </button>
           </div>
+
+          {demo.standaloneUrl && (
+            <a
+              href={demo.standaloneUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+            >
+              <span>{language === 'hi' ? 'फुल सिंगल-पेज HTML खोलें' : 'Open Single HTML Page'}</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
 
         {/* Modal Body */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">
           {panel === 'web' ? (
+            demo.id === 13 ? (
+              <FoodCostaApp language={language} />
+            ) : (
             <div>
               <p className="text-sm text-neutral-600 dark:text-neutral-300">
                 {language === 'hi' ? demo.taglineHi : demo.tagline}
@@ -246,6 +262,7 @@ export function DemoPreviewModal({
                 </div>
               )}
             </div>
+            )
           ) : (
             <div className="space-y-4">
               <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">

@@ -384,9 +384,9 @@ export function Studio3DShowcase({
       envTarget = null;
     }
 
-    const isPortrait = aspect < 1;
-    const camera = new THREE.PerspectiveCamera(isPortrait ? 52 : 42, aspect, 0.1, 100);
-    camera.position.set(0, isPortrait ? 5.2 : 4.2, isPortrait ? 10.4 : 7.6);
+    const isMobileOrPortrait = width < 640 || aspect < 1.15;
+    const camera = new THREE.PerspectiveCamera(isMobileOrPortrait ? 54 : 42, aspect, 0.1, 100);
+    camera.position.set(0, isMobileOrPortrait ? 5.8 : 4.2, isMobileOrPortrait ? 11.4 : 7.6);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
@@ -478,18 +478,24 @@ export function Studio3DShowcase({
     }
 
     let transitioning = false;
-    const targetCamPos = new THREE.Vector3(0, isPortrait ? 5.2 : 4.2, isPortrait ? 10.4 : 7.6);
+    const targetCamPos = new THREE.Vector3(
+      0,
+      isMobileOrPortrait ? 5.8 : 4.2,
+      isMobileOrPortrait ? 11.4 : 7.6
+    );
     const targetLookAt = new THREE.Vector3(0, 0.9, 0);
 
     focusCameraRef.current = (id: Studio3DPillar['id']) => {
       const p = STUDIO_3D_PILLARS.find((item) => item.id === id);
       if (!p) return;
-      const curAspect = (container.clientWidth || 360) / (container.clientHeight || 420);
-      const mobileShift = curAspect < 1 ? 1.15 : 0;
-      targetLookAt.set(p.position[0], 0.95, p.position[2]);
+      const curWidth = container.clientWidth || 360;
+      const curHeight = container.clientHeight || 400;
+      const curAspect = curWidth / curHeight;
+      const mobileShift = curWidth < 640 || curAspect < 1.15 ? 1.45 : 0;
+      targetLookAt.set(p.position[0], 0.9, p.position[2]);
       targetCamPos.set(
-        p.position[0] * 0.72 + 0.55,
-        3.2 + mobileShift * 0.5,
+        p.position[0] * 0.72 + 0.5,
+        3.2 + mobileShift * 0.55,
         p.position[2] + 4.4 + mobileShift
       );
       transitioning = true;
@@ -611,10 +617,10 @@ export function Studio3DShowcase({
     const handleResize = () => {
       if (!container || disposed || !renderer) return;
       const w = Math.max(container.clientWidth, 300);
-      const h = Math.max(container.clientHeight, 340);
+      const h = Math.max(container.clientHeight, 360);
       const nextAspect = w / h;
       camera.aspect = nextAspect;
-      camera.fov = nextAspect < 1 ? 52 : 42;
+      camera.fov = w < 640 || nextAspect < 1.15 ? 54 : 42;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       requestRender();
@@ -725,7 +731,11 @@ export function Studio3DShowcase({
         </div>
 
         {/* 3D Canvas Viewport Container (Unobstructed) */}
-        <div className="surface-3d relative mt-5 h-[360px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-slate-100 sm:h-[460px] dark:border-neutral-800 dark:bg-[#090D16]">
+        <div
+          className={`surface-3d relative mt-5 w-full overflow-hidden rounded-2xl border border-neutral-200 bg-slate-100 sm:h-[460px] dark:border-neutral-800 dark:bg-[#090D16] ${
+            webglError || viewMode === 'cards' ? 'min-h-[420px]' : 'h-[400px]'
+          }`}
+        >
           <div
             ref={mountRef}
             className={`h-full w-full touch-none ${
@@ -735,12 +745,12 @@ export function Studio3DShowcase({
 
           {(webglError || viewMode === 'cards') && (
             /* Interactive CSS-3D Isometric Pedestal Stage */
-            <div className="scene-3d-stage flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/60 to-slate-200 px-4 py-12 dark:from-[#090D16] dark:via-[#0F172A] dark:to-[#111827]">
+            <div className="scene-3d-stage flex min-h-[420px] w-full items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/70 to-slate-200 px-4 pt-16 pb-16 sm:h-full sm:py-12 dark:from-[#090D16] dark:via-[#0F172A] dark:to-[#111827]">
               <div
                 className="grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-5"
                 style={{
-                  transform: `rotateX(${exploded ? 12 : 20}deg) rotateY(${
-                    autoOrbit ? -6 : 0
+                  transform: `rotateX(${exploded ? 10 : 16}deg) rotateY(${
+                    autoOrbit ? -4 : 0
                   }deg)`,
                   transformStyle: 'preserve-3d',
                   transition: 'transform 300ms ease-out',
@@ -748,7 +758,7 @@ export function Studio3DShowcase({
               >
                 {STUDIO_3D_PILLARS.map((pillar, idx) => {
                   const isSelected = activeId === pillar.id;
-                  const zOffset = isSelected ? 28 : exploded ? 16 + (idx % 2) * 10 : 4;
+                  const zOffset = isSelected ? 26 : exploded ? 14 + (idx % 2) * 10 : 4;
                   const hex = `#${pillar.accentHex.toString(16).padStart(6, '0')}`;
                   return (
                     <button
@@ -757,16 +767,18 @@ export function Studio3DShowcase({
                       onClick={() => setActiveId(pillar.id)}
                       style={{
                         transform: `translateZ(${zOffset}px)`,
-                        boxShadow: `0 ${isSelected ? 14 : 8}px 0 -2px ${hex}66, 0 18px 28px rgba(0,0,0,0.35)`,
+                        boxShadow: `0 ${isSelected ? 12 : 7}px 0 -2px ${hex}66, 0 16px 26px rgba(15,23,42,0.24)`,
                       }}
                       className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-200 ${
+                        idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+                      } ${
                         isSelected
                           ? 'border-[#1D4ED8] bg-white text-neutral-950 dark:border-[#60A5FA] dark:bg-[#17223B] dark:text-white'
-                          : 'border-neutral-300 bg-white/90 text-neutral-800 dark:border-neutral-700 dark:bg-[#111726]/95 dark:text-neutral-200'
+                          : 'border-neutral-300 bg-white/95 text-neutral-800 dark:border-neutral-700 dark:bg-[#111726]/95 dark:text-neutral-200'
                       }`}
                     >
                       <span
-                        className="mb-2 block h-2.5 w-8 rounded-full"
+                        className="mb-2 block h-2 w-8 rounded-full"
                         style={{ backgroundColor: hex }}
                       />
                       <span className="font-tabular text-[11px] font-semibold opacity-75">

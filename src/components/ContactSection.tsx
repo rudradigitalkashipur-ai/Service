@@ -367,7 +367,7 @@ export function ContactSection({
 
               <button
                 type="submit"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+                className="btn-3d-blue inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -443,11 +443,11 @@ export function ContactSection({
                         ? 'WhatsApp बिज़नेस व डायरेक्ट कॉल'
                         : 'WhatsApp Business & Direct Call'}
                     </dt>
-                    <dd className="font-tabular mt-0.5 font-semibold text-neutral-950 dark:text-white">
+                    <dd className="font-tabular mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-neutral-950 dark:text-white">
                       <a href={`tel:+${WHATSAPP_BUSINESS}`} className="hover:underline">
                         {STUDIO_PHONE_DISPLAY}
                       </a>
-                      <span className="mx-2 text-neutral-400">·</span>
+                      <span className="text-neutral-400" aria-hidden="true">·</span>
                       <a href={`tel:+${WHATSAPP_PERSONAL}`} className="hover:underline">
                         {STUDIO_PHONE_ALT}
                       </a>

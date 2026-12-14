@@ -261,13 +261,29 @@ export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
                         <button
                           type="button"
                           onClick={() => onSelectDemo(demo)}
-                          className="mt-3 inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+                          className="btn-3d-blue mt-3 inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
                         >
                           <span>
                             {language === 'hi' ? 'लाइव डेमो चलाएं' : 'Launch Interactive Demo'}
                           </span>
                           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                         </button>
+
+                        {demo.standaloneUrl && (
+                          <a
+                            href={demo.standaloneUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-3d-neutral mt-2.5 inline-flex min-h-[40px] w-full items-center justify-between rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-900 hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                          >
+                            <span>
+                              {language === 'hi'
+                                ? 'सिंगल HTML पेज खोलें'
+                                : 'Open Single HTML Page'}
+                            </span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>

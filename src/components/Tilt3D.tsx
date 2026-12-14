@@ -7,9 +7,8 @@ interface Tilt3DProps {
 }
 
 export function Tilt3D({ children, className = '', maxTilt = 5 }: Tilt3DProps) {
-  const [transform, setTransform] = useState(
-    'perspective(1100px) rotateX(0.6deg) rotateY(0deg) translateZ(0px)'
-  );
+  const restingTransform = 'perspective(1100px) rotateX(1.2deg) rotateY(0deg) translateZ(0px)';
+  const [transform, setTransform] = useState(restingTransform);
   const [isPressed, setIsPressed] = useState(false);
 
   function computeTilt(clientX: number, clientY: number, el: HTMLDivElement, boost = 1) {
@@ -40,7 +39,7 @@ export function Tilt3D({ children, className = '', maxTilt = 5 }: Tilt3DProps) {
 
   function resetTilt() {
     setIsPressed(false);
-    setTransform('perspective(1100px) rotateX(0.6deg) rotateY(0deg) translateZ(0px)');
+    setTransform(restingTransform);
   }
 
   return (
@@ -50,7 +49,7 @@ export function Tilt3D({ children, className = '', maxTilt = 5 }: Tilt3DProps) {
       onPointerUp={resetTilt}
       onPointerCancel={resetTilt}
       onPointerLeave={resetTilt}
-      style={{ transform, transformStyle: 'preserve-3d' }}
+      style={{ transform, transformStyle: 'preserve-3d', transformOrigin: 'center center' }}
       className={`transition-transform duration-200 ease-out will-change-transform [&>*]:surface-3d ${className}`}
     >
       {children}

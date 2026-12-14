@@ -99,7 +99,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-[#0F172A] transition-colors duration-200 dark:bg-[#070A12] dark:text-[#F8FAFC]">
+    <div className="min-h-screen overflow-x-clip bg-[#F8F9FC] text-[#0F172A] transition-colors duration-200 dark:bg-[#070A12] dark:text-[#F8FAFC]">
       <Navbar language={language} onBookAudit={scrollToContact} />
 
       <main>

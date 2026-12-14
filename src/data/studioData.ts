@@ -178,6 +178,7 @@ export interface BusinessDemo {
   whatsappGreeting: string;
   whatsappGreetingHi: string;
   whatsappQuickReplies: { en: string; hi: string }[];
+  standaloneUrl?: string;
   items: DemoItem[];
 }
 
@@ -207,6 +208,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '0% Aggregator Commission',
     outcomeHi: '0% कमीशन सीधे ऑर्डर',
     imageSrc: STUDIO_IMAGES.food,
+    standaloneUrl: './weekend-kitchen.html',
     whatsappGreeting:
       'Namaste! Welcome to Weekend Kitchen Kashipur. Select any dish or tiffin combo below to send your order directly to our kitchen.',
     whatsappGreetingHi:
@@ -247,6 +249,53 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     ],
   },
   {
+    id: 13,
+    category: 'food',
+    categoryLabel: 'Multi-Restaurant Delivery',
+    categoryLabelHi: 'मल्टी-रेस्टोरेंट डिलीवरी',
+    name: 'FoodCosta',
+    nameHi: 'फ़ूडकोस्टा (FoodCosta)',
+    location: 'Kashipur, Uttarakhand',
+    locationHi: 'काशीपुर, उत्तराखंड',
+    tagline: 'Hyper-local 5-restaurant delivery hub with live menu cart and direct rider dispatch.',
+    taglineHi: 'काशीपुर के 5 टॉप रेस्टोरेंट से ताज़ा खाना झटपट ऑर्डर करने का 0% कमीशन लोकल प्लैटफ़ॉर्म।',
+    desc: 'Multi-outlet food ordering web app uniting North Indian, Pizza, Chinese & Bakery kitchens with instant delivery/pickup checkout.',
+    descHi: 'नॉर्थ इंडियन, पिज़्ज़ा, चाइनीज़ और बेकरी आउटलेट्स के लाइव मेन्यू कार्ट व सीधी WhatsApp डिलीवरी डिस्पैच।',
+    outcome: '5 Local Kitchens Unified',
+    outcomeHi: '5 लोकल किचन एक साथ लाइव',
+    imageSrc: './assets/aistudio/Screenshot_2026-12-14-16-39-07-267_com.google.android.apps.maps-edit_1c1e46ab.jpg',
+    standaloneUrl: './foodcosta.html',
+    whatsappGreeting:
+      'Welcome to FoodCosta Kashipur! Pick dishes from Shivay Kitchen, Pizza Palace, or China Town for fast delivery.',
+    whatsappGreetingHi:
+      'FoodCosta काशीपुर में आपका स्वागत है! अपने पसंदीदा रेस्टोरेंट से गरमा-गरम खाना ऑर्डर करें।',
+    whatsappQuickReplies: [
+      { en: 'Paneer Butter Masala + Naan', hi: 'पनीर बटर मसाला + नान' },
+      { en: 'Farmhouse Pizza Combo', hi: 'फ़ार्महाउस पिज़्ज़ा कॉम्बो' },
+      { en: 'Veg Chowmein & Manchurian', hi: 'वेज चाउमीन व मंचूरियन' },
+    ],
+    items: [
+      {
+        id: 'fc-1',
+        title: 'Shivay Kitchen · Paneer Deluxe Platter',
+        titleHi: 'शिवाय किचन · पनीर डीलक्स प्लैटर',
+        subtitle: 'Paneer Butter Masala, Dal Makhani & 2 Butter Naan',
+        subtitleHi: 'पनीर बटर मसाला, दाल मखनी व 2 बटर नान',
+        priceLabel: '₹249',
+        numericPrice: 249,
+      },
+      {
+        id: 'fc-2',
+        title: 'Pizza Palace · Twin Meal Box',
+        titleHi: 'पिज़्ज़ा पैलेस · ट्विन मील बॉक्स',
+        subtitle: 'Medium Farmhouse Pizza, Garlic Bread & Cold Beverage',
+        subtitleHi: 'मीडियम फ़ार्महाउस पिज़्ज़ा, गार्लिक ब्रेड व ड्रिंक',
+        priceLabel: '₹349',
+        numericPrice: 349,
+      },
+    ],
+  },
+  {
     id: 2,
     category: 'food',
     categoryLabel: 'Heritage Dining',
@@ -262,6 +311,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '+140% Table Enquiries in 90 Days',
     outcomeHi: '90 दिनों में +140% टेबल बुकिंग',
     imageSrc: STUDIO_IMAGES.food,
+    standaloneUrl: './shivay-since-1964.html',
     whatsappGreeting:
       'Welcome to Shivay Since 1964. Would you like to reserve a family dining table or request our banquet menu?',
     whatsappGreetingHi:
@@ -316,6 +366,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '3x Faster Repeat Neighbourhood Orders',
     outcomeHi: '3 गुना तेज़ रिपीट कस्टमर ऑर्डर',
     imageSrc: STUDIO_IMAGES.food,
+    standaloneUrl: './prakash-mart.html',
     whatsappGreeting:
       'Namaste from Prakash Mart! Pick your monthly ration pack or fresh daily stock for same-day local delivery.',
     whatsappGreetingHi:
@@ -371,6 +422,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '+65% High-Intent Showroom Visits',
     outcomeHi: 'शोरूम विज़िट में +65% बढ़त',
     imageSrc: STUDIO_IMAGES.fashion,
+    standaloneUrl: './rajendra-saree.html',
     whatsappGreeting:
       'Namaste! Welcome to Rajendra Saree Emporium. Share the collection code you liked or book a family bridal trial.',
     whatsappGreetingHi:
@@ -425,6 +477,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '100% Structured Fitting Calendar',
     outcomeHi: 'ऑटोमेटेड फिटिंग अपॉइंटमेंट कैलेंडर',
     imageSrc: STUDIO_IMAGES.fashion,
+    standaloneUrl: './aanchal-boutique.html',
     whatsappGreeting:
       'Hello from Aanchal Designer Boutique! Select a bridal customization service or reserve a 1-on-1 measurement slot.',
     whatsappGreetingHi:
@@ -471,6 +524,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '2.8x Student Demo Registrations',
     outcomeHi: 'डेमो क्लास रजिस्ट्रेशन में 2.8 गुना बढ़त',
     imageSrc: STUDIO_IMAGES.education,
+    standaloneUrl: './diksha-classes.html',
     whatsappGreeting:
       'Namaste from Diksha Classes & Nalanda IAS! Choose your target batch below to receive fees and a free demo pass.',
     whatsappGreetingHi:
@@ -524,6 +578,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     descHi: 'किराना, क्लिनिक, कोचिंग व रिटेल के लिए — लीड कैप्चर, UPI पेमेंट रिमाइंडर और कस्टमर खाता ट्रैकिंग।',
     outcome: '14+ Hours Saved Every Week',
     outcomeHi: 'हर हफ्ते 14+ घंटे समय की बचत',
+    standaloneUrl: './vyaparwa-crm.html',
     whatsappGreeting:
       'VyaparWA Bot Active: Choose a workflow below to test instant catalogue replies, appointment slots, or UPI payment reminders.',
     whatsappGreetingHi:
@@ -575,6 +630,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     descHi: 'मरीजों के भरोसे के लिए डॉक्टर की योग्यता, ट्रीटमेंट जानकारी और आसान अपॉइंटमेंट स्लॉट बुकिंग।',
     outcome: '3.2x Direct Appointment Calls',
     outcomeHi: 'क्लिनिक अपॉइंटमेंट में 3.2 गुना बढ़त',
+    standaloneUrl: './smilecare-dental.html',
     whatsappGreeting:
       'Welcome to SmileCare Dental Clinic. Select a treatment or morning/evening slot to confirm your visit.',
     whatsappGreetingHi:
@@ -620,6 +676,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     descHi: 'भारतीय बेकरी और कन्फ़ेक्शनरी के लिए — केक फ़्लेवर, वज़न, नाम, बुके, एडवांस पेमेंट और पिकअप टाइम का पूरा ऑटोमेशन।',
     outcome: '100% Error-Free Custom Cake Orders',
     outcomeHi: '100% सटीक कस्टम केक व पार्टी ऑर्डर',
+    standaloneUrl: './partypilot-bakers.html',
     whatsappGreeting:
       'Namaste from Devidass Confectionery & Bakers, Kashipur! Customize your birthday cake, flower bouquet, or party pack below.',
     whatsappGreetingHi:
@@ -674,6 +731,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: 'Daily Morning Repeat Orders',
     outcomeHi: 'रोज़ाना सुबह के नियमित ऑर्डर',
     imageSrc: STUDIO_IMAGES.food,
+    standaloneUrl: './kashipur-vegetable-hub.html',
     whatsappGreeting:
       'Namaste from Kashipur Vegetable Hub! Pick fresh morning mandi stock with 250g/500g/1kg packs for doorstep delivery.',
     whatsappGreetingHi:
@@ -729,6 +787,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '100% Automated Kitchen & Billing',
     outcomeHi: '100% ऑटोमेटेड किचन व बिलिंग',
     imageSrc: STUDIO_IMAGES.food,
+    standaloneUrl: './tiwari-ji-tiffin.html',
     whatsappGreeting:
       'Namaste from Tiwari Ji Tiffin! View today’s home-style thali, pause a meal, or renew your monthly tiffin plan.',
     whatsappGreetingHi:
@@ -775,6 +834,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '₹499+ Higher Average Basket Size',
     outcomeHi: 'ऑर्डर वैल्यू में +40% बढ़त',
     imageSrc: STUDIO_IMAGES.food,
+    standaloneUrl: './xyz-basket.html',
     whatsappGreeting:
       'Welcome to XYZ Basket! Orders above ₹499 qualify for FREE home delivery across Kashipur.',
     whatsappGreetingHi:
@@ -806,52 +866,6 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     ],
   },
   {
-    id: 13,
-    category: 'food',
-    categoryLabel: 'Multi-Restaurant Delivery',
-    categoryLabelHi: 'मल्टी-रेस्टोरेंट डिलीवरी',
-    name: 'FoodCosta',
-    nameHi: 'फ़ूडकोस्टा (FoodCosta)',
-    location: 'Kashipur, Uttarakhand',
-    locationHi: 'काशीपुर, उत्तराखंड',
-    tagline: 'Hyper-local 5-restaurant delivery hub with live menu cart and direct rider dispatch.',
-    taglineHi: 'काशीपुर के 5 टॉप रेस्टोरेंट से ताज़ा खाना झटपट ऑर्डर करने का 0% कमीशन लोकल प्लैटफ़ॉर्म।',
-    desc: 'Multi-outlet food ordering web app uniting North Indian, Pizza, Chinese & Bakery kitchens with instant delivery/pickup checkout.',
-    descHi: 'नॉर्थ इंडियन, पिज़्ज़ा, चाइनीज़ और बेकरी आउटलेट्स के लाइव मेन्यू कार्ट व सीधी WhatsApp डिलीवरी डिस्पैच।',
-    outcome: '5 Local Kitchens Unified',
-    outcomeHi: '5 लोकल किचन एक साथ लाइव',
-    imageSrc: STUDIO_IMAGES.food,
-    whatsappGreeting:
-      'Welcome to FoodCosta Kashipur! Pick dishes from Shivay Kitchen, Pizza Palace, or China Town for fast delivery.',
-    whatsappGreetingHi:
-      'FoodCosta काशीपुर में आपका स्वागत है! अपने पसंदीदा रेस्टोरेंट से गरमा-गरम खाना ऑर्डर करें।',
-    whatsappQuickReplies: [
-      { en: 'Paneer Butter Masala + Naan', hi: 'पनीर बटर मसाला + नान' },
-      { en: 'Farmhouse Pizza Combo', hi: 'फ़ार्महाउस पिज़्ज़ा कॉम्बो' },
-      { en: 'Veg Chowmein & Manchurian', hi: 'वेज चाउमीन व मंचूरियन' },
-    ],
-    items: [
-      {
-        id: 'fc-1',
-        title: 'Shivay Kitchen · Paneer Deluxe Platter',
-        titleHi: 'शिवाय किचन · पनीर डीलक्स प्लैटर',
-        subtitle: 'Paneer Butter Masala, Dal Makhani & 2 Butter Naan',
-        subtitleHi: 'पनीर बटर मसाला, दाल मखनी व 2 बटर नान',
-        priceLabel: '₹249',
-        numericPrice: 249,
-      },
-      {
-        id: 'fc-2',
-        title: 'Pizza Palace · Twin Meal Box',
-        titleHi: 'पिज़्ज़ा पैलेस · ट्विन मील बॉक्स',
-        subtitle: 'Medium Farmhouse Pizza, Garlic Bread & Cold Beverage',
-        subtitleHi: 'मीडियम फ़ार्महाउस पिज़्ज़ा, गार्लिक ब्रेड व ड्रिंक',
-        priceLabel: '₹349',
-        numericPrice: 349,
-      },
-    ],
-  },
-  {
     id: 14,
     category: 'fashion',
     categoryLabel: 'Fashion & Lifestyle Store',
@@ -867,6 +881,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: 'Instagram-to-Store Conversion',
     outcomeHi: 'इंस्टाग्राम रील्स से सीधे ऑर्डर',
     imageSrc: STUDIO_IMAGES.fashion,
+    standaloneUrl: './new-look-fashion.html',
     whatsappGreeting:
       'Welcome to NEW LOOK Fashion! Browse our Trending Co-ords, Ethnic Sets & Men’s Casuals with size hold on WhatsApp.',
     whatsappGreetingHi:
@@ -913,6 +928,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '24×7 Automated Student Guidance',
     outcomeHi: '24×7 ऑटोमेटेड छात्र काउंसलिंग',
     imageSrc: STUDIO_IMAGES.education,
+    standaloneUrl: './nalanda-ias.html',
     whatsappGreeting:
       'Namaskar from Nalanda IAS! Ask about UPSC Prelims, Mains Answer Writing, or Scholarship Test slots.',
     whatsappGreetingHi:
@@ -957,6 +973,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: '6 Career Tracks · Free Counselling',
     outcomeHi: '6 करियर ट्रैक · फ्री काउंसलिंग',
     imageSrc: STUDIO_IMAGES.education,
+    standaloneUrl: './disha-education.html',
     whatsappGreeting:
       'Namaste from Disha Education! Book a free career roadmap call for Class 6–12, Govt Exams, or Skill Courses.',
     whatsappGreetingHi:
@@ -1002,6 +1019,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: 'Paperless Online Admissions',
     outcomeHi: 'ऑनलाइन एडमिशन व फ़ीस स्पष्टता',
     imageSrc: STUDIO_IMAGES.education,
+    standaloneUrl: './bhuvika-institute.html',
     whatsappGreeting:
       'Welcome to Bhuvika Institute! Explore our Foundation, Competitive & Computer Certification courses.',
     whatsappGreetingHi:
@@ -1048,6 +1066,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: 'High-Intent Aspirant Conversion',
     outcomeHi: 'सीरियस छात्रों की सीधी बुकिंग',
     imageSrc: STUDIO_IMAGES.education,
+    standaloneUrl: './the-civils-club.html',
     whatsappGreeting:
       'Welcome to The Civils Club! Compare UPSC Foundation & State PCS batches or download the syllabus.',
     whatsappGreetingHi:
@@ -1094,6 +1113,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     outcome: 'Pan-India Digital Course Sales',
     outcomeHi: 'पूरे भारत में ऑनलाइन कोर्स सेल',
     imageSrc: STUDIO_IMAGES.education,
+    standaloneUrl: './gyanpath-online.html',
     whatsappGreeting:
       'GyanPath Online: Reply with a subject name to unlock 3 free demo lectures & PDF notes!',
     whatsappGreetingHi:

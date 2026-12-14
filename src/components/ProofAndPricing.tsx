@@ -162,10 +162,10 @@ export function ProofAndPricing({ language, onSelectPlan }: ProofAndPricingProps
                   <button
                     type="button"
                     onClick={() => onSelectPlan(plan)}
-                    className={`mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                    className={`mt-8 inline-flex min-h-[46px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap ${
                       plan.recommended
-                        ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]'
-                        : 'border border-neutral-300 bg-neutral-50 text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800'
+                        ? 'btn-3d-blue bg-[#1D4ED8] text-white hover:bg-[#1E40AF] dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]'
+                        : 'btn-3d-neutral border border-neutral-300 bg-neutral-50 text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800'
                     }`}
                   >
                     {language === 'hi' ? plan.ctaHi : plan.ctaEn}

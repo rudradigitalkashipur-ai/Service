@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff6b00">
+<title>FoodCosta | Food Delivery · Kashipur</title>
+<style>
+:root{
+ --orange:#ff6b00;
+ --orange-dark:#e05a00;
+ --dark:#171717;
+ --light:#fff8f2;
+ --muted:#666666;
+ --green:#159447;
+ --border:#eaeaea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ background:#fafafa;color:var(--dark);
+ padding-bottom:92px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+ background:white;position:sticky;top:0;z-index:20;
+ box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.nav{
+ max-width:1200px;margin:auto;padding:12px 18px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;
+}
+.logo{font-size:24px;font-weight:900;color:var(--orange);letter-spacing:-0.02em}
+.logo span{color:var(--dark)}
+.location{font-size:12px;color:var(--muted);margin-top:3px}
+.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{
+ border:0;padding:10px 15px;border-radius:10px;
+ font-weight:700;background:var(--orange);color:white;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ transition:background .15s,transform .1s;
+ white-space:nowrap;
+}
+.btn:hover{background:var(--orange-dark)}
+.btn:active{transform:translateY(1px)}
+.btn.dark{background:var(--dark)}
+.btn.dark:hover{background:#2a2a2a}
+.btn.light{background:#fff0e5;color:var(--orange)}
+.btn.light:hover{background:#ffe4d1}
+.btn.outline{background:white;color:var(--dark);border:1px solid #ddd}
+.btn.outline:hover{background:#f5f5f5}
+.hero{
+ max-width:1160px;margin:20px auto;padding:34px 26px;
+ border-radius:22px;color:white;
+ background:linear-gradient(100deg,rgba(23,19,17,0.92),rgba(23,19,17,0.68)),
+ url('./src/assets/images/sector_food_dining_1797234727955.jpg') center/cover no-repeat,
+ linear-gradient(120deg,#2a180d,#171717);
+ min-height:240px;display:flex;align-items:center;
+}
+.hero-content{max-width:560px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin-bottom:12px}
+.hero p{line-height:1.6;color:#efefef;margin-bottom:18px;font-size:15px}
+.hero strong{color:#ffb36e}
+.container{max-width:1160px;margin:auto;padding:12px 18px}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:22px 0 14px;gap:12px;
+}
+.section-title h2{font-size:22px}
+.section-title h3{font-size:17px}
+.muted{color:var(--muted);font-size:13px}
+.search{
+ width:100%;padding:14px 16px;border:1px solid var(--border);
+ border-radius:12px;background:white;outline:none;
+ font-size:14px;
+}
+.search:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,0.12)}
+.categories{
+ display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px;
+ scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.cat{
+ flex-shrink:0;border:1px solid var(--border);
+ background:white;padding:10px 16px;border-radius:25px;
+ font-size:13px;font-weight:600;color:var(--dark);
+ transition:all .15s;
+}
+.cat:hover{border-color:#ffd0b0}
+.cat.active{background:var(--orange);color:white;border-color:var(--orange)}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;overflow:hidden;
+ transition:.2s;cursor:pointer;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,0.06)}
+.card img{width:100%;height:175px;object-fit:cover;background:#fff4eb}
+.card-body{padding:15px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-size:18px;margin-bottom:4px}
+.card-info{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:12px;color:var(--muted);margin:10px 0 2px;
+}
+.rating{color:#138c48;font-weight:700}
+.food-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.food-card{
+ background:white;border:1px solid var(--border);
+ border-radius:14px;padding:12px;display:flex;gap:12px;align-items:flex-start;
+}
+.food-card img{
+ width:98px;height:98px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#fff4eb;
+}
+.food-details{flex:1;min-width:0}
+.food-details h4{font-size:15px;margin:5px 0 3px;line-height:1.3}
+.food-details p{font-size:12px;color:var(--muted);line-height:1.4}
+.food-bottom{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-top:10px;gap:6px;
+}
+.price{font-weight:800;font-size:15px}
+.add{
+ border:1px solid var(--orange);color:var(--orange);
+ background:white;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;
+}
+.add:hover{background:var(--orange);color:white}
+.badge{
+ display:inline-flex;align-items:center;gap:4px;
+ background:#e8f8ee;color:var(--green);
+ font-size:10px;font-weight:700;padding:3px 7px;border-radius:5px;
+}
+.badge.nonveg{background:#fdecec;color:#b91c1c}
+.panel{
+ background:white;padding:18px;border:1px solid var(--border);
+ border-radius:16px;margin:15px 0;
+}
+.hidden{display:none!important}
+.back{
+ background:none;border:0;color:var(--orange);
+ font-weight:700;margin:10px 0 14px;display:inline-flex;align-items:center;gap:6px;
+}
+.cart-float{
+ position:fixed;bottom:14px;left:14px;right:14px;
+ max-width:520px;margin:auto;z-index:30;
+ background:var(--dark);color:white;border-radius:14px;
+ padding:14px 18px;display:flex;
+ justify-content:space-between;align-items:center;
+ box-shadow:0 10px 28px rgba(0,0,0,0.28);
+}
+.cart-float button{
+ background:var(--orange);border:0;color:white;
+ padding:10px 16px;border-radius:9px;font-weight:700;white-space:nowrap;
+}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{
+ border:0;background:#fff0e5;color:var(--orange);
+ width:28px;height:28px;border-radius:7px;font-weight:800;
+}
+.cart-line{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:12px 0;border-bottom:1px solid var(--border);
+}
+.cart-line:last-child{border-bottom:0}
+.form-group{margin:12px 0}
+.form-group label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;padding:12px;border:1px solid #ddd;
+ border-radius:10px;background:white;font-size:14px;
+}
+.form-group input:focus,.form-group textarea:focus{
+ outline:none;border-color:var(--orange);
+}
+.form-group textarea{min-height:75px;resize:vertical}
+.choice{display:flex;gap:10px;margin:10px 0}
+.choice label{
+ flex:1;background:#fff7f0;padding:12px;border-radius:10px;
+ border:1px solid #f1e0d4;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px;
+}
+.total-row{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.grand{font-size:19px;font-weight:800;border-top:1px solid #ddd;padding-top:12px;margin-top:6px}
+.notice-banner{
+ background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;
+ padding:12px 14px;border-radius:12px;margin:12px 0;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+ font-size:13px;
+}
+.success-card{
+ background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;
+ border-radius:16px;padding:24px;text-align:center;
+}
+.success-card h2{margin-bottom:8px;font-size:22px}
+.success-card p{font-size:14px;line-height:1.6;margin-bottom:14px}
+.order-summary-box{
+ background:white;color:#171717;border:1px solid #d1fae5;
+ border-radius:12px;padding:14px;text-align:left;
+ font-size:13px;white-space:pre-wrap;margin:14px 0;
+}
+footer{
+ background:#171717;color:white;margin-top:50px;
+ padding:28px 20px;text-align:center;line-height:1.8;
+}
+footer p{font-size:13px;color:#bbb}
+.toast{
+ position:fixed;top:76px;left:50%;transform:translateX(-50%);
+ background:#171717;color:white;padding:11px 18px;
+ border-radius:10px;z-index:100;display:none;font-size:13px;font-weight:600;
+ box-shadow:0 8px 20px rgba(0,0,0,0.22);
+}
+.empty-state{
+ text-align:center;padding:38px 20px;color:var(--muted);
+}
+@media(max-width:860px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .food-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{margin:12px;border-radius:16px;padding:26px 20px}
+}
+@media(max-width:540px){
+ .grid{grid-template-columns:1fr}
+ .food-grid{grid-template-columns:1fr}
+ .card img{height:155px}
+ .nav{padding:11px 14px}
+ .logo{font-size:21px}
+ .food-card img{width:88px;height:88px}
+ .choice{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <div>
+   <div class="logo">Food<span>Costa</span> 🍔</div>
+   <div class="location">📍 Kashipur, Uttarakhand · 0% Commission Local Delivery</div>
+  </div>
+  <div class="nav-actions">
+   <a class="btn outline" href="./">← Studio</a>
+   <button class="btn light" type="button" onclick="showRestaurants()">Home</button>
+   <button class="btn dark" type="button" onclick="showCart()">🛒 <span id="navCount">0</span></button>
+  </div>
+ </div>
+</header>
+
+<div class="hero" id="hero">
+ <div class="hero-content">
+  <h1>भूख लगी है? <strong>FoodCosta</strong> है ना!</h1>
+  <p>अपने शहर के बेहतरीन रेस्टोरेंट से स्वादिष्ट खाना ऑर्डर करें। ताज़ा खाना, झटपट WhatsApp ऑर्डर!</p>
+  <button class="btn" type="button" onclick="document.getElementById('restaurantSection').scrollIntoView({behavior:'smooth'})">Order Now →</button>
+ </div>
+</div>
+
+<main class="container">
+
+<section id="restaurantSection">
+ <div class="section-title">
+  <h2>🍽️ Restaurants</h2>
+  <span class="muted">Explore &amp; Order</span>
+ </div>
+ <input class="search" id="search" placeholder="🔍 Restaurant या food खोजें..." oninput="renderRestaurants()">
+ <div class="section-title"><h3>Categories</h3></div>
+ <div class="categories" id="categories">
+  <button class="cat active" type="button" onclick="setCategory('All',this)">All</button>
+  <button class="cat" type="button" onclick="setCategory('Indian',this)">🍛 Indian</button>
+  <button class="cat" type="button" onclick="setCategory('Pizza',this)">🍕 Pizza</button>
+  <button class="cat" type="button" onclick="setCategory('Burger',this)">🍔 Burger</button>
+  <button class="cat" type="button" onclick="setCategory('Chinese',this)">🥡 Chinese</button>
+  <button class="cat" type="button" onclick="setCategory('Dessert',this)">🍰 Dessert</button>
+ </div>
+ <div class="grid" id="restaurantGrid"></div>
+</section>
+
+<section id="menuSection" class="hidden">
+ <button class="back" type="button" onclick="showRestaurants()">← Back to Restaurants</button>
+ <div id="restaurantBanner" class="panel"></div>
+ <div id="switchPrompt" class="notice-banner hidden"></div>
+ <div class="section-title">
+  <h3>📋 Full Menu</h3>
+  <span class="muted" id="menuCountLabel"></span>
+ </div>
+ <div class="food-grid" id="foodGrid"></div>
+</section>
+
+<section id="cartSection" class="hidden">
+ <button class="back" type="button" onclick="showRestaurants()">← Add More Items</button>
+ <div class="section-title">
+  <h2>🛒 Your Cart</h2>
+  <button class="btn outline" type="button" onclick="clearCart()">Clear Cart</button>
+ </div>
+ <div class="panel" id="cartItems"></div>
+ <div class="panel" id="cartFooter"></div>
+</section>
+
+<section id="checkoutSection" class="hidden">
+ <button class="back" type="button" onclick="showCart()">← Back to Cart</button>
+ <div class="section-title">
+  <h2>📦 Checkout &amp; WhatsApp Order</h2>
+ </div>
+ <div class="panel">
+  <div class="form-group">
+   <label>Order Type</label>
+   <div class="choice">
+    <label><input type="radio" name="orderType" value="Delivery" checked onchange="updateCheckout()"> 🛵 Home Delivery (+₹30)</label>
+    <label><input type="radio" name="orderType" value="Pickup" onchange="updateCheckout()"> 🏪 Self Pickup (₹0 Fee)</label>
+   </div>
+  </div>
+  <div class="form-group">
+   <label for="custName">आपका नाम (Customer Name) *</label>
+   <input id="custName" type="text" placeholder="जैसे: रोहित शर्मा">
+  </div>
+  <div class="form-group">
+   <label for="custPhone">मोबाइल नंबर (10-digit WhatsApp) *</label>
+   <input id="custPhone" type="tel" maxlength="10" placeholder="9876543210">
+  </div>
+  <div class="form-group" id="addressGroup">
+   <label for="custAddress">डिलीवरी पता (Full Address in Kashipur) *</label>
+   <textarea id="custAddress" placeholder="मकान नं., मोहल्ला/कॉलोनी, लैंडमार्क..."></textarea>
+  </div>
+  <div class="form-group">
+   <label for="custNotes">विशेष निर्देश (Optional Instructions)</label>
+   <input id="custNotes" type="text" placeholder="जैसे: कम मसाला / गेट पर कॉल करें">
+  </div>
+  <div id="checkoutBill" style="margin-top:16px"></div>
+  <button class="btn" style="width:100%;margin-top:14px;padding:14px" type="button" onclick="placeOrder()">
+   Confirm &amp; Send Order on WhatsApp →
+  </button>
+ </div>
+</section>
+
+<section id="successSection" class="hidden">
+ <div class="success-card">
+  <h2>🎉 ऑर्डर तैयार है! Order Confirmed</h2>
+  <p id="successSubtext"></p>
+  <div class="order-summary-box" id="successSummary"></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+   <a id="waDirectLink" class="btn" href="https://wa.me/919259638078" target="_blank" rel="noopener noreferrer">
+    Open WhatsApp Order Message →
+   </a>
+   <button class="btn dark" type="button" onclick="showRestaurants()">Back to Home</button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<div class="cart-float hidden" id="cartFloat">
+ <div>
+  <div style="font-weight:700" id="floatSummary">0 items · ₹0</div>
+  <div style="font-size:12px;color:#ccc" id="floatRest"></div>
+ </div>
+ <button type="button" onclick="showCart()">View Cart →</button>
+</div>
+
+<footer>
+ <strong>FoodCosta · Kashipur Food Delivery Demo</strong>
+ <p>Powered by Shivay Growth Studio · Direct WhatsApp Kitchen Dispatch (+91 92596 38078)</p>
+ <p style="margin-top:6px"><a href="./" style="color:#ffb36e;text-decoration:underline">← Return to Shivay Growth Studio</a></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STUDIO_WHATSAPP = '919259638078';
+
+function makeFoodSvg(emoji, title, bg1, bg2) {
+ const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">' +
+  '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+  '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
+  '</linearGradient></defs>' +
+  '<rect width="400" height="260" fill="url(#g)"/>' +
+  '<circle cx="200" cy="112" r="64" fill="rgba(255,255,255,0.16)"/>' +
+  '<text x="200" y="132" text-anchor="middle" font-size="66">' + emoji + '</text>' +
+  '<text x="200" y="218" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#ffffff">' + title + '</text>' +
+  '</svg>';
+ return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+const RESTAURANTS = [
+ {
+  id: 'shivay-kitchen',
+  name: 'Shivay Kitchen',
+  category: 'Indian',
+  rating: '4.7',
+  time: '25-30 min',
+  cost: '₹150 for one',
+  address: 'Station Road, Kashipur',
+  image: './src/assets/images/sector_food_dining_1797234727955.jpg',
+  fallback: makeFoodSvg('🍛', 'Shivay Kitchen', '#ea580c', '#9a3412'),
+  menu: [
+   { id: 'sk1', name: 'Paneer Butter Masala', price: 220, veg: true, desc: 'Rich creamy tomato gravy with fresh paneer cubes', img: makeFoodSvg('🥘', 'Paneer Masala', '#f97316', '#c2410c') },
+   { id: 'sk2', name: 'Dal Makhani', price: 180, veg: true, desc: 'Slow-cooked black lentils topped with white butter', img: makeFoodSvg('🍲', 'Dal Makhani', '#d97706', '#92400e') },
+   { id: 'sk3', name: 'Butter Naan (2 Pcs)', price: 60, veg: true, desc: 'Tandoor-baked soft naan brushed with butter', img: makeFoodSvg('🫓', 'Butter Naan', '#b45309', '#78350f') },
+   { id: 'sk4', name: 'Veg Dum Biryani', price: 190, veg: true, desc: 'Aromatic basmati biryani served with boondi raita', img: makeFoodSvg('🍚', 'Veg Biryani', '#ea580c', '#7c2d12') },
+   { id: 'sk5', name: 'Special Veg Thali', price: 240, veg: true, desc: 'Paneer, dal, mix veg, 3 butter rotis, pulao & sweet', img: makeFoodSvg('🍽️', 'Special Thali', '#f59e0b', '#b45309') }
+  ]
+ },
+ {
+  id: 'pizza-palace',
+  name: 'Pizza Palace',
+  category: 'Pizza',
+  rating: '4.5',
+  time: '30-35 min',
+  cost: '₹200 for one',
+  address: 'Cheema Chauraha, Kashipur',
+  image: makeFoodSvg('🍕', 'Pizza Palace', '#dc2626', '#991b1b'),
+  fallback: makeFoodSvg('🍕', 'Pizza Palace', '#dc2626', '#991b1b'),
+  menu: [
+   { id: 'pp1', name: 'Margherita Pizza (Med)', price: 199, veg: true, desc: 'Classic 100% mozzarella cheese & fresh basil sauce', img: makeFoodSvg('🍕', 'Margherita', '#ef4444', '#b91c1c') },
+   { id: 'pp2', name: 'Farmhouse Special Pizza', price: 289, veg: true, desc: 'Loaded with capsicum, onion, sweet corn & olives', img: makeFoodSvg('🍕', 'Farmhouse', '#dc2626', '#7f1d1d') },
+   { id: 'pp3', name: 'Cheese Burst Paneer Pizza', price: 319, veg: true, desc: 'Liquid cheese crust with spiced tandoori paneer', img: makeFoodSvg('🧀', 'Cheese Burst', '#f59e0b', '#b91c1c') },
+   { id: 'pp4', name: 'Stuffed Garlic Bread', price: 129, veg: true, desc: 'Warm oven-baked garlic bread with cheesy dip', img: makeFoodSvg('🥖', 'Garlic Bread', '#d97706', '#92400e') }
+  ]
+ },
+ {
+  id: 'burger-junction',
+  name: 'Burger Junction',
+  category: 'Burger',
+  rating: '4.4',
+  time: '20-25 min',
+  cost: '₹120 for one',
+  address: 'Bazpur Road, Kashipur',
+  image: makeFoodSvg('🍔', 'Burger Junction', '#d97706', '#78350f'),
+  fallback: makeFoodSvg('🍔', 'Burger Junction', '#d97706', '#78350f'),
+  menu: [
+   { id: 'bj1', name: 'Classic Crispy Veg Burger', price: 89, veg: true, desc: 'Crunchy aloo-herb patty, lettuce & signature mayo', img: makeFoodSvg('🍔', 'Crispy Burger', '#f59e0b', '#b45309') },
+   { id: 'bj2', name: 'Double Cheese Melt Burger', price: 139, veg: true, desc: 'Twin herb patties with double cheddar cheese slices', img: makeFoodSvg('🍔', 'Double Cheese', '#ea580c', '#9a3412') },
+   { id: 'bj3', name: 'Peri Peri Salted Fries', price: 99, veg: true, desc: 'Crispy golden fries tossed in tangy peri peri spice', img: makeFoodSvg('🍟', 'Peri Fries', '#eab308', '#a16207') },
+   { id: 'bj4', name: 'Thick Cold Coffee Shake', price: 119, veg: true, desc: 'Chilled espresso blend with whipped ice cream', img: makeFoodSvg('🥤', 'Cold Coffee', '#78350f', '#451a03') }
+  ]
+ },
+ {
+  id: 'china-town',
+  name: 'China Town',
+  category: 'Chinese',
+  rating: '4.6',
+  time: '25-30 min',
+  cost: '₹160 for one',
+  address: 'Ramnagar Road, Kashipur',
+  image: makeFoodSvg('🥡', 'China Town', '#b91c1c', '#450a0a'),
+  fallback: makeFoodSvg('🥡', 'China Town', '#b91c1c', '#450a0a'),
+  menu: [
+   { id: 'ct1', name: 'Veg Hakka Noodles', price: 149, veg: true, desc: 'Wok-tossed noodles with crunchy cabbage & peppers', img: makeFoodSvg('🍜', 'Hakka Noodles', '#dc2626', '#7f1d1d') },
+   { id: 'ct2', name: 'Veg Manchurian Gravy', price: 169, veg: true, desc: 'Soft veg dumplings in spicy soy-garlic sauce', img: makeFoodSvg('🥢', 'Manchurian', '#991b1b', '#450a0a') },
+   { id: 'ct3', name: 'Crispy Chilli Paneer', price: 199, veg: true, desc: 'Golden paneer cubes tossed with chillies & spring onion', img: makeFoodSvg('🌶️', 'Chilli Paneer', '#b91c1c', '#7c2d12') },
+   { id: 'ct4', name: 'Crispy Veg Spring Rolls', price: 119, veg: true, desc: '6 crunchy rolls served with hot schezwan chutney', img: makeFoodSvg('🥟', 'Spring Rolls', '#d97706', '#7f1d1d') }
+  ]
+ },
+ {
+  id: 'sweet-treats',
+  name: 'Sweet Treats',
+  category: 'Dessert',
+  rating: '4.8',
+  time: '15-20 min',
+  cost: '₹110 for one',
+  address: 'Vaishali Colony, Kashipur',
+  image: makeFoodSvg('🍰', 'Sweet Treats', '#db2777', '#831843'),
+  fallback: makeFoodSvg('🍰', 'Sweet Treats', '#db2777', '#831843'),
+  menu: [
+   { id: 'st1', name: 'Belgian Chocolate Pastry', price: 95, veg: true, desc: 'Moist dark chocolate sponge with rich ganache', img: makeFoodSvg('🍰', 'Choco Pastry', '#7c2d12', '#3b0764') },
+   { id: 'st2', name: 'Hot Gulab Jamun (4 Pcs)', price: 80, veg: true, desc: 'Warm khoya gulab jamuns soaked in saffron syrup', img: makeFoodSvg('🍮', 'Gulab Jamun', '#d97706', '#92400e') },
+   { id: 'st3', name: 'Warm Choco Lava Cake', price: 109, veg: true, desc: 'Molten chocolate core served warm', img: makeFoodSvg('🧁', 'Lava Cake', '#9f1239', '#4c0519') },
+   { id: 'st4', name: 'Chilled Kesar Rasmalai', price: 120, veg: true, desc: '2 soft cottage cheese patties in pistachio milk', img: makeFoodSvg('🍨', 'Rasmalai', '#eab308', '#a16207') }
+  ]
+ }
+];
+
+let activeCategory = 'All';
+let currentRestaurant = null;
+let cart = [];
+let pendingItem = null;
+
+function showToast(msg) {
+ const t = document.getElementById('toast');
+ t.textContent = msg;
+ t.style.display = 'block';
+ clearTimeout(showToast._timer);
+ showToast._timer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+}
+
+function hideAllSections() {
+ ['hero', 'restaurantSection', 'menuSection', 'cartSection', 'checkoutSection', 'successSection'].forEach(id => {
+  document.getElementById(id).classList.add('hidden');
+ });
+}
+
+function showRestaurants() {
+ hideAllSections();
+ document.getElementById('hero').classList.remove('hidden');
+ document.getElementById('restaurantSection').classList.remove('hidden');
+ renderRestaurants();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setCategory(cat, btn) {
+ activeCategory = cat;
+ document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+ renderRestaurants();
+}
+
+function renderRestaurants() {
+ const q = (document.getElementById('search').value || '').trim().toLowerCase();
+ const grid = document.getElementById('restaurantGrid');
+ const filtered = RESTAURANTS.filter(r => {
+  const catOk = activeCategory === 'All' || r.category === activeCategory;
+  if (!catOk) return false;
+  if (!q) return true;
+  const hay = (r.name + ' ' + r.category + ' ' + r.menu.map(m => m.name).join(' ')).toLowerCase();
+  return hay.includes(q);
+ });
+
+ if (!filtered.length) {
+  grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">कोई रेस्टोरेंट या डिश नहीं मिली। कृपया दूसरा नाम खोजें।</div>';
+  return;
+ }
+
+ grid.innerHTML = filtered.map(r =>
+  '<article class="card" onclick="openRestaurant(\'' + r.id + '\')">' +
+   '<img src="' + r.image + '" alt="' + r.name + '" onerror="this.onerror=null;this.src=\'' + r.fallback + '\'">' +
+   '<div class="card-body">' +
+    '<div><h3>' + r.name + '</h3><div class="muted">' + r.category + ' · ' + r.address + '</div></div>' +
+    '<div class="card-info"><span class="rating">★ ' + r.rating + '</span><span>' + r.time + '</span><span>' + r.cost + '</span></div>' +
+   '</div>' +
+  '</article>'
+ ).join('');
+}
+
+function openRestaurant(id) {
+ const r = RESTAURANTS.find(x => x.id === id);
+ if (!r) return;
+ currentRestaurant = r;
+ pendingItem = null;
+ document.getElementById('switchPrompt').classList.add('hidden');
+ hideAllSections();
+ document.getElementById('menuSection').classList.remove('hidden');
+ document.getElementById('restaurantBanner').innerHTML =
+  '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">' +
+   '<div><h2 style="font-size:22px;margin-bottom:4px">' + r.name + '</h2>' +
+   '<div class="muted">' + r.category + ' · ' + r.address + '</div></div>' +
+   '<div style="text-align:right"><div class="rating" style="font-size:15px">★ ' + r.rating + '</div>' +
+   '<div class="muted">' + r.time + ' · ' + r.cost + '</div></div>' +
+  '</div>';
+ document.getElementById('menuCountLabel').textContent = r.menu.length + ' items';
+ renderMenu();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderMenu() {
+ if (!currentRestaurant) return;
+ const grid = document.getElementById('foodGrid');
+ grid.innerHTML = currentRestaurant.menu.map(item => {
+  const existing = cart.find(c => c.id === item.id);
+  const actionHtml = existing
+   ? '<div class="qty"><button type="button" onclick="changeQty(\'' + item.id + '\',-1)">-</button><span>' + existing.qty + '</span><button type="button" onclick="changeQty(\'' + item.id + '\',1)">+</button></div>'
+   : '<button class="add" type="button" onclick="addToCart(\'' + item.id + '\')">+ Add</button>';
+
+  return '<div class="food-card">' +
+   '<img src="' + item.img + '" alt="' + item.name + '">' +
+   '<div class="food-details">' +
+    '<span class="badge' + (item.veg ? '' : ' nonveg') + '">' + (item.veg ? '● VEG' : '● NON-VEG') + '</span>' +
+    '<h4>' + item.name + '</h4>' +
+    '<p>' + item.desc + '</p>' +
+    '<div class="food-bottom"><span class="price">₹' + item.price + '</span>' + actionHtml + '</div>' +
+   '</div>' +
+  '</div>';
+ }).join('');
+}
+
+function addToCart(itemId) {
+ if (!currentRestaurant) return;
+ const item = currentRestaurant.menu.find(m => m.id === itemId);
+ if (!item) return;
+
+ if (cart.length > 0 && cart[0].restaurantId !== currentRestaurant.id) {
+  pendingItem = item;
+  const box = document.getElementById('switchPrompt');
+  box.innerHTML =
+   '<span>आपके कार्ट में पहले से <strong>' + cart[0].restaurantName + '</strong> का सामान है। क्या कार्ट बदलकर <strong>' + currentRestaurant.name + '</strong> जोड़ें?</span>' +
+   '<div style="display:flex;gap:8px"><button class="btn" type="button" onclick="confirmSwitchCart()">हाँ, नया कार्ट शुरू करें</button>' +
+   '<button class="btn outline" type="button" onclick="dismissSwitchPrompt()">नहीं</button></div>';
+  box.classList.remove('hidden');
+  return;
+ }
+
+ const existing = cart.find(c => c.id === item.id);
+ if (existing) {
+  existing.qty += 1;
+ } else {
+  cart.push({
+   id: item.id,
+   name: item.name,
+   price: item.price,
+   qty: 1,
+   restaurantId: currentRestaurant.id,
+   restaurantName: currentRestaurant.name
+  });
+ }
+ updateCartUI();
+ renderMenu();
+ showToast(item.name + ' कार्ट में जोड़ा गया');
+}
+
+function confirmSwitchCart() {
+ if (!pendingItem || !currentRestaurant) return;
+ cart = [{
+  id: pendingItem.id,
+  name: pendingItem.name,
+  price: pendingItem.price,
+  qty: 1,
+  restaurantId: currentRestaurant.id,
+  restaurantName: currentRestaurant.name
+ }];
+ pendingItem = null;
+ document.getElementById('switchPrompt').classList.add('hidden');
+ updateCartUI();
+ renderMenu();
+ showToast('नया कार्ट तैयार किया गया');
+}
+
+function dismissSwitchPrompt() {
+ pendingItem = null;
+ document.getElementById('switchPrompt').classList.add('hidden');
+}
+
+function changeQty(itemId, delta) {
+ const idx = cart.findIndex(c => c.id === itemId);
+ if (idx === -1) return;
+ cart[idx].qty += delta;
+ if (cart[idx].qty <= 0) cart.splice(idx, 1);
+ updateCartUI();
+ if (!document.getElementById('menuSection').classList.contains('hidden')) renderMenu();
+ if (!document.getElementById('cartSection').classList.contains('hidden')) renderCartSection();
+}
+
+function clearCart() {
+ cart = [];
+ updateCartUI();
+ renderCartSection();
+ showToast('कार्ट खाली किया गया');
+}
+
+function getCartTotals() {
+ const count = cart.reduce((s, c) => s + c.qty, 0);
+ const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+ return { count, subtotal };
+}
+
+function updateCartUI() {
+ const { count, subtotal } = getCartTotals();
+ document.getElementById('navCount').textContent = count;
+ const floatBar = document.getElementById('cartFloat');
+ const isCartOrCheckout =
+  !document.getElementById('cartSection').classList.contains('hidden') ||
+  !document.getElementById('checkoutSection').classList.contains('hidden') ||
+  !document.getElementById('successSection').classList.contains('hidden');
+
+ if (count > 0 && !isCartOrCheckout) {
+  floatBar.classList.remove('hidden');
+  document.getElementById('floatSummary').textContent = count + ' item' + (count > 1 ? 's' : '') + ' · ₹' + subtotal;
+  document.getElementById('floatRest').textContent = 'From ' + cart[0].restaurantName;
+ } else {
+  floatBar.classList.add('hidden');
+ }
+}
+
+function showCart() {
+ hideAllSections();
+ document.getElementById('cartSection').classList.remove('hidden');
+ updateCartUI();
+ renderCartSection();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCartSection() {
+ const itemsBox = document.getElementById('cartItems');
+ const footerBox = document.getElementById('cartFooter');
+ const { count, subtotal } = getCartTotals();
+
+ if (!count) {
+  itemsBox.innerHTML = '<div class="empty-state">आपका कार्ट खाली है। कृपया रेस्टोरेंट से खाना चुनें।</div>';
+  footerBox.innerHTML = '<button class="btn" style="width:100%" type="button" onclick="showRestaurants()">Browse Restaurants →</button>';
+  return;
+ }
+
+ itemsBox.innerHTML =
+  '<div class="muted" style="margin-bottom:8px">Restaurant: <strong>' + cart[0].restaurantName + '</strong></div>' +
+  cart.map(c =>
+   '<div class="cart-line">' +
+    '<div><strong>' + c.name + '</strong><div class="muted">₹' + c.price + ' × ' + c.qty + '</div></div>' +
+    '<div style="display:flex;align-items:center;gap:12px">' +
+     '<div class="qty">' +
+      '<button type="button" onclick="changeQty(\'' + c.id + '\',-1)">-</button>' +
+      '<span>' + c.qty + '</span>' +
+      '<button type="button" onclick="changeQty(\'' + c.id + '\',1)">+</button>' +
+     '</div>' +
+     '<strong style="min-width:56px;text-align:right">₹' + (c.price * c.qty) + '</strong>' +
+    '</div>' +
+   '</div>'
+  ).join('');
+
+ footerBox.innerHTML =
+  '<div class="total-row"><span>Items Subtotal</span><strong>₹' + subtotal + '</strong></div>' +
+  '<div class="total-row muted"><span>Delivery Fee (Self Pickup पर ₹0)</span><span>₹30</span></div>' +
+  '<button class="btn" style="width:100%;margin-top:12px;padding:13px" type="button" onclick="openCheckout()">Proceed to Checkout →</button>';
+}
+
+function openCheckout() {
+ if (!cart.length) {
+  showToast('पहले कार्ट में कोई डिश जोड़ें');
+  return;
+ }
+ hideAllSections();
+ document.getElementById('checkoutSection').classList.remove('hidden');
+ updateCartUI();
+ updateCheckout();
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateCheckout() {
+ const selected = document.querySelector('input[name="orderType"]:checked');
+ const orderType = selected ? selected.value : 'Delivery';
+ const addrGroup = document.getElementById('addressGroup');
+ if (orderType === 'Pickup') {
+  addrGroup.classList.add('hidden');
+ } else {
+  addrGroup.classList.remove('hidden');
+ }
+
+ const { subtotal } = getCartTotals();
+ const deliveryFee = orderType === 'Delivery' ? 30 : 0;
+ const grandTotal = subtotal + deliveryFee;
+
+ document.getElementById('checkoutBill').innerHTML =
+  '<div class="total-row"><span>Restaurant</span><strong>' + (cart[0] ? cart[0].restaurantName : '-') + '</strong></div>' +
+  '<div class="total-row"><span>Food Subtotal</span><span>₹' + subtotal + '</span></div>' +
+  '<div class="total-row"><span>' + (orderType === 'Delivery' ? 'Delivery Charge' : 'Self Pickup') + '</span><span>₹' + deliveryFee + '</span></div>' +
+  '<div class="total-row grand"><span>Grand Total</span><span>₹' + grandTotal + '</span></div>';
+}
+
+function placeOrder() {
+ if (!cart.length) return;
+ const name = document.getElementById('custName').value.trim();
+ const phone = document.getElementById('custPhone').value.trim().replace(/\D/g, '');
+ const address = document.getElementById('custAddress').value.trim();
+ const notes = document.getElementById('custNotes').value.trim();
+ const selected = document.querySelector('input[name="orderType"]:checked');
+ const orderType = selected ? selected.value : 'Delivery';
+
+ if (!name) {
+  showToast('कृपया अपना नाम लिखें');
+  return;
+ }
+ if (!/^[6-9]\d{9}$/.test(phone)) {
+  showToast('कृपया सही 10-अंकों का मोबाइल नंबर लिखें');
+  return;
+ }
+ if (orderType === 'Delivery' && address.length < 5) {
+  showToast('कृपया पूरा डिलीवरी पता लिखें');
+  return;
+ }
+
+ const { subtotal } = getCartTotals();
+ const deliveryFee = orderType === 'Delivery' ? 30 : 0;
+ const grandTotal = subtotal + deliveryFee;
+ const orderId = 'FC-' + String(Math.floor(1000 + Math.random() * 9000));
+ const restaurantName = cart[0].restaurantName;
+
+ const itemLines = cart.map(c => '• ' + c.name + ' × ' + c.qty + ' = ₹' + (c.price * c.qty)).join('\n');
+ const summary =
+  '🍔 *New FoodCosta Order (' + orderId + ')*\n' +
+  '🍽️ Restaurant: ' + restaurantName + '\n' +
+  '📦 Type: ' + orderType + '\n\n' +
+  itemLines + '\n\n' +
+  'Subtotal: ₹' + subtotal + '\n' +
+  (orderType === 'Delivery' ? 'Delivery Fee: ₹30\n' : '') +
+  '*Grand Total: ₹' + grandTotal + '*\n\n' +
+  '👤 Customer: ' + name + '\n' +
+  '📞 Phone: ' + phone + '\n' +
+  (orderType === 'Delivery' ? '📍 Address: ' + address + '\n' : '📍 Self Pickup from Kitchen\n') +
+  (notes ? '📝 Note: ' + notes : '');
+
+ const waUrl = 'https://wa.me/' + STUDIO_WHATSAPP + '?text=' + encodeURIComponent(summary);
+
+ cart = [];
+ updateCartUI();
+ hideAllSections();
+ document.getElementById('successSection').classList.remove('hidden');
+ document.getElementById('successSubtext').textContent =
+  'Order ' + orderId + ' (' + restaurantName + ') — कुल ₹' + grandTotal + '। नीचे बटन दबाकर सीधे WhatsApp पर किचन को ऑर्डर भेजें।';
+ document.getElementById('successSummary').textContent = summary;
+ document.getElementById('waDirectLink').href = waUrl;
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderRestaurants();
+updateCartUI();
+</script>
+</body>
+</html>

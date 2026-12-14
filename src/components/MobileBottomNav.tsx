@@ -10,7 +10,7 @@ export function MobileBottomNav({ language, onBookAudit }: MobileBottomNavProps)
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur-md md:hidden dark:border-neutral-800 dark:bg-[#0A0F1D]/95"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden dark:border-neutral-800 dark:bg-[#0A0F1D]/95"
     >
       <div className="grid h-14 grid-cols-5 items-center px-1">
         <a

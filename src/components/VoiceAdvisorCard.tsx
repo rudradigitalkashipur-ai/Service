@@ -626,10 +626,10 @@ export function VoiceAdvisorCard({
         });
 
         const contentType = res.headers.get('content-type') ?? '';
-        if (!contentType.includes('application/json')) {
+        if (res.status === 503 || !contentType.includes('application/json')) {
           setBackendCaps({
             checked: true,
-            hasBackend: false,
+            hasBackend: res.status === 503 ? backendCaps.hasBackend : false,
             liveWs: false,
             geminiConfigured: false,
           });
