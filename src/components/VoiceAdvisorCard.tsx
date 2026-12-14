@@ -1,0 +1,992 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Loader2,
+  Mic,
+  MicOff,
+  Send,
+  Volume2,
+} from 'lucide-react';
+import { Language, WHATSAPP_NUMBER, buildWhatsAppUrl } from '../data/studioData';
+
+export type AdvisorMode = 'Hindi' | 'English' | 'Hinglish';
+
+interface TranscriptEntry {
+  id: string;
+  role: 'user' | 'advisor';
+  text: string;
+}
+
+interface VoiceAdvisorCardProps {
+  language: Language;
+  activationSignal: number;
+  onBookAudit: () => void;
+}
+
+interface SpeechRecognitionInstance {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+const IDLE_BARS = [
+  0.34, 0.24, 0.48, 0.62, 0.3, 0.78, 0.96, 0.52, 0.7, 0.4, 0.88, 0.6, 0.36,
+  0.72, 0.44, 0.56, 0.28, 0.42,
+];
+
+const QUICK_TOPICS: {
+  labelEn: string;
+  labelHi: string;
+  promptEn: string;
+  promptHi: string;
+}[] = [
+  {
+    labelEn: 'Meta Ads Budget',
+    labelHi: 'Meta Ads बजट',
+    promptEn: 'How should a local business split its monthly Meta & Google Ads budget?',
+    promptHi: 'एक लोकल बिज़नेस को Meta और Google Ads बजट कैसे बाँटना चाहिए?',
+  },
+  {
+    labelEn: 'Google Maps SEO',
+    labelHi: 'Google Maps रैंकिंग',
+    promptEn: 'How can my shop rank in the top 3 on Google Maps in my city?',
+    promptHi: 'मेरी दुकान शहर में Google Maps पर टॉप 3 में कैसे रैंक कर सकती है?',
+  },
+  {
+    labelEn: 'Compare Plans',
+    labelHi: 'प्लान तुलना',
+    promptEn: 'Compare Starter Presence, Growth Engine, and Full-Stack Studio plans for me.',
+    promptHi: 'Starter Presence, Growth Engine और Full-Stack Studio प्लान में क्या अंतर है?',
+  },
+];
+
+function float32ToPcm16Base64(float32: Float32Array): string {
+  const int16 = new Int16Array(float32.length);
+  for (let i = 0; i < float32.length; i += 1) {
+    const s = Math.max(-1, Math.min(1, float32[i]));
+    int16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  const bytes = new Uint8Array(int16.buffer);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function base64ToInt16(base64: string): Int16Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Int16Array(bytes.buffer);
+}
+
+function getStaticHostReply(query: string, mode: AdvisorMode): string {
+  const q = query.toLowerCase();
+  const isHindi = mode === 'Hindi';
+
+  if (q.includes('map') || q.includes('seo') || q.includes('रैंकिंग') || q.includes('google')) {
+    if (isHindi) {
+      return 'गूगल मैप्स में टॉप 3 रैंकिंग के लिए सही कैटेगरी, शहर के कीवर्ड, नियमित फोटो व ऑफर अपडेट और ग्राहकों से वेरिफ़ाइड रिव्यू ज़रूरी हैं। हमारा Starter Presence और Growth Engine प्लान 90 दिनों में लोकल कॉल्स बढ़ाने के लिए कस्टमाइज़ किया जाता है।';
+    }
+    return 'To rank in the top 3 on Google Maps across your city, optimize your primary business category, upload weekly photos and offers, and build steady customer reviews. Our Starter Presence and Growth Engine plans handle complete local SEO with Custom Quote pricing.';
+  }
+
+  if (q.includes('plan') || q.includes('price') || q.includes('compare') || q.includes('प्लान') || q.includes('तुलना')) {
+    if (isHindi) {
+      return 'हमारे पास तीन कस्टम प्लान हैं: Starter Presence लोकल Google Maps व रील्स शुरुआत के लिए, Growth Engine कस्टम वेबसाइट + Meta/Google Ads + WhatsApp बॉट के लिए, और Full-Stack Studio कस्टम CRM व UPI पेमेंट रिमाइंडर के लिए। सभी प्लान आपके शहर और बजट के अनुसार Custom Quote पर तैयार होते हैं।';
+    }
+    return 'We offer three Custom Quote plans: Starter Presence for Google Maps and reels foundation, Growth Engine for a bilingual website plus local ads and WhatsApp bot, and Full-Stack Studio for custom web apps, CRM, and automated UPI reminders.';
+  }
+
+  if (q.includes('whatsapp') || q.includes('automation') || q.includes('bakery') || q.includes('partypilot')) {
+    if (isHindi) {
+      return 'हमारा VyaparWA CRM और PartyPilot सिस्टम 24×7 ऑटोमेटेड रेट-लिस्ट जवाब, कस्टम केक व ऑर्डर बुकिंग और UPI पेमेंट रिमाइंडर भेजता है, जिससे हर हफ्ते 14+ घंटे की बचत होती है।';
+    }
+    return 'Our VyaparWA CRM and PartyPilot automation workflows send 24/7 digital catalogues, capture custom cake or shop orders neatly on WhatsApp, and automate UPI fee reminders—saving 14+ hours every week.';
+  }
+
+  if (isHindi) {
+    return 'लोकल बिज़नेस में बेहतरीन ROI के लिए करीब 60% बजट 5–25 किमी लोकल एरिया Meta/Instagram रील्स पर और 40% Google सर्च व Maps पर लगाएं। कस्टम प्लान के लिए नीचे "Get Free Growth Audit" पर क्लिक करें या WhatsApp +91 92596 38078 पर संपर्क करें।';
+  }
+
+  return 'For high local ROI in Indian cities, allocate roughly 60% of your monthly ad budget to hyper-local 5–25 km Meta Reels & Click-to-WhatsApp ads and 40% to Google Search & Maps. Click "Get Free Growth Audit" or WhatsApp +91 92596 38078 for your tailored Custom Quote.';
+}
+
+export function VoiceAdvisorCard({
+  language,
+  activationSignal,
+  onBookAudit,
+}: VoiceAdvisorCardProps) {
+  const [mode, setMode] = useState<AdvisorMode>('Hinglish');
+  const [isLiveActive, setIsLiveActive] = useState(false);
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isAskingText, setIsAskingText] = useState(false);
+  const [bars, setBars] = useState<number[]>(IDLE_BARS);
+  const [textQuestion, setTextQuestion] = useState('');
+  const [transcript, setTranscript] = useState<TranscriptEntry[]>([]);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [backendCaps, setBackendCaps] = useState<{
+    checked: boolean;
+    hasBackend: boolean;
+    liveWs: boolean;
+  }>({ checked: false, hasBackend: true, liveWs: true });
+
+  const wsRef = useRef<WebSocket | null>(null);
+  const inputCtxRef = useRef<AudioContext | null>(null);
+  const outputCtxRef = useRef<AudioContext | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const processorRef = useRef<ScriptProcessorNode | null>(null);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const nextStartTimeRef = useRef<number>(0);
+  const activeSourcesRef = useRef<Set<AudioBufferSourceNode>>(new Set());
+  const isLiveRef = useRef<boolean>(false);
+  const modeRef = useRef<AdvisorMode>(mode);
+  const textInputRef = useRef<HTMLInputElement | null>(null);
+  const animFrameRef = useRef<number | null>(null);
+  const levelRef = useRef<number>(0);
+  const prevSignalRef = useRef<number>(activationSignal);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('./api/health')
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') ?? '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          if (!cancelled) {
+            setBackendCaps({ checked: true, hasBackend: false, liveWs: false });
+          }
+          return;
+        }
+        const data = (await res.json()) as { ok?: boolean; liveWs?: boolean };
+        if (!cancelled) {
+          setBackendCaps({
+            checked: true,
+            hasBackend: Boolean(data.ok),
+            liveWs: Boolean(data.liveWs),
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setBackendCaps({ checked: true, hasBackend: false, liveWs: false });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    modeRef.current = mode;
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify({ mode }));
+    }
+  }, [mode]);
+
+  const stopScheduledAudio = useCallback(() => {
+    activeSourcesRef.current.forEach((src) => {
+      try {
+        src.stop();
+      } catch {
+        // Already stopped
+      }
+    });
+    activeSourcesRef.current.clear();
+    nextStartTimeRef.current = 0;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+  }, []);
+
+  const stopWaveLoop = useCallback(() => {
+    if (animFrameRef.current !== null) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+    levelRef.current = 0;
+    setBars(IDLE_BARS);
+  }, []);
+
+  const startWaveLoop = useCallback(() => {
+    if (animFrameRef.current !== null) return;
+    let tick = 0;
+    const renderFrame = () => {
+      tick += 0.14;
+      const energy = levelRef.current;
+      setBars(
+        IDLE_BARS.map((base, idx) => {
+          const wave = Math.sin(tick + idx * 0.55) * 0.5 + 0.5;
+          const boosted = base * 0.45 + wave * (0.28 + Math.min(0.65, energy * 1.4));
+          return Math.max(0.18, Math.min(1, boosted));
+        })
+      );
+      levelRef.current = Math.max(0.08, levelRef.current * 0.9);
+      animFrameRef.current = requestAnimationFrame(renderFrame);
+    };
+    animFrameRef.current = requestAnimationFrame(renderFrame);
+  }, []);
+
+  const cleanupLiveSession = useCallback(() => {
+    isLiveRef.current = false;
+    setIsLiveActive(false);
+    setIsConnecting(false);
+    stopScheduledAudio();
+    stopWaveLoop();
+
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // Ignore
+      }
+      recognitionRef.current = null;
+    }
+
+    if (processorRef.current) {
+      processorRef.current.onaudioprocess = null;
+      try {
+        processorRef.current.disconnect();
+      } catch {
+        // Ignore
+      }
+      processorRef.current = null;
+    }
+
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+
+    if (inputCtxRef.current) {
+      inputCtxRef.current.close().catch(() => {});
+      inputCtxRef.current = null;
+    }
+
+    if (outputCtxRef.current) {
+      outputCtxRef.current.close().catch(() => {});
+      outputCtxRef.current = null;
+    }
+
+    if (wsRef.current) {
+      try {
+        wsRef.current.close();
+      } catch {
+        // Ignore
+      }
+      wsRef.current = null;
+    }
+  }, [stopScheduledAudio, stopWaveLoop]);
+
+  useEffect(() => {
+    return () => {
+      cleanupLiveSession();
+      if (audioElRef.current) {
+        audioElRef.current.pause();
+        audioElRef.current = null;
+      }
+    };
+  }, [cleanupLiveSession]);
+
+  const appendTranscript = useCallback((role: 'user' | 'advisor', chunkText: string) => {
+    const clean = chunkText.trim();
+    if (!clean) return;
+    setTranscript((prev) => {
+      const last = prev[prev.length - 1];
+      if (last && last.role === role) {
+        const separator = last.text.endsWith(' ') || clean.startsWith(' ') ? '' : ' ';
+        const updated = [...prev];
+        updated[updated.length - 1] = {
+          ...last,
+          text: `${last.text}${separator}${clean}`.trim(),
+        };
+        return updated;
+      }
+      return [
+        ...prev.slice(-7),
+        { id: `${Date.now()}-${Math.random()}`, role, text: clean },
+      ];
+    });
+  }, []);
+
+  const speakBrowserVoice = useCallback(
+    (text: string, targetMode: AdvisorMode) => {
+      if (!('speechSynthesis' in window)) {
+        stopWaveLoop();
+        setStatusMessage(null);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = targetMode === 'Hindi' ? 'hi-IN' : 'en-IN';
+      utterance.rate = 0.98;
+      setIsSpeaking(true);
+      startWaveLoop();
+      levelRef.current = 0.65;
+      utterance.onend = () => {
+        setIsSpeaking(false);
+        stopWaveLoop();
+        setStatusMessage(null);
+      };
+      utterance.onerror = () => {
+        setIsSpeaking(false);
+        stopWaveLoop();
+        setStatusMessage(null);
+      };
+      window.speechSynthesis.speak(utterance);
+    },
+    [startWaveLoop, stopWaveLoop]
+  );
+
+  const playPcm24kChunk = useCallback((base64Audio: string) => {
+    const ctx = outputCtxRef.current;
+    if (!ctx) return;
+
+    const int16 = base64ToInt16(base64Audio);
+    if (int16.length === 0) return;
+
+    const float32 = new Float32Array(int16.length);
+    let sumSq = 0;
+    for (let i = 0; i < int16.length; i += 1) {
+      const sample = int16[i] / 32768;
+      float32[i] = sample;
+      sumSq += sample * sample;
+    }
+    const rms = Math.sqrt(sumSq / int16.length);
+    levelRef.current = Math.max(levelRef.current, Math.min(1, rms * 4.5));
+
+    const buffer = ctx.createBuffer(1, float32.length, 24000);
+    buffer.copyToChannel(float32, 0);
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+    const startAt = Math.max(now + 0.02, nextStartTimeRef.current);
+    nextStartTimeRef.current = startAt + buffer.duration;
+
+    activeSourcesRef.current.add(source);
+    setIsSpeaking(true);
+
+    source.onended = () => {
+      activeSourcesRef.current.delete(source);
+      if (activeSourcesRef.current.size === 0) {
+        setIsSpeaking(false);
+      }
+    };
+
+    source.start(startAt);
+  }, []);
+
+  const handleAskText = useCallback(
+    async (promptOverride?: string) => {
+      const query = (promptOverride ?? textQuestion).trim();
+      if (!query || isAskingText) return;
+
+      if (!promptOverride) {
+        setTextQuestion('');
+      }
+      setErrorMessage(null);
+      appendTranscript('user', query);
+
+      if (isLiveRef.current && wsRef.current?.readyState === WebSocket.OPEN) {
+        wsRef.current.send(JSON.stringify({ text: query }));
+        return;
+      }
+
+      if (backendCaps.checked && !backendCaps.hasBackend) {
+        const replyText = getStaticHostReply(query, modeRef.current);
+        appendTranscript('advisor', replyText);
+        speakBrowserVoice(replyText, modeRef.current);
+        return;
+      }
+
+      setIsAskingText(true);
+      setStatusMessage(
+        language === 'hi'
+          ? 'स्ट्रैटेजिस्ट आपका प्लान तैयार कर रहा है...'
+          : 'Preparing your custom strategy response...'
+      );
+      startWaveLoop();
+      levelRef.current = 0.55;
+
+      try {
+        const res = await fetch('./api/voice-advisor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: query,
+            mode: modeRef.current,
+            wantAudio: true,
+            history: transcript.map((item) => ({
+              role: item.role === 'user' ? 'user' : 'model',
+              text: item.text,
+            })),
+          }),
+        });
+
+        const contentType = res.headers.get('content-type') ?? '';
+        if (!contentType.includes('application/json')) {
+          setBackendCaps({ checked: true, hasBackend: false, liveWs: false });
+          const replyText = getStaticHostReply(query, modeRef.current);
+          appendTranscript('advisor', replyText);
+          speakBrowserVoice(replyText, modeRef.current);
+          return;
+        }
+
+        const data = (await res.json()) as {
+          reply?: string;
+          audioBase64?: string;
+          audioMimeType?: string;
+          error?: string;
+        };
+
+        if (!res.ok || data.error) {
+          setErrorMessage(
+            data.error ??
+              'Unable to reach the Growth Strategist right now. Please try again.'
+          );
+          stopWaveLoop();
+          setStatusMessage(null);
+          return;
+        }
+
+        if (data.reply) {
+          appendTranscript('advisor', data.reply);
+        }
+
+        if (data.audioBase64) {
+          if (audioElRef.current) {
+            audioElRef.current.pause();
+          }
+          const audio = new Audio(
+            `data:${data.audioMimeType ?? 'audio/wav'};base64,${data.audioBase64}`
+          );
+          audioElRef.current = audio;
+          setIsSpeaking(true);
+          levelRef.current = 0.72;
+          audio.onended = () => {
+            setIsSpeaking(false);
+            stopWaveLoop();
+            setStatusMessage(null);
+          };
+          audio.onerror = () => {
+            setIsSpeaking(false);
+            stopWaveLoop();
+            setStatusMessage(null);
+          };
+          await audio.play().catch(() => {
+            setIsSpeaking(false);
+            stopWaveLoop();
+            setStatusMessage(null);
+          });
+        } else {
+          stopWaveLoop();
+          setStatusMessage(null);
+        }
+      } catch {
+        setErrorMessage(
+          language === 'hi'
+            ? 'नेटवर्क त्रुटि: कृपया पुनः प्रयास करें।'
+            : 'Network error while reaching the voice strategist. Please retry.'
+        );
+        stopWaveLoop();
+        setStatusMessage(null);
+      } finally {
+        setIsAskingText(false);
+      }
+    },
+    [
+      appendTranscript,
+      backendCaps.checked,
+      backendCaps.hasBackend,
+      isAskingText,
+      language,
+      speakBrowserVoice,
+      startWaveLoop,
+      stopWaveLoop,
+      textQuestion,
+      transcript,
+    ]
+  );
+
+  const startSpeechRecognitionFallback = useCallback(() => {
+    const win = window as unknown as {
+      SpeechRecognition?: new () => SpeechRecognitionInstance;
+      webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+    };
+    const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
+
+    if (!SpeechRec) {
+      setIsConnecting(false);
+      setStatusMessage(
+        language === 'hi'
+          ? 'नीचे अपना प्रश्न लिखें या किसी विषय पर टैप करें — तुरंत ऑडियो जवाब सुनें।'
+          : 'Type your question or tap a topic below to hear an instant voice strategy reply.'
+      );
+      textInputRef.current?.focus();
+      return;
+    }
+
+    const recognition = new SpeechRec();
+    recognition.lang = modeRef.current === 'Hindi' ? 'hi-IN' : 'en-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognitionRef.current = recognition;
+    isLiveRef.current = true;
+    setIsConnecting(false);
+    setIsLiveActive(true);
+    startWaveLoop();
+    levelRef.current = 0.5;
+    setStatusMessage(
+      language === 'hi'
+        ? 'माइक चालू है — अपना प्रश्न बोलें...'
+        : 'Listening via browser mic — speak your question...'
+    );
+
+    recognition.onresult = (event) => {
+      const spoken = event.results?.[0]?.[0]?.transcript?.trim();
+      cleanupLiveSession();
+      if (spoken) {
+        void handleAskText(spoken);
+      }
+    };
+    recognition.onerror = () => {
+      cleanupLiveSession();
+      setErrorMessage(
+        language === 'hi'
+          ? 'माइक से आवाज़ नहीं मिली। नीचे टाइप करें या टॉपिक चुनें।'
+          : 'Could not capture mic audio. Type your question or pick a topic below.'
+      );
+      textInputRef.current?.focus();
+    };
+    recognition.onend = () => {
+      if (isLiveRef.current) {
+        cleanupLiveSession();
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      cleanupLiveSession();
+      textInputRef.current?.focus();
+    }
+  }, [cleanupLiveSession, handleAskText, language, startWaveLoop]);
+
+  const startLiveConversation = useCallback(async () => {
+    if (isLiveRef.current || isConnecting) {
+      cleanupLiveSession();
+      return;
+    }
+
+    setErrorMessage(null);
+    setStatusMessage(
+      language === 'hi'
+        ? 'वॉइस एडवाइज़र से कनेक्ट हो रहा है...'
+        : 'Connecting to live voice strategist...'
+    );
+    setIsConnecting(true);
+
+    if (backendCaps.checked && (!backendCaps.hasBackend || !backendCaps.liveWs)) {
+      startSpeechRecognitionFallback();
+      return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setIsConnecting(false);
+      setStatusMessage(null);
+      setErrorMessage(
+        language === 'hi'
+          ? 'इस ब्राउज़र में माइक्रोफ़ोन उपलब्ध नहीं है — नीचे सवाल लिखकर वॉइस उत्तर सुनें।'
+          : 'Microphone capture is unavailable here — type your question below to hear an instant audio response.'
+      );
+      textInputRef.current?.focus();
+      return;
+    }
+
+    let micStream: MediaStream;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = micStream;
+    } catch {
+      setIsConnecting(false);
+      setStatusMessage(null);
+      setErrorMessage(
+        language === 'hi'
+          ? 'माइक्रोफ़ोन अनुमति नहीं मिली। नीचे अपना सवाल टाइप करें या किसी टॉपिक पर टैप करें।'
+          : 'Microphone access was declined. Type your question or pick a topic below to hear an instant voice reply.'
+      );
+      textInputRef.current?.focus();
+      return;
+    }
+
+    const inputCtx = new AudioContext({ sampleRate: 16000 });
+    const outputCtx = new AudioContext({ sampleRate: 24000 });
+    inputCtxRef.current = inputCtx;
+    outputCtxRef.current = outputCtx;
+
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${protocol}//${window.location.host}/ws/voice-advisor?mode=${encodeURIComponent(
+      modeRef.current
+    )}`;
+    const ws = new WebSocket(wsUrl);
+    wsRef.current = ws;
+
+    ws.onopen = () => {
+      if (wsRef.current !== ws) return;
+      isLiveRef.current = true;
+      setIsConnecting(false);
+      setIsLiveActive(true);
+      setStatusMessage(
+        language === 'hi'
+          ? 'माइक्रोफ़ोन सक्रिय है — हिंदी, अंग्रेज़ी या हिंग्लिश में पूछें।'
+          : 'Listening live — ask about Meta Ads budget, Google Maps SEO, or plans.'
+      );
+      startWaveLoop();
+
+      const source = inputCtx.createMediaStreamSource(micStream);
+      const processor = inputCtx.createScriptProcessor(4096, 1, 1);
+      processorRef.current = processor;
+
+      source.connect(processor);
+      processor.connect(inputCtx.destination);
+
+      processor.onaudioprocess = (event) => {
+        if (!isLiveRef.current || ws.readyState !== WebSocket.OPEN) return;
+        const channelData = event.inputBuffer.getChannelData(0);
+        let sumSq = 0;
+        for (let i = 0; i < channelData.length; i += 1) {
+          sumSq += channelData[i] * channelData[i];
+        }
+        const rms = Math.sqrt(sumSq / channelData.length);
+        if (rms > 0.015) {
+          levelRef.current = Math.max(levelRef.current, Math.min(1, rms * 6));
+        }
+        const pcmBase64 = float32ToPcm16Base64(channelData);
+        ws.send(JSON.stringify({ audio: pcmBase64 }));
+      };
+    };
+
+    ws.onmessage = (event) => {
+      try {
+        const msg = JSON.parse(event.data as string) as {
+          ready?: boolean;
+          audio?: string;
+          inputTranscript?: string;
+          outputTranscript?: string;
+          interrupted?: boolean;
+          error?: string;
+          closed?: boolean;
+        };
+
+        if (msg.error) {
+          setErrorMessage(msg.error);
+          cleanupLiveSession();
+          return;
+        }
+        if (msg.interrupted) {
+          stopScheduledAudio();
+        }
+        if (msg.inputTranscript) {
+          appendTranscript('user', msg.inputTranscript);
+        }
+        if (msg.outputTranscript) {
+          appendTranscript('advisor', msg.outputTranscript);
+        }
+        if (msg.audio) {
+          playPcm24kChunk(msg.audio);
+        }
+        if (msg.closed) {
+          cleanupLiveSession();
+        }
+      } catch {
+        // Ignore malformed frame
+      }
+    };
+
+    ws.onerror = () => {
+      cleanupLiveSession();
+      startSpeechRecognitionFallback();
+    };
+
+    ws.onclose = () => {
+      if (isLiveRef.current || isConnecting) {
+        cleanupLiveSession();
+      }
+    };
+  }, [
+    appendTranscript,
+    backendCaps.checked,
+    backendCaps.hasBackend,
+    backendCaps.liveWs,
+    cleanupLiveSession,
+    isConnecting,
+    language,
+    playPcm24kChunk,
+    startSpeechRecognitionFallback,
+    startWaveLoop,
+    stopScheduledAudio,
+  ]);
+
+  useEffect(() => {
+    if (activationSignal > prevSignalRef.current) {
+      prevSignalRef.current = activationSignal;
+      void startLiveConversation();
+    }
+  }, [activationSignal, startLiveConversation]);
+
+  return (
+    <div
+      id="voice-advisor"
+      className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 shadow-[0_14px_38px_rgba(15,23,42,0.08)] sm:p-6 dark:border-indigo-500/25 dark:bg-[#10162B] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+    >
+      <div>
+        {/* Card Header: Strategist Label + Clean Unboxed Language Selector */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3 dark:border-indigo-500/20">
+          <div className="flex items-center gap-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+            <Volume2
+              className="h-3.5 w-3.5 text-[#4F46E5] dark:text-[#818CF8]"
+              aria-hidden="true"
+            />
+            <span>
+              {language === 'hi'
+                ? 'रियल-टाइम वॉइस ग्रोथ स्ट्रैटेजिस्ट'
+                : 'Real-Time Voice Growth Strategist'}
+            </span>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Voice advisor language mode"
+            className="flex items-center gap-1.5 text-xs"
+          >
+            {(['Hindi', 'English', 'Hinglish'] as AdvisorMode[]).map((item, idx) => (
+              <span key={item} className="inline-flex items-center gap-1.5">
+                {idx > 0 && (
+                  <span aria-hidden="true" className="text-neutral-400 dark:text-neutral-500">
+                    ·
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setMode(item)}
+                  aria-pressed={mode === item}
+                  className={`min-h-[28px] px-0.5 font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    mode === item
+                      ? 'font-semibold text-[#1D4ED8] underline underline-offset-4 dark:text-[#60A5FA]'
+                      : 'text-neutral-500 hover:text-neutral-900 dark:text-indigo-200/75 dark:hover:text-white'
+                  }`}
+                >
+                  {item}
+                </button>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Title & Hindi Explanation */}
+        <h2 className="mt-4 font-display text-lg font-bold leading-snug tracking-tight text-neutral-950 sm:text-xl dark:text-white">
+          {language === 'hi'
+            ? 'अपने एड बजट, SEO या फ़नल रणनीति के बारे में लाइव पूछें'
+            : 'Ask About Your Ad Budget, SEO, or Funnel Strategy Live'}
+        </h2>
+
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-indigo-100/80">
+          अपने बिज़नेस के लिए सही मार्केटिंग प्लान, Meta/Google Ads ROI या SEO रोडमैप के बारे
+          में हमारे रियल-टाइम वॉइस एडवाइज़र से सीधे बात करें।
+        </p>
+
+        {/* Interactive Audio Waveform Panel */}
+        <div
+          aria-label="Live audio activity waveform"
+          className="mt-5 flex h-20 items-center justify-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-100 px-4 sm:gap-2 dark:border-indigo-500/20 dark:bg-[#0A0F24]"
+        >
+          {bars.map((scale, index) => (
+            <span
+              key={index}
+              className={`block h-12 w-1.5 origin-center rounded-full transition-transform duration-100 ${
+                isLiveActive || isSpeaking || isAskingText
+                  ? 'bg-[#4F46E5] dark:bg-[#818CF8]'
+                  : 'bg-[#4F46E5]/70 dark:bg-[#6366F1]'
+              }`}
+              style={{ transform: `scaleY(${scale.toFixed(2)})` }}
+            />
+          ))}
+        </div>
+
+        {/* Live Status / Error / Transcript Feedback */}
+        {(statusMessage || errorMessage || transcript.length > 0) && (
+          <div className="mt-3 space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-xs dark:border-neutral-800 dark:bg-[#0A0F1D]">
+            {statusMessage && !errorMessage && (
+              <p className="font-medium text-[#1D4ED8] dark:text-[#93C5FD]">
+                {statusMessage}
+              </p>
+            )}
+
+            {errorMessage && (
+              <div className="space-y-1.5 text-amber-800 dark:text-amber-300">
+                <p>{errorMessage}</p>
+                <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={onBookAudit}
+                    className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] underline underline-offset-2 dark:text-[#60A5FA]"
+                  >
+                    <span>
+                      {language === 'hi' ? 'फ्री ऑडिट फ़ॉर्म खोलें' : 'Open Free Audit Form'}
+                    </span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                  <a
+                    href={buildWhatsAppUrl(
+                      'Namaste Shivay Growth Studio! I want to discuss my ad budget & marketing strategy.',
+                      WHATSAPP_NUMBER
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                  >
+                    WhatsApp +91 92596 38078
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {transcript.length > 0 && (
+              <div className="max-h-32 space-y-1.5 overflow-y-auto pr-1">
+                {transcript.map((item) => (
+                  <p
+                    key={item.id}
+                    className="leading-relaxed text-neutral-700 dark:text-neutral-200"
+                  >
+                    <span className="font-semibold text-neutral-950 dark:text-white">
+                      {item.role === 'user'
+                        ? language === 'hi'
+                          ? 'आप: '
+                          : 'You: '
+                        : language === 'hi'
+                          ? 'स्ट्रैटेजिस्ट: '
+                          : 'Strategist: '}
+                    </span>
+                    {item.text}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Action Area: Start Voice Button + Quick Question Input + Plan Footer */}
+      <div className="mt-5">
+        <button
+          type="button"
+          onClick={startLiveConversation}
+          className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] ${
+            isLiveActive
+              ? 'bg-rose-600 hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500'
+              : 'bg-[#5B4DFB] hover:bg-[#4F46E5] dark:bg-[#5B4DFB] dark:hover:bg-[#6D60FF]'
+          }`}
+        >
+          {isConnecting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>
+                {language === 'hi' ? 'कनेक्ट हो रहा है...' : 'Connecting Live Voice...'}
+              </span>
+            </>
+          ) : isLiveActive ? (
+            <>
+              <MicOff className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {language === 'hi'
+                  ? 'लाइव वॉइस कॉल समाप्त करें'
+                  : 'End Live Voice Conversation'}
+              </span>
+            </>
+          ) : (
+            <>
+              <Mic className="h-4 w-4" aria-hidden="true" />
+              <span>
+                {language === 'hi'
+                  ? 'रियल-टाइम वॉइस बातचीत शुरू करें'
+                  : 'Start Real-Time Voice Conversation'}
+              </span>
+            </>
+          )}
+        </button>
+
+        {/* Quick Topic Prompts + Text Input Fallback */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {QUICK_TOPICS.map((topic) => (
+            <button
+              key={topic.labelEn}
+              type="button"
+              disabled={isAskingText}
+              onClick={() =>
+                handleAskText(language === 'hi' ? topic.promptHi : topic.promptEn)
+              }
+              className="min-h-[34px] rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-100 whitespace-nowrap shrink-0 disabled:opacity-50 dark:border-indigo-500/20 dark:bg-[#0D1326] dark:text-indigo-100 dark:hover:bg-indigo-950/60"
+            >
+              {language === 'hi' ? topic.labelHi : topic.labelEn}
+            </button>
+          ))}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void handleAskText();
+          }}
+          className="mt-2.5 flex items-center gap-2"
+        >
+          <input
+            ref={textInputRef}
+            type="text"
+            value={textQuestion}
+            onChange={(e) => setTextQuestion(e.target.value)}
+            placeholder={
+              language === 'hi'
+                ? 'या यहाँ टाइप करके पूछें (जैसे: Meta Ads ROI)...'
+                : 'Or type a question (e.g., Best ₹15k Meta Ads plan)...'
+            }
+            className="min-h-[42px] flex-1 rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-xs text-neutral-950 placeholder:text-neutral-400 focus:border-[#4F46E5] focus:outline-none dark:border-indigo-500/25 dark:bg-[#0A0F24] dark:text-white dark:placeholder:text-indigo-200/45"
+          />
+          <button
+            type="submit"
+            disabled={isAskingText || !textQuestion.trim()}
+            aria-label={language === 'hi' ? 'प्रश्न भेजें' : 'Send question'}
+            className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center rounded-xl border border-neutral-300 bg-neutral-100 px-3 text-neutral-800 transition-colors hover:bg-neutral-200 disabled:opacity-45 dark:border-indigo-500/30 dark:bg-indigo-950/60 dark:text-indigo-100 dark:hover:bg-indigo-900"
+          >
+            {isAskingText ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </form>
+
+        <p className="mt-3 text-center text-xs text-neutral-500 dark:text-indigo-200/65">
+          {language === 'hi'
+            ? 'तुरंत ऑडियो जवाब · Starter, Growth और Full-Stack Studio (कस्टम कोट) की तुलना करें'
+            : 'Instant audio response · Compare Starter, Growth & Full-Stack Studio plans'}
+        </p>
+      </div>
+    </div>
+  );
+}

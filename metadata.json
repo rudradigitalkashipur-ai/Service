@@ -1,0 +1,6 @@
+{
+  "name": "Shivay Growth Studio",
+  "description": "Digital marketing, local SEO, custom websites, and WhatsApp automation studio for local businesses in Kashipur, Uttarakhand.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
