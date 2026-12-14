@@ -24,6 +24,89 @@
   }
 }
 
+@layer utilities {
+  .surface-3d {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+      0 6px 0 -2px rgba(203, 213, 225, 0.85),
+      0 16px 34px -8px rgba(15, 23, 42, 0.14);
+  }
+
+  .dark .surface-3d {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+      0 6px 0 -2px rgba(15, 23, 42, 0.95),
+      0 22px 44px -10px rgba(0, 0, 0, 0.65);
+  }
+
+  .btn-3d-amber {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.45) inset,
+      0 4px 0 0 #B45309,
+      0 10px 20px -4px rgba(234, 179, 8, 0.35);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+  .btn-3d-amber:active {
+    transform: translateY(3px);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.35) inset,
+      0 1px 0 0 #B45309,
+      0 4px 10px -2px rgba(234, 179, 8, 0.25);
+  }
+
+  .btn-3d-indigo {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.3) inset,
+      0 4px 0 0 #3730A3,
+      0 12px 24px -6px rgba(79, 70, 229, 0.42);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+  .btn-3d-indigo:active {
+    transform: translateY(3px);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+      0 1px 0 0 #3730A3,
+      0 4px 10px -2px rgba(79, 70, 229, 0.3);
+  }
+
+  .btn-3d-blue {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.28) inset,
+      0 4px 0 0 #1E3A8A,
+      0 10px 20px -6px rgba(29, 78, 216, 0.35);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+  .btn-3d-blue:active {
+    transform: translateY(3px);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+      0 1px 0 0 #1E3A8A,
+      0 4px 8px -2px rgba(29, 78, 216, 0.25);
+  }
+
+  .btn-3d-neutral {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+      0 4px 0 0 #CBD5E1,
+      0 8px 18px -6px rgba(15, 23, 42, 0.12);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+  .dark .btn-3d-neutral {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+      0 4px 0 0 #1E1B4B,
+      0 10px 22px -6px rgba(0, 0, 0, 0.55);
+  }
+  .btn-3d-neutral:active {
+    transform: translateY(3px);
+  }
+
+  .scene-3d-stage {
+    perspective: 1100px;
+    transform-style: preserve-3d;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

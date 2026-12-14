@@ -65,10 +65,34 @@ const QUICK_TOPICS: {
   },
 ];
 
-function float32ToPcm16Base64(float32: Float32Array): string {
-  const int16 = new Int16Array(float32.length);
-  for (let i = 0; i < float32.length; i += 1) {
-    const s = Math.max(-1, Math.min(1, float32[i]));
+function resampleFloat32(input: Float32Array, fromRate: number, toRate: number): Float32Array {
+  if (fromRate === toRate || fromRate <= 0) return input;
+  const ratio = fromRate / toRate;
+  const newLength = Math.max(1, Math.round(input.length / ratio));
+  const output = new Float32Array(newLength);
+  for (let i = 0; i < newLength; i += 1) {
+    const idx = i * ratio;
+    const low = Math.floor(idx);
+    const high = Math.min(low + 1, input.length - 1);
+    const frac = idx - low;
+    output[i] = input[low] * (1 - frac) + input[high] * frac;
+  }
+  return output;
+}
+
+function createSafeAudioContext(preferredRate: number): AudioContext {
+  try {
+    return new AudioContext({ sampleRate: preferredRate });
+  } catch {
+    return new AudioContext();
+  }
+}
+
+function float32ToPcm16Base64(float32: Float32Array, inputRate = 16000): string {
+  const resampled = resampleFloat32(float32, inputRate, 16000);
+  const int16 = new Int16Array(resampled.length);
+  for (let i = 0; i < resampled.length; i += 1) {
+    const s = Math.max(-1, Math.min(1, resampled[i]));
     int16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
   }
   const bytes = new Uint8Array(int16.buffer);
@@ -140,7 +164,8 @@ export function VoiceAdvisorCard({
     checked: boolean;
     hasBackend: boolean;
     liveWs: boolean;
-  }>({ checked: false, hasBackend: true, liveWs: true });
+    geminiConfigured: boolean;
+  }>({ checked: false, hasBackend: true, liveWs: true, geminiConfigured: true });
 
   const wsRef = useRef<WebSocket | null>(null);
   const inputCtxRef = useRef<AudioContext | null>(null);
@@ -165,22 +190,37 @@ export function VoiceAdvisorCard({
         const contentType = res.headers.get('content-type') ?? '';
         if (!res.ok || !contentType.includes('application/json')) {
           if (!cancelled) {
-            setBackendCaps({ checked: true, hasBackend: false, liveWs: false });
+            setBackendCaps({
+              checked: true,
+              hasBackend: false,
+              liveWs: false,
+              geminiConfigured: false,
+            });
           }
           return;
         }
-        const data = (await res.json()) as { ok?: boolean; liveWs?: boolean };
+        const data = (await res.json()) as {
+          ok?: boolean;
+          liveWs?: boolean;
+          geminiConfigured?: boolean;
+        };
         if (!cancelled) {
           setBackendCaps({
             checked: true,
             hasBackend: Boolean(data.ok),
             liveWs: Boolean(data.liveWs),
+            geminiConfigured: Boolean(data.geminiConfigured),
           });
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setBackendCaps({ checked: true, hasBackend: false, liveWs: false });
+          setBackendCaps({
+            checked: true,
+            hasBackend: false,
+            liveWs: false,
+            geminiConfigured: false,
+          });
         }
       });
 
@@ -408,9 +448,16 @@ export function VoiceAdvisorCard({
         return;
       }
 
-      if (backendCaps.checked && !backendCaps.hasBackend) {
+      if (backendCaps.checked && (!backendCaps.hasBackend || !backendCaps.geminiConfigured)) {
         const replyText = getStaticHostReply(query, modeRef.current);
         appendTranscript('advisor', replyText);
+        if (!backendCaps.geminiConfigured && backendCaps.hasBackend) {
+          setStatusMessage(
+            language === 'hi'
+              ? 'ब्राउज़र वॉइस मोड सक्रिय · सर्वर AI के लिए GEMINI_API_KEY जोड़ें।'
+              : 'Browser Voice Mode active · Add GEMINI_API_KEY on host for Gemini AI.'
+          );
+        }
         speakBrowserVoice(replyText, modeRef.current);
         return;
       }
@@ -441,7 +488,12 @@ export function VoiceAdvisorCard({
 
         const contentType = res.headers.get('content-type') ?? '';
         if (!contentType.includes('application/json')) {
-          setBackendCaps({ checked: true, hasBackend: false, liveWs: false });
+          setBackendCaps({
+            checked: true,
+            hasBackend: false,
+            liveWs: false,
+            geminiConfigured: false,
+          });
           const replyText = getStaticHostReply(query, modeRef.current);
           appendTranscript('advisor', replyText);
           speakBrowserVoice(replyText, modeRef.current);
@@ -513,6 +565,7 @@ export function VoiceAdvisorCard({
     [
       appendTranscript,
       backendCaps.checked,
+      backendCaps.geminiConfigured,
       backendCaps.hasBackend,
       isAskingText,
       language,
@@ -602,7 +655,10 @@ export function VoiceAdvisorCard({
     );
     setIsConnecting(true);
 
-    if (backendCaps.checked && (!backendCaps.hasBackend || !backendCaps.liveWs)) {
+    if (
+      backendCaps.checked &&
+      (!backendCaps.hasBackend || !backendCaps.liveWs || !backendCaps.geminiConfigured)
+    ) {
       startSpeechRecognitionFallback();
       return;
     }
@@ -635,8 +691,10 @@ export function VoiceAdvisorCard({
       return;
     }
 
-    const inputCtx = new AudioContext({ sampleRate: 16000 });
-    const outputCtx = new AudioContext({ sampleRate: 24000 });
+    const inputCtx = createSafeAudioContext(16000);
+    const outputCtx = createSafeAudioContext(24000);
+    await inputCtx.resume().catch(() => {});
+    await outputCtx.resume().catch(() => {});
     inputCtxRef.current = inputCtx;
     outputCtxRef.current = outputCtx;
 
@@ -677,7 +735,7 @@ export function VoiceAdvisorCard({
         if (rms > 0.015) {
           levelRef.current = Math.max(levelRef.current, Math.min(1, rms * 6));
         }
-        const pcmBase64 = float32ToPcm16Base64(channelData);
+        const pcmBase64 = float32ToPcm16Base64(channelData, inputCtx.sampleRate);
         ws.send(JSON.stringify({ audio: pcmBase64 }));
       };
     };
@@ -732,6 +790,7 @@ export function VoiceAdvisorCard({
   }, [
     appendTranscript,
     backendCaps.checked,
+    backendCaps.geminiConfigured,
     backendCaps.hasBackend,
     backendCaps.liveWs,
     cleanupLiveSession,
@@ -897,7 +956,7 @@ export function VoiceAdvisorCard({
         <button
           type="button"
           onClick={startLiveConversation}
-          className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] ${
+          className={`btn-3d-indigo inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] ${
             isLiveActive
               ? 'bg-rose-600 hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500'
               : 'bg-[#5B4DFB] hover:bg-[#4F46E5] dark:bg-[#5B4DFB] dark:hover:bg-[#6D60FF]'

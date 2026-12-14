@@ -28,7 +28,6 @@ function createProceduralScreenTexture(
     ctx.fillStyle = '#0B1120';
     ctx.fillRect(0, 0, 512, 320);
 
-    // Header bar
     ctx.fillStyle = '#1E293B';
     ctx.fillRect(20, 20, 472, 42);
     ctx.fillStyle = accentHex;
@@ -42,7 +41,6 @@ function createProceduralScreenTexture(
     ctx.font = '16px sans-serif';
     ctx.fillText(subtitle, 24, 96);
 
-    // Metric bars
     const bars = [0.68, 0.88, 0.54, 0.94];
     bars.forEach((ratio, idx) => {
       const y = 132 + idx * 40;
@@ -80,8 +78,7 @@ function createContactShadowTexture(): THREE.CanvasTexture {
 
 function buildServiceGroup(
   pillar: Studio3DPillar,
-  maxAnisotropy: number,
-  isSoftwareGl: boolean
+  maxAnisotropy: number
 ): { group: THREE.Group; floatParts: THREE.Object3D[]; clickableMeshes: THREE.Mesh[] } {
   const group = new THREE.Group();
   group.position.set(pillar.position[0], 0, pillar.position[2]);
@@ -92,25 +89,25 @@ function buildServiceGroup(
   const accentColor = `#${pillar.accentHex.toString(16).padStart(6, '0')}`;
 
   const pedestalMat = new THREE.MeshStandardMaterial({
-    color: 0x1e293b,
-    roughness: 0.72,
-    metalness: 0.2,
+    color: 0x334155,
+    roughness: 0.58,
+    metalness: 0.18,
   });
 
   const trimMat = new THREE.MeshStandardMaterial({
     color: pillar.accentHex,
-    roughness: 0.28,
-    metalness: 0.75,
+    roughness: 0.32,
+    metalness: 0.35,
+    emissive: pillar.accentHex,
+    emissiveIntensity: 0.22,
   });
 
-  const brushedMetalMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd4d4d8,
-    roughness: 0.2,
-    metalness: 0.92,
-    clearcoat: isSoftwareGl ? 0 : 0.4,
+  const brushedMetalMat = new THREE.MeshStandardMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.34,
+    metalness: 0.38,
   });
 
-  // Base Pedestal (3-tier grounded bottom-center)
   const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.92, 0.16, 32), pedestalMat);
   basePlate.position.y = 0.08;
   basePlate.castShadow = true;
@@ -127,9 +124,8 @@ function buildServiceGroup(
   upperDeck.castShadow = true;
   group.add(upperDeck);
 
-  // Invisible simplified proxy collision mesh for crisp tap/click raycasting
   const hitProxy = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.95, 0.95, 2.2, 16),
+    new THREE.CylinderGeometry(0.98, 0.98, 2.2, 16),
     new THREE.MeshBasicMaterial({ visible: false })
   );
   hitProxy.position.y = 1.1;
@@ -139,7 +135,6 @@ function buildServiceGroup(
   clickableMeshes.push(hitProxy);
 
   if (pillar.id === 'web') {
-    // 5-part Storefront Display Rig
     const stand = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.55, 0.14), brushedMetalMat);
     stand.position.set(0, 0.52, -0.15);
     stand.castShadow = true;
@@ -172,7 +167,6 @@ function buildServiceGroup(
     group.add(crownBadge);
     floatParts.push(crownBadge);
   } else if (pillar.id === 'reels') {
-    // Smartphone Reels Studio + Ring Light
     const phoneBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.38, 0.07), brushedMetalMat);
     phoneBody.position.set(0, 1.05, 0);
     phoneBody.castShadow = true;
@@ -198,7 +192,6 @@ function buildServiceGroup(
     group.add(ringLight);
     floatParts.push(ringLight);
   } else if (pillar.id === 'seo') {
-    // Sculpted 3D Map Pin via LatheGeometry + Orbital Radar
     const pinPoints = [
       new THREE.Vector2(0.01, 0),
       new THREE.Vector2(0.18, 0.35),
@@ -225,7 +218,6 @@ function buildServiceGroup(
     group.add(radarRing);
     floatParts.push(radarRing);
   } else if (pillar.id === 'whatsapp') {
-    // WhatsApp Bot Monolith + Signal Nodes
     const monolith = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.02, 0.18), trimMat);
     monolith.position.set(0, 0.92, 0);
     monolith.castShadow = true;
@@ -251,7 +243,6 @@ function buildServiceGroup(
     pointerTail.position.set(-0.26, 0.36, 0);
     group.add(pointerTail);
   } else {
-    // Performance Ads 3D Bar Graph + Crown
     const heights = [0.45, 0.72, 1.02, 1.32];
     heights.forEach((h, i) => {
       const bar = new THREE.Mesh(
@@ -316,85 +307,102 @@ export function Studio3DShowcase({
     const container = mountRef.current;
     if (!container) return;
 
-    let frameId = 0;
+    let rafId = 0;
+    let timerId = 0;
     let disposed = false;
 
-    const isSoftwareGl = (() => {
-      try {
-        const gl = document.createElement('canvas').getContext('webgl2');
-        if (!gl) return true;
-        const ext = gl.getExtension('WEBGL_debug_renderer_info');
-        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-        const gpu = String(gl.getParameter(param));
-        gl.getExtension('WEBGL_lose_context')?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-      } catch {
-        return true;
-      }
-    })();
-
-    let renderer: THREE.WebGLRenderer;
+    let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: true,
         powerPreference: 'high-performance',
       });
     } catch {
-      setWebglError(true);
-      return;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: false });
+      } catch {
+        setWebglError(true);
+        return;
+      }
     }
+
+    const isSoftwareGl = (() => {
+      try {
+        const gl = renderer.getContext();
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+        const gpu = String(gl.getParameter(param));
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return false;
+      }
+    })();
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.2;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    const width = container.clientWidth || 800;
-    const height = container.clientHeight || 460;
+    const width = Math.max(container.clientWidth, 320);
+    const height = Math.max(container.clientHeight, 360);
+    const aspect = width / height;
     renderer.setSize(width, height);
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
     container.appendChild(renderer.domElement);
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
       setWebglError(true);
     };
+    const handleContextRestored = () => {
+      setWebglError(false);
+    };
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
     const scene = new THREE.Scene();
     const bgLight = new THREE.Color(0xf1f5f9);
     const bgDark = new THREE.Color(0x090d16);
     const initialBg = themeRef.current === 'dark' ? bgDark : bgLight;
     scene.background = initialBg.clone();
-    scene.fog = new THREE.Fog(initialBg.clone(), 9, 24);
+    scene.fog = new THREE.Fog(initialBg.clone(), 12, 30);
 
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
-    pmremGenerator.dispose();
+    let envTarget: THREE.WebGLRenderTarget | null = null;
+    try {
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+      scene.environment = envTarget.texture;
+      roomEnv.dispose();
+      pmremGenerator.dispose();
+    } catch {
+      envTarget = null;
+    }
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 4.2, 7.6);
+    const isPortrait = aspect < 1;
+    const camera = new THREE.PerspectiveCamera(isPortrait ? 52 : 42, aspect, 0.1, 100);
+    camera.position.set(0, isPortrait ? 5.2 : 4.2, isPortrait ? 10.4 : 7.6);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.06;
     controls.minDistance = 3.2;
-    controls.maxDistance = 12;
+    controls.maxDistance = 15;
     controls.maxPolarAngle = Math.PI / 2.08;
     controls.minPolarAngle = 0.25;
     controls.enablePan = false;
-    controls.autoRotate = !isSoftwareGl && autoOrbitRef.current;
-    controls.autoRotateSpeed = 0.8;
+    controls.autoRotate = autoOrbitRef.current;
+    controls.autoRotateSpeed = isSoftwareGl ? 1.4 : 0.85;
 
-    // 3-Point Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.9);
+    // 3-Point Studio Lighting (keeps objects vibrant even without PMREM IBL)
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 1.1);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.3);
     keyLight.position.set(5, 8, 5);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -406,11 +414,15 @@ export function Studio3DShowcase({
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.1);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.25);
     rimLight.position.set(-6, 4, -5);
     scene.add(rimLight);
 
-    // Architectural Stage Floor + Contact Shadow
+    const fillLight = new THREE.PointLight(0x818cf8, 1.4, 18);
+    fillLight.position.set(0, 3.5, 4);
+    scene.add(fillLight);
+
+    // Stage Floor & Architectural Grid
     const floorMat = new THREE.MeshStandardMaterial({
       color: themeRef.current === 'dark' ? 0x0f172a : 0xe2e8f0,
       roughness: 0.88,
@@ -424,7 +436,7 @@ export function Studio3DShowcase({
 
     const grid = new THREE.GridHelper(16, 24, 0x3b82f6, 0x64748b);
     grid.position.y = 0.002;
-    (grid.material as THREE.Material).opacity = 0.18;
+    (grid.material as THREE.Material).opacity = 0.22;
     (grid.material as THREE.Material).transparent = true;
     scene.add(grid);
 
@@ -437,8 +449,7 @@ export function Studio3DShowcase({
     STUDIO_3D_PILLARS.forEach((pillar) => {
       const { group, floatParts, clickableMeshes: proxies } = buildServiceGroup(
         pillar,
-        maxAnisotropy,
-        isSoftwareGl
+        maxAnisotropy
       );
       scene.add(group);
       clickableMeshes.push(...proxies);
@@ -465,16 +476,21 @@ export function Studio3DShowcase({
       renderer.compile(scene, camera);
     }
 
-    // Smooth camera focus target
     let transitioning = false;
-    const targetCamPos = new THREE.Vector3(0, 4.2, 7.6);
+    const targetCamPos = new THREE.Vector3(0, isPortrait ? 5.2 : 4.2, isPortrait ? 10.4 : 7.6);
     const targetLookAt = new THREE.Vector3(0, 0.9, 0);
 
     focusCameraRef.current = (id: Studio3DPillar['id']) => {
       const p = STUDIO_3D_PILLARS.find((item) => item.id === id);
       if (!p) return;
+      const curAspect = (container.clientWidth || 360) / (container.clientHeight || 420);
+      const mobileShift = curAspect < 1 ? 1.15 : 0;
       targetLookAt.set(p.position[0], 0.95, p.position[2]);
-      targetCamPos.set(p.position[0] * 0.75 + 0.6, 3.2, p.position[2] + 4.4);
+      targetCamPos.set(
+        p.position[0] * 0.72 + 0.55,
+        3.2 + mobileShift * 0.5,
+        p.position[2] + 4.4 + mobileShift
+      );
       transitioning = true;
       triggerRenderRef.current();
     };
@@ -483,7 +499,6 @@ export function Studio3DShowcase({
       transitioning = false;
     });
 
-    // Click / Tap Raycasting (layer 1 proxies)
     const raycaster = new THREE.Raycaster();
     raycaster.layers.set(1);
     const pointer = new THREE.Vector2();
@@ -496,8 +511,9 @@ export function Studio3DShowcase({
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      if (!renderer) return;
       const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
-      if (dist > 8) return; // Ignore orbit drags
+      if (dist > 10) return;
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -514,47 +530,33 @@ export function Studio3DShowcase({
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
 
-    // On-demand + paced software WebGL render loop
     let renderBusy = false;
     let renderDirty = false;
     let explodeProgress = 0;
     const clock = new THREE.Clock();
 
-    function afterDraw(cb: () => void) {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
-      if (!gl || typeof gl.fenceSync !== 'function') {
-        frameId = window.setTimeout(cb, 80);
-        return;
+    function scheduleNextFrame(cb: () => void) {
+      if (disposed) return;
+      if (isSoftwareGl) {
+        timerId = window.setTimeout(cb, 120);
+      } else {
+        rafId = requestAnimationFrame(cb);
       }
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      const poll = () => {
-        if (disposed) return;
-        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (state === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
     }
 
     function requestRender() {
-      if (disposed) return;
+      if (disposed || !renderer) return;
       if (renderBusy) {
         renderDirty = true;
         return;
       }
       renderBusy = true;
 
-      frameId = requestAnimationFrame(() => {
-        if (disposed) return;
+      rafId = requestAnimationFrame(() => {
+        if (disposed || !renderer) return;
         renderDirty = false;
-        const dt = Math.min(clock.getDelta(), 0.05);
+        const dt = Math.min(clock.getDelta(), 0.08);
 
-        // Sync background & floor colors cleanly with theme
         const targetBg = themeRef.current === 'dark' ? bgDark : bgLight;
         (scene.background as THREE.Color).copy(targetBg);
         if (scene.fog instanceof THREE.Fog) {
@@ -562,17 +564,15 @@ export function Studio3DShowcase({
         }
         floorMat.color.setHex(themeRef.current === 'dark' ? 0x0f172a : 0xe2e8f0);
 
-        // Smooth exploded view interpolation
         const targetExplode = explodedRef.current ? 1 : 0;
         const nextExplode = THREE.MathUtils.damp(explodeProgress, targetExplode, 7, dt);
         const explodeSettled = Math.abs(nextExplode - targetExplode) < 0.005;
         explodeProgress = explodeSettled ? targetExplode : nextExplode;
 
         floatEntries.forEach((entry, i) => {
-          entry.obj.position.y = entry.baseY + explodeProgress * (0.28 + (i % 3) * 0.14);
+          entry.obj.position.y = entry.baseY + explodeProgress * (0.3 + (i % 3) * 0.15);
         });
 
-        // Smooth camera preset interpolation
         let camSettled = true;
         if (transitioning) {
           camera.position.x = THREE.MathUtils.damp(camera.position.x, targetCamPos.x, 5, dt);
@@ -592,22 +592,14 @@ export function Studio3DShowcase({
           }
         }
 
-        controls.autoRotate = !isSoftwareGl && autoOrbitRef.current && !transitioning;
+        controls.autoRotate = autoOrbitRef.current && !transitioning;
         controls.update();
 
         renderer.render(scene, camera);
 
-        const done = () => {
-          renderBusy = false;
-          if (renderDirty || !explodeSettled || !camSettled || (!isSoftwareGl && autoOrbitRef.current)) {
-            requestRender();
-          }
-        };
-
-        if (isSoftwareGl) {
-          afterDraw(done);
-        } else {
-          done();
+        renderBusy = false;
+        if (renderDirty || !explodeSettled || !camSettled || autoOrbitRef.current) {
+          scheduleNextFrame(requestRender);
         }
       });
     }
@@ -616,29 +608,40 @@ export function Studio3DShowcase({
     controls.addEventListener('change', requestRender);
 
     const handleResize = () => {
-      if (!container || disposed) return;
-      const w = container.clientWidth || 800;
-      const h = container.clientHeight || 460;
-      camera.aspect = w / h;
+      if (!container || disposed || !renderer) return;
+      const w = Math.max(container.clientWidth, 300);
+      const h = Math.max(container.clientHeight, 340);
+      const nextAspect = w / h;
+      camera.aspect = nextAspect;
+      camera.fov = nextAspect < 1 ? 52 : 42;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       requestRender();
     };
-    window.addEventListener('resize', handleResize);
 
-    // Initial render
+    window.addEventListener('resize', handleResize);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => handleResize())
+        : null;
+    resizeObserver?.observe(container);
+
     requestRender();
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
+      cancelAnimationFrame(rafId);
+      clearTimeout(timerId);
       window.removeEventListener('resize', handleResize);
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+      resizeObserver?.disconnect();
+      if (renderer) {
+        renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+        renderer.domElement.removeEventListener('pointerup', onPointerUp);
+        renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+        renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
+      }
       controls.dispose();
-      envTarget.dispose();
+      envTarget?.dispose();
       shadowTex.dispose();
       scene.traverse((obj) => {
         if ((obj as THREE.Mesh).isMesh) {
@@ -651,8 +654,8 @@ export function Studio3DShowcase({
           }
         }
       });
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
+      renderer?.dispose();
+      if (renderer && renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
@@ -689,20 +692,59 @@ export function Studio3DShowcase({
         </div>
 
         {/* 3D Canvas Viewport Container */}
-        <div className="relative mt-6 h-[420px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-slate-100 sm:h-[480px] dark:border-neutral-800 dark:bg-[#090D16]">
+        <div className="surface-3d relative mt-6 h-[420px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-slate-100 sm:h-[480px] dark:border-neutral-800 dark:bg-[#090D16]">
           {!webglError ? (
             <div ref={mountRef} className="h-full w-full touch-none" />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-              <p className="font-display text-lg font-semibold text-neutral-900 dark:text-white">
-                {language === 'hi'
-                  ? 'नीचे से कोई भी डिजिटल मार्केटिंग सर्विस चुनें'
-                  : 'Select a digital marketing service below'}
-              </p>
+            /* Rich Interactive CSS-3D Isometric Fallback Stage */
+            <div className="scene-3d-stage flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/60 to-slate-200 px-4 pb-16 dark:from-[#090D16] dark:via-[#0F172A] dark:to-[#111827]">
+              <div
+                className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-5"
+                style={{
+                  transform: `rotateX(${exploded ? 14 : 22}deg) rotateY(${
+                    autoOrbit ? -6 : 0
+                  }deg)`,
+                  transformStyle: 'preserve-3d',
+                  transition: 'transform 300ms ease-out',
+                }}
+              >
+                {STUDIO_3D_PILLARS.map((pillar, idx) => {
+                  const isSelected = activeId === pillar.id;
+                  const zOffset = isSelected ? 26 : exploded ? 14 + (idx % 2) * 10 : 4;
+                  const hex = `#${pillar.accentHex.toString(16).padStart(6, '0')}`;
+                  return (
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      onClick={() => setActiveId(pillar.id)}
+                      style={{
+                        transform: `translateZ(${zOffset}px)`,
+                        boxShadow: `0 ${isSelected ? 14 : 8}px 0 -2px ${hex}55, 0 18px 28px rgba(0,0,0,0.28)`,
+                      }}
+                      className={`flex flex-col items-start rounded-xl border p-3 text-left transition-all duration-200 ${
+                        isSelected
+                          ? 'border-[#1D4ED8] bg-white text-neutral-950 dark:border-[#60A5FA] dark:bg-[#17223B] dark:text-white'
+                          : 'border-neutral-300 bg-white/90 text-neutral-800 dark:border-neutral-700 dark:bg-[#111726]/95 dark:text-neutral-200'
+                      }`}
+                    >
+                      <span
+                        className="mb-2 block h-2.5 w-8 rounded-full"
+                        style={{ backgroundColor: hex }}
+                      />
+                      <span className="font-tabular text-[11px] font-semibold opacity-75">
+                        {pillar.index}
+                      </span>
+                      <span className="mt-0.5 font-display text-xs font-bold leading-tight">
+                        {language === 'hi' ? pillar.labelHi : pillar.labelEn}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 
-          {/* Top-Left Clean Spec Title (Non-occluding, solid translucent without backdrop-blur over WebGL) */}
+          {/* Top-Left Spec Card */}
           <div className="pointer-events-none absolute top-4 left-4 z-10 max-w-[260px] rounded-xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm dark:border-neutral-800 dark:bg-[#0F172A]/95">
             <div className="font-tabular text-[11px] font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
               {activePillar.index} · {language === 'hi' ? activePillar.metricHi : activePillar.metricEn}
@@ -712,7 +754,7 @@ export function Studio3DShowcase({
             </div>
           </div>
 
-          {/* Collapsible Bottom Control Dock (Zero Mid-Screen Occlusion) */}
+          {/* Collapsible Bottom Control Dock */}
           <div className="pointer-events-auto absolute bottom-3 left-1/2 z-10 flex w-[94%] max-w-3xl -translate-x-1/2 flex-col items-center">
             <button
               type="button"
@@ -734,7 +776,6 @@ export function Studio3DShowcase({
 
             {!dockCollapsed && (
               <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white/95 p-2 shadow-lg dark:border-neutral-800 dark:bg-[#0F172A]/95">
-                {/* 5 Service Tabs */}
                 <div className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0">
                   {STUDIO_3D_PILLARS.map((pillar) => {
                     const selected = activeId === pillar.id;
@@ -755,7 +796,6 @@ export function Studio3DShowcase({
                   })}
                 </div>
 
-                {/* Scene Controls */}
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
@@ -791,7 +831,7 @@ export function Studio3DShowcase({
         </div>
 
         {/* Selected 3D Service Details Strip */}
-        <div className="mt-5 flex flex-col justify-between gap-5 rounded-2xl border border-neutral-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6 dark:border-neutral-800 dark:bg-[#111726]">
+        <div className="surface-3d mt-5 flex flex-col justify-between gap-5 rounded-2xl border border-neutral-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6 dark:border-neutral-800 dark:bg-[#111726]">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
               <span className="font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
@@ -817,7 +857,7 @@ export function Studio3DShowcase({
             onClick={() =>
               onSelectService(language === 'hi' ? activePillar.titleHi : activePillar.titleEn)
             }
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] whitespace-nowrap shrink-0 dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+            className="btn-3d-blue inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1E40AF] whitespace-nowrap shrink-0 dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
           >
             <span>
               {language === 'hi' ? 'इस सेवा का ऑडिट बुक करें' : 'Book This Service'}

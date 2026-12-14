@@ -226,11 +226,11 @@ export function HeroSection({
               </p>
 
               {/* Hero Action Buttons */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={onPrimaryAction}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#FACC15] px-5 py-3 text-sm font-semibold text-neutral-950 shadow-sm transition-colors duration-150 hover:bg-[#EAB308] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] whitespace-nowrap shrink-0"
+                  className="btn-3d-amber inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#FACC15] px-5 py-3 text-sm font-semibold text-neutral-950 hover:bg-[#EAB308] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B45309] whitespace-nowrap shrink-0"
                 >
                   <Zap className="h-4 w-4" aria-hidden="true" />
                   <span>
@@ -241,7 +241,7 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={handleTalkToAdvisor}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] whitespace-nowrap shrink-0 dark:border-indigo-400/35 dark:bg-[#0E1530] dark:text-white dark:hover:bg-indigo-950/60"
+                  className="btn-3d-neutral inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-900 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] whitespace-nowrap shrink-0 dark:border-indigo-400/35 dark:bg-[#0E1530] dark:text-white dark:hover:bg-indigo-950/60"
                 >
                   <Mic
                     className="h-4 w-4 text-[#4F46E5] dark:text-[#818CF8]"
