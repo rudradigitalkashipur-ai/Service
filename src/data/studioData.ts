@@ -658,6 +658,471 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
       },
     ],
   },
+  {
+    id: 10,
+    category: 'food',
+    categoryLabel: 'Vegetables & Fresh Fruits',
+    categoryLabelHi: 'ताज़ी सब्ज़ियाँ व फल',
+    name: 'Kashipur Vegetable Hub',
+    nameHi: 'काशीपुर वेजिटेबल हब',
+    location: 'Kashipur, Uttarakhand',
+    locationHi: 'काशीपुर, उत्तराखंड',
+    tagline: 'Daily fresh vegetables & fruits with 250g/500g/1kg weight selector and WhatsApp cart.',
+    taglineHi: 'ताज़ी सब्ज़ियाँ और फल अब मोबाइल पर — 250g/500g/1kg वज़न विकल्प व सीधा WhatsApp ऑर्डर।',
+    desc: '16 daily produce items with morning mandi rates, instant weight options, search & category filters, and direct WhatsApp checkout.',
+    descHi: '16 ताज़ी सब्ज़ियाँ व फल, मंडी रेट लिस्ट, वज़न चुनने की सुविधा और तुरंत WhatsApp ऑर्डर कार्ट।',
+    outcome: 'Daily Morning Repeat Orders',
+    outcomeHi: 'रोज़ाना सुबह के नियमित ऑर्डर',
+    imageSrc: STUDIO_IMAGES.food,
+    whatsappGreeting:
+      'Namaste from Kashipur Vegetable Hub! Pick fresh morning mandi stock with 250g/500g/1kg packs for doorstep delivery.',
+    whatsappGreetingHi:
+      'काशीपुर वेजिटेबल हब में नमस्ते! आज की ताज़ी मंडी सब्ज़ियाँ व फल वज़न के अनुसार चुनकर ऑर्डर करें।',
+    whatsappQuickReplies: [
+      { en: 'Today Mandi Rate List', hi: 'आज की मंडी रेट लिस्ट' },
+      { en: 'Daily Sabzi Combo ₹199', hi: 'डेली सब्ज़ी कॉम्बो ₹199' },
+      { en: 'Fresh Fruit Basket', hi: 'ताज़ा फ्रूट बास्केट' },
+    ],
+    items: [
+      {
+        id: 'vh-1',
+        title: 'Fresh Potato & Onion Combo (2 kg each)',
+        titleHi: 'ताज़ा आलू व प्याज़ कॉम्बो (2-2 किलो)',
+        subtitle: 'Grade-A morning mandi stock · Free local delivery',
+        subtitleHi: 'सुबह की ताज़ी छँटी हुई सब्ज़ी · लोकल डिलीवरी',
+        priceLabel: '₹140',
+        numericPrice: 140,
+      },
+      {
+        id: 'vh-2',
+        title: 'Seasonal Green Sabzi Box (3 kg)',
+        titleHi: 'सीज़नल हरी सब्ज़ी बॉक्स (3 किलो)',
+        subtitle: 'Tomato, Spinach, Ladyfinger, Bottle Gourd & Lemon',
+        subtitleHi: 'टमाटर, पालक, भिंडी, लौकी और नींबू',
+        priceLabel: '₹199',
+        numericPrice: 199,
+      },
+      {
+        id: 'vh-3',
+        title: 'Himachali Fresh Apples (1 kg)',
+        titleHi: 'हिमाचली ताज़े सेब (1 किलो)',
+        subtitle: 'Hand-picked crispy orchard apples',
+        subtitleHi: 'ताज़े और मीठे सेब की सीधी पैकिंग',
+        priceLabel: '₹140 / kg',
+        numericPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 11,
+    category: 'food',
+    categoryLabel: 'Tiffin Subscription Portal',
+    categoryLabelHi: 'टिफ़िन मैनेजमेंट पोर्टल',
+    name: 'Tiwari Ji Tiffin',
+    nameHi: 'तिवारी जी टिफ़िन',
+    location: 'Kashipur, Uttarakhand',
+    locationHi: 'काशीपुर, उत्तराखंड',
+    tagline: '7-tab tiffin business management: daily menu broadcast, meal skips & kitchen roti report.',
+    taglineHi: 'घर जैसा खाना — स्मार्ट टिफ़िन पोर्टल, दैनिक मेन्यू ब्रॉडकास्ट, रोटी काउंट व पेमेंट ट्रैकर।',
+    desc: 'Automates daily WhatsApp menu broadcasts, student/working-professional meal skip logs, kitchen prep CSV counts, and monthly fee reminders.',
+    descHi: 'दैनिक मेन्यू WhatsApp पर भेजने, टिफ़िन स्किप लॉग, किचन रोटी/प्लेट गिनती और मंथली पेमेंट ट्रैकिंग का पूरा सिस्टम।',
+    outcome: '100% Automated Kitchen & Billing',
+    outcomeHi: '100% ऑटोमेटेड किचन व बिलिंग',
+    imageSrc: STUDIO_IMAGES.food,
+    whatsappGreeting:
+      'Namaste from Tiwari Ji Tiffin! View today’s home-style thali, pause a meal, or renew your monthly tiffin plan.',
+    whatsappGreetingHi:
+      'तिवारी जी टिफ़िन में नमस्ते! आज का मेन्यू देखने, मील स्किप करने या मंथली प्लान रिन्यू करने के लिए चुनें।',
+    whatsappQuickReplies: [
+      { en: 'Today Tiffin Thali ₹80', hi: 'आज की टिफ़िन थाली ₹80' },
+      { en: '26-Day Monthly Plan ₹2,100', hi: '26-दिन मंथली प्लान ₹2,100' },
+      { en: 'Skip Tonight Meal', hi: 'आज रात का टिफ़िन स्किप करें' },
+    ],
+    items: [
+      {
+        id: 'tt-1',
+        title: 'Single Home-Style Thali',
+        titleHi: 'सिंगल होम-स्टाइल टिफ़िन थाली',
+        subtitle: 'Dal, seasonal sabzi, 4 butter rotis, jeera rice & salad',
+        subtitleHi: 'दाल, सब्ज़ी, 4 रोटी, जीरा राइस और सलाद',
+        priceLabel: '₹80 / थाली',
+        numericPrice: 80,
+      },
+      {
+        id: 'tt-2',
+        title: 'Monthly Subscription (26 Days)',
+        titleHi: 'मासिक टिफ़िन प्लान (26 दिन)',
+        subtitle: 'Includes automated WhatsApp skip log & UPI renewal reminder',
+        subtitleHi: 'ऑटोमेटेड मील स्किप व UPI रिन्यूअल रिमाइंडर शामिल',
+        priceLabel: '₹2,100',
+        numericPrice: 2100,
+      },
+    ],
+  },
+  {
+    id: 12,
+    category: 'food',
+    categoryLabel: 'Online Grocery Basket',
+    categoryLabelHi: 'ऑनलाइन ग्रोसरी बास्केट',
+    name: 'XYZ Basket Shopping',
+    nameHi: 'XYZ बास्केट शॉपिंग',
+    location: 'Kashipur, Uttarakhand',
+    locationHi: 'काशीपुर, उत्तराखंड',
+    tagline: '20 daily essentials across 7 categories with ₹499+ free delivery basket & WhatsApp sync.',
+    taglineHi: 'हर ज़रूरत एक ही बास्केट में — 20 डेली प्रोडक्ट्स, ₹499+ फ्री डिलीवरी और WhatsApp चेकआउट।',
+    desc: 'Full neighbourhood supermart portal featuring search, price sorting, dairy/staples/bakery categories, and one-tap WhatsApp order confirmation.',
+    descHi: 'सर्च, प्राइस सॉर्टिंग, डेयरी/किराना कैटेगरी और ₹499+ पर मुफ़्त होम डिलीवरी के साथ पूरा ऑनलाइन स्टोर।',
+    outcome: '₹499+ Higher Average Basket Size',
+    outcomeHi: 'ऑर्डर वैल्यू में +40% बढ़त',
+    imageSrc: STUDIO_IMAGES.food,
+    whatsappGreeting:
+      'Welcome to XYZ Basket! Orders above ₹499 qualify for FREE home delivery across Kashipur.',
+    whatsappGreetingHi:
+      'XYZ बास्केट में आपका स्वागत है! ₹499 से ऊपर के हर ऑर्डर पर काशीपुर में मुफ़्त होम डिलीवरी पाएं।',
+    whatsappQuickReplies: [
+      { en: 'Free Delivery ₹499+ Offer', hi: '₹499+ फ्री डिलीवरी ऑफ़र' },
+      { en: 'Morning Milk & Bread', hi: 'सुबह का दूध व ब्रेड' },
+      { en: 'Monthly Kirana Essentials', hi: 'मंथली किराना लिस्ट' },
+    ],
+    items: [
+      {
+        id: 'xb-1',
+        title: 'Basmati Rice & Atta Value Pack',
+        titleHi: 'बासमती चावल व आटा वैल्यू पैक',
+        subtitle: 'Premium Chakki Atta 5 kg + Aged Basmati 2 kg',
+        subtitleHi: 'चक्की आटा 5 kg + बासमती चावल 2 kg',
+        priceLabel: '₹420',
+        numericPrice: 420,
+      },
+      {
+        id: 'xb-2',
+        title: 'Morning Dairy & Breakfast Basket',
+        titleHi: 'मॉर्निंग डेयरी व ब्रेकफ़ास्ट बास्केट',
+        subtitle: 'Fresh Milk 1L, Paneer 200g, Curd 400g & Brown Bread',
+        subtitleHi: 'ताज़ा दूध 1L, पनीर, दही और ब्राउन ब्रेड',
+        priceLabel: '₹215',
+        numericPrice: 215,
+      },
+    ],
+  },
+  {
+    id: 13,
+    category: 'food',
+    categoryLabel: 'Multi-Restaurant Delivery',
+    categoryLabelHi: 'मल्टी-रेस्टोरेंट डिलीवरी',
+    name: 'FoodCosta',
+    nameHi: 'फ़ूडकोस्टा (FoodCosta)',
+    location: 'Kashipur, Uttarakhand',
+    locationHi: 'काशीपुर, उत्तराखंड',
+    tagline: 'Hyper-local 5-restaurant delivery hub with live menu cart and direct rider dispatch.',
+    taglineHi: 'काशीपुर के 5 टॉप रेस्टोरेंट से ताज़ा खाना झटपट ऑर्डर करने का 0% कमीशन लोकल प्लैटफ़ॉर्म।',
+    desc: 'Multi-outlet food ordering web app uniting North Indian, Pizza, Chinese & Bakery kitchens with instant delivery/pickup checkout.',
+    descHi: 'नॉर्थ इंडियन, पिज़्ज़ा, चाइनीज़ और बेकरी आउटलेट्स के लाइव मेन्यू कार्ट व सीधी WhatsApp डिलीवरी डिस्पैच।',
+    outcome: '5 Local Kitchens Unified',
+    outcomeHi: '5 लोकल किचन एक साथ लाइव',
+    imageSrc: STUDIO_IMAGES.food,
+    whatsappGreeting:
+      'Welcome to FoodCosta Kashipur! Pick dishes from Shivay Kitchen, Pizza Palace, or China Town for fast delivery.',
+    whatsappGreetingHi:
+      'FoodCosta काशीपुर में आपका स्वागत है! अपने पसंदीदा रेस्टोरेंट से गरमा-गरम खाना ऑर्डर करें।',
+    whatsappQuickReplies: [
+      { en: 'Paneer Butter Masala + Naan', hi: 'पनीर बटर मसाला + नान' },
+      { en: 'Farmhouse Pizza Combo', hi: 'फ़ार्महाउस पिज़्ज़ा कॉम्बो' },
+      { en: 'Veg Chowmein & Manchurian', hi: 'वेज चाउमीन व मंचूरियन' },
+    ],
+    items: [
+      {
+        id: 'fc-1',
+        title: 'Shivay Kitchen · Paneer Deluxe Platter',
+        titleHi: 'शिवाय किचन · पनीर डीलक्स प्लैटर',
+        subtitle: 'Paneer Butter Masala, Dal Makhani & 2 Butter Naan',
+        subtitleHi: 'पनीर बटर मसाला, दाल मखनी व 2 बटर नान',
+        priceLabel: '₹249',
+        numericPrice: 249,
+      },
+      {
+        id: 'fc-2',
+        title: 'Pizza Palace · Twin Meal Box',
+        titleHi: 'पिज़्ज़ा पैलेस · ट्विन मील बॉक्स',
+        subtitle: 'Medium Farmhouse Pizza, Garlic Bread & Cold Beverage',
+        subtitleHi: 'मीडियम फ़ार्महाउस पिज़्ज़ा, गार्लिक ब्रेड व ड्रिंक',
+        priceLabel: '₹349',
+        numericPrice: 349,
+      },
+    ],
+  },
+  {
+    id: 14,
+    category: 'fashion',
+    categoryLabel: 'Fashion & Lifestyle Store',
+    categoryLabelHi: 'फ़ैशन व लाइफ़स्टाइल स्टोर',
+    name: 'NEW LOOK Fashion',
+    nameHi: 'न्यू लुक फ़ैशन (NEW LOOK)',
+    location: 'Kashipur & Online',
+    locationHi: 'काशीपुर व ऑनलाइन',
+    tagline: 'Wear Your Own Story — Women, Men, Ethnic & Accessories with Quick View and Shop The Look.',
+    taglineHi: 'विमेन, मेन, एथनिक और एक्सेसरीज़ कलेक्शन — क्विक व्यू, साइज चयन व WhatsApp शॉपिंग बैग।',
+    desc: 'Interactive apparel storefront featuring size/color quick view, trending Instagram Shop-The-Look sets, and instant WhatsApp stock hold.',
+    descHi: 'साइज और कलर सेलेक्शन, ट्रेंडिंग इंस्टाग्राम लुक और सीधे WhatsApp पर प्रोडक्ट बुकिंग की सुविधा।',
+    outcome: 'Instagram-to-Store Conversion',
+    outcomeHi: 'इंस्टाग्राम रील्स से सीधे ऑर्डर',
+    imageSrc: STUDIO_IMAGES.fashion,
+    whatsappGreeting:
+      'Welcome to NEW LOOK Fashion! Browse our Trending Co-ords, Ethnic Sets & Men’s Casuals with size hold on WhatsApp.',
+    whatsappGreetingHi:
+      'NEW LOOK फ़ैशन में स्वागत है! ट्रेंडिंग ड्रेस, एथनिक सूट या को-ऑर्ड सेट का साइज कन्फर्म करें।',
+    whatsappQuickReplies: [
+      { en: 'Blush Silk Festive Set ₹2,199', hi: 'ब्लश सिल्क फ़ेस्टिव सेट ₹2,199' },
+      { en: 'Tailored Co-ord Blazer ₹1,899', hi: 'को-ऑर्ड ब्लेज़र सेट ₹1,899' },
+      { en: 'Check Size Availability', hi: 'साइज उपलब्धता चेक करें' },
+    ],
+    items: [
+      {
+        id: 'nl-1',
+        title: 'Blush Silk Festive Kurta Set',
+        titleHi: 'ब्लश सिल्क फ़ेस्टिव कुर्ता सेट',
+        subtitle: 'Kurta, Trousers & Organza Dupatta · Sizes S to XXL',
+        subtitleHi: 'कुर्ता, पैंट व ऑर्गेंज़ा दुपट्टा · साइज S–XXL',
+        priceLabel: '₹2,199',
+        numericPrice: 2199,
+      },
+      {
+        id: 'nl-2',
+        title: 'Urban Chic Tailored Co-ord Set',
+        titleHi: 'अर्बन चिक टेलर्ड को-ऑर्ड सेट',
+        subtitle: 'Instagram trending two-piece ensemble',
+        subtitleHi: 'इंस्टाग्राम ट्रेंडिंग टू-पीस वेस्टर्न सेट',
+        priceLabel: '₹1,899',
+        numericPrice: 1899,
+      },
+    ],
+  },
+  {
+    id: 15,
+    category: 'education',
+    categoryLabel: 'UPSC & IAS Guidance',
+    categoryLabelHi: 'UPSC व IAS कोचिंग',
+    name: 'Nalanda IAS',
+    nameHi: 'नालंदा IAS एकेडमी',
+    location: 'UPSC Guidance Hub',
+    locationHi: 'UPSC मार्गदर्शन केंद्र',
+    tagline: 'Prelims, Mains & CSAT batches paired with a 24×7 Virtual Counsellor WhatsApp Bot.',
+    taglineHi: 'सपनों को दें सही दिशा — UPSC प्रीलिम्स, मेन्स, स्कॉलरशिप व 24×7 वर्चुअल काउंसलर बॉट।',
+    desc: 'Designed for civil services coaching institutes to automate scholarship registration, syllabus downloads, and mentor counselling slots.',
+    descHi: 'सिविल सेवा संस्थानों के लिए स्कॉलरशिप रजिस्ट्रेशन, सिलेबस डाउनलोड और मेंटर काउंसलिंग बुकिंग पोर्टल।',
+    outcome: '24×7 Automated Student Guidance',
+    outcomeHi: '24×7 ऑटोमेटेड छात्र काउंसलिंग',
+    imageSrc: STUDIO_IMAGES.education,
+    whatsappGreeting:
+      'Namaskar from Nalanda IAS! Ask about UPSC Prelims, Mains Answer Writing, or Scholarship Test slots.',
+    whatsappGreetingHi:
+      'नालंदा IAS में नमस्कार! UPSC प्रीलिम्स, मेन्स उत्तर लेखन या स्कॉलरशिप टेस्ट की जानकारी चुनें।',
+    whatsappQuickReplies: [
+      { en: 'Prelims + CSAT Foundation', hi: 'प्रीलिम्स + CSAT फाउंडेशन' },
+      { en: 'Mains Answer Writing Batch', hi: 'मेन्स आंसर राइटिंग बैच' },
+      { en: 'Scholarship Demo Pass', hi: 'स्कॉलरशिप डेमो पास' },
+    ],
+    items: [
+      {
+        id: 'ni-1',
+        title: 'UPSC Integrated GS + CSAT (12 Mo)',
+        titleHi: 'UPSC इंटीग्रेटेड GS + CSAT बैच',
+        subtitle: 'Daily current affairs, NCERT mastery & test series',
+        subtitleHi: 'डेली करंट अफेयर्स, NCERT व टेस्ट सीरीज़',
+        priceLabel: 'बैच खुला है',
+      },
+      {
+        id: 'ni-2',
+        title: 'Mains Answer Writing Mentorship',
+        titleHi: 'मेन्स आंसर राइटिंग मेंटरशिप',
+        subtitle: 'GS I–IV + Essay evaluation by senior mentors',
+        subtitleHi: 'GS I–IV और निबंध मूल्यांकन',
+        priceLabel: 'मेंटर रिव्यू',
+      },
+    ],
+  },
+  {
+    id: 16,
+    category: 'education',
+    categoryLabel: 'Career Counselling Hub',
+    categoryLabelHi: 'करियर काउंसलिंग हब',
+    name: 'Disha Education',
+    nameHi: 'दिशा एजुकेशन (Disha Education)',
+    location: 'Uttarakhand',
+    locationHi: 'उत्तराखंड',
+    tagline: '6 guided career tracks across School Boards, Govt Exams, Graduation & Digital Skills.',
+    taglineHi: 'सही दिशा, सही करियर — स्कूल, प्रतियोगी परीक्षा व प्रोफेशनल स्किल्स के लिए फ्री काउंसलिंग।',
+    desc: 'Bilingual student portal that guides parents and students to the right stream and books 1-on-1 free counselling sessions.',
+    descHi: 'छात्रों और अभिभावकों को सही करियर चुनने और 1-ऑन-1 फ्री काउंसलिंग स्लॉट बुक करने वाला द्विभाषी पोर्टल।',
+    outcome: '6 Career Tracks · Free Counselling',
+    outcomeHi: '6 करियर ट्रैक · फ्री काउंसलिंग',
+    imageSrc: STUDIO_IMAGES.education,
+    whatsappGreeting:
+      'Namaste from Disha Education! Book a free career roadmap call for Class 6–12, Govt Exams, or Skill Courses.',
+    whatsappGreetingHi:
+      'दिशा एजुकेशन में नमस्ते! स्कूल बोर्ड, सरकारी परीक्षा या स्किल कोर्स के लिए फ्री करियर काउंसलिंग बुक करें।',
+    whatsappQuickReplies: [
+      { en: 'Free Career Counselling', hi: 'फ्री करियर काउंसलिंग' },
+      { en: 'Govt Exam Roadmap', hi: 'सरकारी परीक्षा रोडमैप' },
+      { en: 'Book Free Demo Slot', hi: 'फ्री डेमो क्लास बुक करें' },
+    ],
+    items: [
+      {
+        id: 'de-1',
+        title: '1-on-1 Academic & Career Counselling',
+        titleHi: '1-ऑन-1 एकेडमिक व करियर काउंसलिंग',
+        subtitle: 'Stream selection & competitive exam roadmap for students',
+        subtitleHi: 'विषय चयन और प्रतियोगी परीक्षा मार्गदर्शन',
+        priceLabel: 'मुफ़्त सत्र',
+      },
+      {
+        id: 'de-2',
+        title: 'SSC, Banking & State Exam Track',
+        titleHi: 'SSC, बैंकिंग व राज्य परीक्षा बैच',
+        subtitle: 'Quantitative aptitude, reasoning & mock interview prep',
+        subtitleHi: 'गणित, रीज़निंग और मॉक टेस्ट अभ्यास',
+        priceLabel: '₹1,200 / माह',
+        numericPrice: 1200,
+      },
+    ],
+  },
+  {
+    id: 17,
+    category: 'education',
+    categoryLabel: 'Coaching & Computer Skills',
+    categoryLabelHi: 'कोचिंग व कंप्यूटर स्किल्स',
+    name: 'Bhuvika Institute',
+    nameHi: 'भुविका इंस्टीट्यूट',
+    location: 'Kashipur & Nearby',
+    locationHi: 'काशीपुर व आसपास',
+    tagline: '6 job-ready & board courses, faculty showcase, topper results & online admission form.',
+    taglineHi: 'उज्ज्वल भविष्य की शुरुआत — 6 कोर्सेज, अनुभवी फ़ैकल्टी, रिजल्ट्स व ऑनलाइन एडमिशन फ़ॉर्म।',
+    desc: 'Highlights faculty credentials, past student selections, transparent ₹2,000–₹10,000 course fees, and paperless admission intake.',
+    descHi: 'शिक्षकों का अनुभव, छात्रों के परिणाम, पारदर्शी कोर्स फ़ीस व ऑनलाइन एडमिशन रजिस्ट्रेशन की सुविधा।',
+    outcome: 'Paperless Online Admissions',
+    outcomeHi: 'ऑनलाइन एडमिशन व फ़ीस स्पष्टता',
+    imageSrc: STUDIO_IMAGES.education,
+    whatsappGreeting:
+      'Welcome to Bhuvika Institute! Explore our Foundation, Competitive & Computer Certification courses.',
+    whatsappGreetingHi:
+      'भुविका इंस्टीट्यूट में स्वागत है! फाउंडेशन, प्रतियोगी परीक्षा व कंप्यूटर कोर्स की जानकारी पाएं।',
+    whatsappQuickReplies: [
+      { en: 'CCC & Tally Computer Course', hi: 'CCC व टैली कंप्यूटर कोर्स' },
+      { en: 'Foundation Coaching Fees', hi: 'फाउंडेशन कोचिंग फ़ीस' },
+      { en: 'Online Admission Form', hi: 'ऑनलाइन एडमिशन फ़ॉर्म' },
+    ],
+    items: [
+      {
+        id: 'bi-1',
+        title: 'Job-Ready Computer & Tally GST',
+        titleHi: 'कंप्यूटर, CCC व टैली GST कोर्स',
+        subtitle: '3–6 months practical lab training with certificate',
+        subtitleHi: '3–6 माह की प्रैक्टिकल ट्रेनिंग व सर्टिफ़िकेट',
+        priceLabel: '₹4,500',
+        numericPrice: 4500,
+      },
+      {
+        id: 'bi-2',
+        title: 'Competitive Exam Target Batch',
+        titleHi: 'प्रतियोगी परीक्षा टारगेट बैच',
+        subtitle: 'Daily practice sheets, doubt counters & weekly ranks',
+        subtitleHi: 'डेली प्रैक्टिस शीट व साप्ताहिक रैंकिंग',
+        priceLabel: '₹2,500',
+        numericPrice: 2500,
+      },
+    ],
+  },
+  {
+    id: 18,
+    category: 'education',
+    categoryLabel: 'Smart IAS & PCS Academy',
+    categoryLabelHi: 'स्मार्ट IAS व PCS एकेडमी',
+    name: 'The Civils Club',
+    nameHi: 'द सिविल्स क्लब (The Civils Club)',
+    location: 'UPSC & State PCS',
+    locationHi: 'UPSC व राज्य PCS',
+    tagline: 'Interactive Prelims/Mains syllabus explorer, live fee breakdown & Smart Admission.',
+    taglineHi: 'आपका लक्ष्य IAS, हमारी जिम्मेदारी मार्गदर्शन — सिलेबस एक्सप्लोरर व स्मार्ट एडमिशन।',
+    desc: 'Lets aspirants toggle UPSC Foundation vs UKPSC/UPPCS State PCS modules, inspect subject hours, and book mentor seats immediately.',
+    descHi: 'छात्र UPSC और State PCS सिलेबस, घंटे और फ़ीस ब्रेकडाउन देखकर सीधे एडमिशन स्लॉट बुक कर सकते हैं।',
+    outcome: 'High-Intent Aspirant Conversion',
+    outcomeHi: 'सीरियस छात्रों की सीधी बुकिंग',
+    imageSrc: STUDIO_IMAGES.education,
+    whatsappGreeting:
+      'Welcome to The Civils Club! Compare UPSC Foundation & State PCS batches or download the syllabus.',
+    whatsappGreetingHi:
+      'द सिविल्स क्लब में स्वागत है! UPSC फाउंडेशन व राज्य PCS बैच की तुलना और सिलेबस पाएं।',
+    whatsappQuickReplies: [
+      { en: 'UPSC 12-Month Foundation', hi: 'UPSC 12-माह फाउंडेशन' },
+      { en: 'UKPSC / State PCS Batch', hi: 'UKPSC / राज्य PCS बैच' },
+      { en: 'Smart Admission Call', hi: 'स्मार्ट एडमिशन कॉल' },
+    ],
+    items: [
+      {
+        id: 'cc-1',
+        title: 'UPSC Civil Services Foundation',
+        titleHi: 'UPSC सिविल सेवा फाउंडेशन',
+        subtitle: 'History, Polity, Economy, Geography, Ethics & CSAT',
+        subtitleHi: 'इतिहास, राजव्यवस्था, अर्थव्यवस्था, भूगोल व CSAT',
+        priceLabel: '₹75,000',
+        numericPrice: 75000,
+      },
+      {
+        id: 'cc-2',
+        title: 'State PCS Complete Batch',
+        titleHi: 'स्टेट PCS कम्प्लीट बैच',
+        subtitle: 'General Studies + State Special GK + Interview Mock',
+        subtitleHi: 'सामान्य अध्ययन + राज्य विशेष GK + मॉक इंटरव्यू',
+        priceLabel: '₹55,000',
+        numericPrice: 55000,
+      },
+    ],
+  },
+  {
+    id: 19,
+    category: 'education',
+    categoryLabel: 'E-Learning & Video Portal',
+    categoryLabelHi: 'ई-लर्निंग व वीडियो कोर्स',
+    name: 'GyanPath Online Learning',
+    nameHi: 'ज्ञानपथ ऑनलाइन लर्निंग',
+    location: 'Pan-India Online',
+    locationHi: 'संपूर्ण भारत (ऑनलाइन)',
+    tagline: 'Video lecture library, downloadable PDF notes & live doubt-solving batches.',
+    taglineHi: 'वीडियो कोर्स लाइब्रेरी, PDF नोट्स और लाइव डाउट-सॉल्विंग बैच पोर्टल।',
+    desc: 'Monetizes recorded lectures and test notes for teachers & educators—students unlock 3 free preview classes before enrolling via WhatsApp.',
+    descHi: 'शिक्षकों और कोचिंग के लिए रिकॉर्डेड वीडियो लेक्चर व PDF नोट्स बेचने और फ्री डेमो देने का स्मार्ट पोर्टल।',
+    outcome: 'Pan-India Digital Course Sales',
+    outcomeHi: 'पूरे भारत में ऑनलाइन कोर्स सेल',
+    imageSrc: STUDIO_IMAGES.education,
+    whatsappGreeting:
+      'GyanPath Online: Reply with a subject name to unlock 3 free demo lectures & PDF notes!',
+    whatsappGreetingHi:
+      'ज्ञानपथ ऑनलाइन में स्वागत है: 3 मुफ़्त डेमो लेक्चर और PDF नोट्स पाने के लिए विषय चुनें!',
+    whatsappQuickReplies: [
+      { en: 'Unlock 3 Free Lectures', hi: '3 फ्री लेक्चर खोलें' },
+      { en: 'Full Notes Bundle ₹499', hi: 'संपूर्ण PDF नोट्स ₹499' },
+      { en: 'Join Doubt Batch', hi: 'लाइव डाउट बैच जॉइन करें' },
+    ],
+    items: [
+      {
+        id: 'gp-1',
+        title: 'Complete Video Course + PDF Notes',
+        titleHi: 'कम्प्लीट वीडियो कोर्स व PDF नोट्स',
+        subtitle: 'Hindi & English medium chapter-wise recorded classes',
+        subtitleHi: 'हिंदी व अंग्रेज़ी माध्यम में चैप्टर-वाइज़ वीडियो',
+        priceLabel: '₹499',
+        numericPrice: 499,
+      },
+      {
+        id: 'gp-2',
+        title: '3 Free Sample Lecture Pass',
+        titleHi: '3 मुफ़्त डेमो लेक्चर पास',
+        subtitle: 'Instant preview access before enrolling',
+        subtitleHi: 'दाखिले से पहले 3 क्लासेस मुफ़्त देखें',
+        priceLabel: 'मुफ़्त प्रीव्यू',
+      },
+    ],
+  },
 ];
 
 export interface CapabilityItem {
@@ -674,10 +1139,54 @@ export interface CapabilityItem {
 export const CAPABILITIES: CapabilityItem[] = [
   {
     number: '01.',
-    title: 'Custom Business Websites & Ordering Portals',
+    title: 'Social Media Management',
+    titleHi: 'सोशल मीडिया मैनेजमेंट',
+    summary:
+      'Consistent Instagram, Facebook & YouTube presence with monthly content calendars, festive posts, reels, and active comment/DM replies.',
+    summaryHi:
+      'Instagram, Facebook और YouTube पर लगातार कंटेंट, मंथली पोस्ट कैलेंडर, रील्स और ग्राहकों के कमेंट्स व मैसेज का जवाब।',
+    deliverables: ['Monthly Content Calendar', 'Post & Reels Design', 'Page Handling & Replies'],
+    deliverablesHi: ['मंथली कंटेंट कैलेंडर', 'पोस्ट व रील्स डिज़ाइन', 'पेज मैनेजमेंट व रिप्लाई'],
+  },
+  {
+    number: '02.',
+    title: 'Meta Ads (Facebook + Instagram)',
+    titleHi: 'Meta Ads (फ़ेसबुक + इंस्टाग्राम)',
+    summary:
+      'Hyper-local 5 km – 25 km radius ad campaigns engineered for real showroom walk-ins, WhatsApp enquiries, and measurable local sales.',
+    summaryHi:
+      'काशीपुर व आसपास के 5–25 किमी दायरे में टारगेटेड विज्ञापन ताकि असली ग्राहक कॉल और WhatsApp पूछताछ पाएं।',
+    deliverables: ['5–25 km Radius Ads', 'Click-to-WhatsApp Ads', 'Lead & Sales Funnels'],
+    deliverablesHi: ['लोकल रेडियस टारगेटिंग', 'डायरेक्ट WhatsApp Ads', 'लीड व सेल्स कैंपेन'],
+  },
+  {
+    number: '03.',
+    title: 'Google Ads & Local Search SEO',
+    titleHi: 'Google Ads और लोकल सर्च SEO',
+    summary:
+      'Capture high-intent buyers actively searching on Google Search and YouTube across Kashipur, Rudrapur, Ramnagar, and Haldwani.',
+    summaryHi:
+      'Google पर आपकी सर्विस खोज रहे ग्राहकों तक सीधे पहुँचें — कीवर्ड ऑप्टिमाइज़ेशन और टारगेटेड सर्च कैंपेन के साथ।',
+    deliverables: ['Local SEO Setup', 'Keyword Optimization', 'Search & Display Ads'],
+    deliverablesHi: ['लोकल SEO सेटअप', 'कीवर्ड ऑप्टिमाइज़ेशन', 'सर्च व डिस्प्ले विज्ञापन'],
+  },
+  {
+    number: '04.',
+    title: 'Google Business Profile & Maps Ranking',
+    titleHi: 'Google Business Profile व Maps रैंकिंग',
+    summary:
+      'Rank in the top 3 map results so local customers trust your ratings, view fresh photos, and tap Call or Directions immediately.',
+    summaryHi:
+      'Google Maps पर आपका बिज़नेस सबसे ऊपर, सत्यापित और भरोसेमंद दिखे — ज़्यादा कॉल्स और शोरूम विज़िट के लिए।',
+    deliverables: ['Profile Verification', 'Photos & Review Strategy', 'Top-3 Map Ranking'],
+    deliverablesHi: ['प्रोफ़ाइल वेरिफ़िकेशन', 'फ़ोटो व रिव्यू सिस्टम', 'लोकल मैप रैंकिंग'],
+  },
+  {
+    number: '05.',
+    title: 'Custom Websites & Ordering Portals',
     titleHi: 'कस्टम बिज़नेस वेबसाइट व डायरेक्ट ऑर्डरिंग पोर्टल',
     summary:
-      'Fast, mobile-first bilingual websites built around direct customer actions—food orders, table reservations, saree catalogues, or coaching admissions without third-party commissions.',
+      'Fast, mobile-first bilingual websites built around direct customer actions—food orders, table bookings, saree catalogues, or coaching admissions with 0% aggregator commission.',
     summaryHi:
       'तेज़, मोबाइल-फ़र्स्ट द्विभाषी वेबसाइट्स जो सीधे ग्राहक से ऑर्डर, टेबल बुकिंग या एडमिशन इन्क्वायरी लाती हैं—बिना किसी थर्ड-पार्टी कमीशन के।',
     deliverables: ['HI/EN Bilingual Pages', 'Direct Cart to WhatsApp', 'Sub-Second 4G Load'],
@@ -685,48 +1194,49 @@ export const CAPABILITIES: CapabilityItem[] = [
     spanTwo: true,
   },
   {
-    number: '02.',
-    title: 'WhatsApp Automation & CRM',
-    titleHi: 'WhatsApp ऑटोमेशन और CRM',
+    number: '06.',
+    title: 'WhatsApp Marketing & CRM Automation',
+    titleHi: 'WhatsApp मार्केटिंग, ऑटोमेशन बॉट व CRM',
     summary:
       'Automated greeting menus, catalogue links, appointment confirmations, and scheduled UPI payment reminders so no local lead goes cold.',
     summaryHi:
-      'ऑटोमेटेड कैटलॉग रिप्लाई, अपॉइंटमेंट कन्फर्मेशन और UPI पेमेंट रिमाइंडर ताकि कोई भी ग्राहक बिना जवाब के न छूटे।',
-    deliverables: ['24×7 Auto-Reply Menus', 'Order & Lead Queue'],
-    deliverablesHi: ['24×7 ऑटो-रिप्लाई मेन्यू', 'ऑर्डर व लीड ट्रैकिंग'],
+      '24×7 ऑटोमेटेड कैटलॉग रिप्लाई, अपॉइंटमेंट कन्फर्मेशन, ब्रॉडकास्ट और UPI पेमेंट रिमाइंडर ताकि कोई भी ग्राहक न छूटे।',
+    deliverables: ['24×7 Auto-Reply Menus', 'UPI Fee Reminders', 'Order & Lead Queue'],
+    deliverablesHi: ['24×7 ऑटो-रिप्लाई बॉट', 'UPI पेमेंट रिमाइंडर', 'ऑर्डर व लीड ट्रैकिंग'],
+    spanTwo: true,
   },
   {
-    number: '03.',
-    title: 'Google Maps & Local SEO',
-    titleHi: 'Google Maps और लोकल SEO',
+    number: '07.',
+    title: 'Branding & Creative Suite',
+    titleHi: 'ब्रांडिंग व क्रिएटिव डिज़ाइन',
     summary:
-      'Rank at the top when Kashipur, Rudrapur, and Haldwani customers search for your business category on Google Search and Maps.',
+      'Unified brand identity from logo design to festive posters, digital menus, packaging, and showroom banners that build instant trust.',
     summaryHi:
-      'जब काशीपुर, रुद्रपुर और हल्द्वानी के ग्राहक Google पर आपकी सर्विस खोजें, तो आपका बिज़नेस सबसे ऊपर दिखे।',
-    deliverables: ['GBP Verification & Keywords', 'Review & Call Tracking'],
-    deliverablesHi: ['Google प्रोफाइल ऑप्टिमाइज़ेशन', 'रिव्यू व कॉल रिपोर्ट'],
+      'लोगो से लेकर फ़ेस्टिव पोस्टर, डिजिटल मेन्यू, बैनर और पैकेजिंग तक — आपके ब्रांड की एक प्रीमियम पहचान।',
+    deliverables: ['Logo & Brand Identity', 'Festival & Offer Posters', 'Digital Menu & Packaging'],
+    deliverablesHi: ['लोगो व ब्रांड आइडेंटिटी', 'त्योहार व ऑफ़र पोस्टर', 'मेन्यू व पैकेजिंग डिज़ाइन'],
   },
   {
-    number: '04.',
-    title: 'Meta Ads & Reels Production',
-    titleHi: 'Meta Ads और रील्स प्रोडक्शन',
+    number: '08.',
+    title: 'Content & Reels Production',
+    titleHi: 'कंटेंट व रील्स प्रोडक्शन',
     summary:
-      'Targeted Instagram and Facebook campaigns paired with Hindi/English creatives engineered for real shop walk-ins and WhatsApp enquiries.',
+      'Local Hindi/Hinglish storytelling, founder videos, and product showcase reels scripted and edited for high organic shares.',
     summaryHi:
-      'सही लोकेशन टारगेटिंग के साथ Instagram व Facebook विज्ञापन जो असली कस्टमर और दुकान पर विज़िट बढ़ाते हैं।',
-    deliverables: ['5–25 km Radius Ads', 'Hindi + English Ad Copy'],
-    deliverablesHi: ['लोकल रेडियस टारगेटिंग', 'आकर्षक रील्स व क्रिएटिव्स'],
+      'लोकल भाषा में स्क्रिप्ट, वीडियो शूट मार्गदर्शन और ट्रेंडिंग एडिटिंग से ऑर्गेनिक रीच और ग्राहक विश्वास बढ़ाएं।',
+    deliverables: ['Hindi + Hinglish Scripts', 'Editing & Captions', 'Trend-Based Reels'],
+    deliverablesHi: ['हिंदी/हिंग्लिश स्क्रिप्ट', 'एडिटिंग व कैप्शन', 'ट्रेंडिंग रील्स प्रोडक्शन'],
   },
   {
-    number: '05.',
-    title: 'Admission, Clinic & Appointment Funnels',
-    titleHi: 'एडमिशन, क्लिनिक और अपॉइंटमेंट फ़नल',
+    number: '09.',
+    title: 'Transparent Monthly Reporting',
+    titleHi: 'पारदर्शी मासिक रिपोर्टिंग व ग्रोथ प्लान',
     summary:
-      'Dedicated conversion landing pages for coaching institutes, dental clinics, and bridal boutiques that pre-qualify leads and sync slots directly with your staff.',
+      'Clear monthly scorecards showing phone calls, WhatsApp leads, ad spend efficiency, and next-month growth actions—never vanity metrics.',
     summaryHi:
-      'कोचिंग संस्थानों, क्लिनिक और बुटीक के लिए समर्पित लैंडिंग पेज जो सीधे कन्फ़र्म्ड अपॉइंटमेंट और डेमो क्लास बुक करते हैं।',
-    deliverables: ['Validated Intake Forms', 'Instant WhatsApp Handoff', 'Monthly ROI Reporting'],
-    deliverablesHi: ['वेरिफ़ाइड लीड फ़ॉर्म', 'तुरंत WhatsApp हैंडऑफ़', 'मासिक ग्रोथ रिपोर्ट'],
+      'हर महीने साफ़ रिपोर्ट — कितने कॉल्स आए, कितनी WhatsApp लीड्स बनीं, और अगले महीने स्केल कैसे करना है।',
+    deliverables: ['Calls & Leads Report', 'Bi-Weekly ROI Audit', 'Next-Month Strategy'],
+    deliverablesHi: ['कॉल व लीड रिपोर्ट', 'हर 15 दिन में समीक्षा', 'अगले माह की योजना'],
     spanTwo: true,
   },
 ];
@@ -734,17 +1244,17 @@ export const CAPABILITIES: CapabilityItem[] = [
 export const PROCESS_STEPS = [
   {
     number: '01',
-    title: 'Local Market Audit',
-    titleHi: 'लोकल मार्केट ऑडिट',
-    desc: 'We review your current Google listing, Instagram presence, and local competitors across Kashipur before proposing a plan.',
-    descHi: 'हम आपके मौजूदा Google प्रोफाइल, सोशल मीडिया और लोकल प्रतिस्पर्धियों का विश्लेषण करके सही रणनीति बनाते हैं।',
+    title: 'Discovery Call & Local Audit',
+    titleHi: 'फ़्री डिस्कवरी कॉल व लोकल ऑडिट',
+    desc: 'We review your current Google listing, Instagram presence, target customer, and Kashipur competitors completely free.',
+    descHi: 'आपका बिज़नेस, टारगेट ग्राहक, Google प्रोफ़ाइल और लोकल प्रतिस्पर्धियों को समझते हैं — बिल्कुल मुफ़्त।',
   },
   {
     number: '02',
-    title: 'System & Content Build',
-    titleHi: 'सिस्टम और कंटेंट निर्माण',
-    desc: 'We design your bilingual website, configure WhatsApp catalogue flows, and prepare Hindi + English creatives.',
-    descHi: 'हम आपकी द्विभाषी वेबसाइट, WhatsApp ऑर्डर फ्लो और हिंदी + अंग्रेज़ी क्रिएटिव्स तैयार करते हैं।',
+    title: 'Strategy & System Build',
+    titleHi: 'रणनीति, वेबसाइट व कंटेंट निर्माण',
+    desc: 'We build your bilingual website, configure WhatsApp catalogue flows, and prepare a custom budget-fit monthly plan.',
+    descHi: 'आपके बजट व लक्ष्य के अनुसार द्विभाषी वेबसाइट, WhatsApp ऑर्डर फ्लो और हिंदी + अंग्रेज़ी क्रिएटिव्स तैयार करते हैं।',
   },
   {
     number: '03',
@@ -755,10 +1265,10 @@ export const PROCESS_STEPS = [
   },
   {
     number: '04',
-    title: 'Monthly Growth Reporting',
-    titleHi: 'मासिक ग्रोथ और रिपोर्टिंग',
-    desc: 'Every month you receive clear numbers on phone calls, WhatsApp leads, and ad spend—never vanity metrics.',
-    descHi: 'हर महीने आपको कॉल्स, WhatsApp लीड्स और विज्ञापन परिणामों की पारदर्शी रिपोर्ट मिलती है।',
+    title: 'Report & Scale Growth',
+    titleHi: 'मासिक रिपोर्ट और बिज़नेस ग्रोथ',
+    desc: 'Every month you receive clear numbers on phone calls, WhatsApp leads, and ad ROI—scaling what converts best.',
+    descHi: 'हर महीने आपको कॉल्स, WhatsApp लीड्स और विज्ञापन परिणामों की पारदर्शी रिपोर्ट मिलती है और विजेता कैंपेन स्केल होते हैं।',
   },
 ];
 
@@ -1023,3 +1533,222 @@ export const INDIAN_BUSINESS_TYPES = [
     hi: 'रियल एस्टेट / जिम / अन्य लोकल सेवा',
   },
 ];
+
+export interface WorkShowcaseItem {
+  id: string;
+  sector: string;
+  sectorHi: string;
+  title: string;
+  titleHi: string;
+  desc: string;
+  descHi: string;
+  metric: string;
+  metricHi: string;
+  imageSrc?: string;
+  accentGradient: string;
+  demoId?: number;
+}
+
+export const WORK_SHOWCASE: WorkShowcaseItem[] = [
+  {
+    id: 'restaurant',
+    sector: 'Hospitality · Dining',
+    sectorHi: 'रेस्टोरेंट व डाइनिंग',
+    title: 'Heritage Restaurant & Dining',
+    titleHi: 'शिवाय हेरिटेज रेस्टोरेंट',
+    desc: 'Social media + Google Business Profile management and direct bilingual WhatsApp table reservations.',
+    descHi: 'सोशल मीडिया, Google Business Profile और सीधी WhatsApp टेबल बुकिंग सिस्टम।',
+    metric: 'Table & takeaway enquiries',
+    metricHi: 'डायरेक्ट टेबल व टेकअवे बुकिंग',
+    imageSrc: STUDIO_IMAGES.food,
+    accentGradient: 'linear-gradient(135deg, #4c0d19 0%, #9f1239 55%, #b45309 100%)',
+    demoId: 2,
+  },
+  {
+    id: 'fitness',
+    sector: 'Fitness & Wellness',
+    sectorHi: 'फ़िटनेस व जिम',
+    title: 'Local Gym & Studio',
+    titleHi: 'लोकल जिम व फ़िटनेस स्टूडियो',
+    desc: 'Meta ads campaign + automated UPI fee reminder funnel structured for monthly membership leads.',
+    descHi: 'मंथली मेंबरशिप लीड्स, ट्रायल पास और ऑटोमेटेड UPI फ़ीस रिमाइंडर सिस्टम।',
+    metric: 'Membership lead funnel',
+    metricHi: 'मेंबरशिप लीड फ़नल',
+    accentGradient: 'linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0284c7 100%)',
+    demoId: 7,
+  },
+  {
+    id: 'retail',
+    sector: 'Retail & Kirana',
+    sectorHi: 'रिटेल व किराना स्टोर',
+    title: 'Product & Kirana Brand',
+    titleHi: 'प्रकाश मार्ट व रिटेल स्टोर',
+    desc: 'Branding, monthly ration combo catalogues, and direct WhatsApp basket ordering.',
+    descHi: 'ब्रांडिंग, मंथली राशन कॉम्बो और सीधा WhatsApp बास्केट ऑर्डरिंग सेटअप।',
+    metric: 'Direct catalogue orders',
+    metricHi: 'सीधे कैटलॉग व राशन ऑर्डर',
+    imageSrc: STUDIO_IMAGES.food,
+    accentGradient: 'linear-gradient(135deg, #064e3b 0%, #047857 55%, #b45309 100%)',
+    demoId: 3,
+  },
+  {
+    id: 'realestate',
+    sector: 'Real Estate',
+    sectorHi: 'रियल एस्टेट व प्रॉपर्टी',
+    title: 'Property & Plot Listings',
+    titleHi: 'प्रॉपर्टी व प्लॉट लिस्टिंग',
+    desc: 'High-intent landing page + Google Search Ads built for verified local property site visits.',
+    descHi: 'वेरिफ़ाइड खरीदारों की साइट विज़िट के लिए हाई-इरादा लैंडिंग पेज व Google विज्ञापन।',
+    metric: 'Verified buyer leads',
+    metricHi: 'वेरिफ़ाइड प्रॉपर्टी लीड्स',
+    accentGradient: 'linear-gradient(135deg, #35100f 0%, #7c2d12 55%, #a16207 100%)',
+  },
+  {
+    id: 'fashion',
+    sector: 'Fashion & Bridal',
+    sectorHi: 'फ़ैशन व ब्राइडल बुटीक',
+    title: 'Saree & Boutique Showcase',
+    titleHi: 'राजेंद्र साड़ी व आंचल बुटीक',
+    desc: 'Instagram reels calendar, festive collection lookbook, and showroom fitting appointment booking.',
+    descHi: 'इंस्टाग्राम रील्स कैलेंडर, ब्राइडल लुकबुक और शोरूम फिटिंग अपॉइंटमेंट बुकिंग।',
+    metric: 'Seasonal showroom footfall',
+    metricHi: 'सीज़नल शोरूम विज़िट बढ़त',
+    imageSrc: STUDIO_IMAGES.fashion,
+    accentGradient: 'linear-gradient(135deg, #6b1224 0%, #be123c 55%, #c9a45c 100%)',
+    demoId: 4,
+  },
+  {
+    id: 'education',
+    sector: 'Education & Coaching',
+    sectorHi: 'शिक्षा व कोचिंग संस्थान',
+    title: 'Diksha Classes & IAS Coaching',
+    titleHi: 'दीक्षा क्लासेस व नालंदा IAS',
+    desc: 'Class 6–12 & UPSC admission campaign with batch schedule finder and WhatsApp counselling follow-up.',
+    descHi: 'बैच टाइमिंग फ़ाइंडर, मुफ़्त डेमो क्लास फ़ॉर्म और ऑटोमेटेड WhatsApp काउंसलिंग फ़्लो।',
+    metric: 'Batch demo bookings',
+    metricHi: 'डेमो क्लास व एडमिशन बुकिंग',
+    imageSrc: STUDIO_IMAGES.education,
+    accentGradient: 'linear-gradient(135deg, #10234d 0%, #174b91 55%, #ff7900 100%)',
+    demoId: 6,
+  },
+];
+
+export const ABOUT_COMMITMENTS = [
+  {
+    en: 'Clear monthly deliverables — zero hidden retainers or jargon',
+    hi: 'हर महीने स्पष्ट डिलीवरी — कोई जटिल टेक्निकल उलझन नहीं',
+  },
+  {
+    en: 'Deep local Indian market context with Hindi & English creatives',
+    hi: 'स्थानीय भारतीय बाज़ार की समझ और हिंदी + अंग्रेज़ी दोनों भाषाओं में कंटेंट',
+  },
+  {
+    en: 'Transparent ROI reporting on phone calls & WhatsApp enquiries',
+    hi: 'हर कॉल और WhatsApp लीड का पारदर्शी मासिक हिसाब व सीधी बातचीत',
+  },
+  {
+    en: 'Flexible custom packages built for shops, coaching & clinics',
+    hi: 'दुकानों, कोचिंग संस्थानों और क्लिनिक के लिए लचीले कस्टम पैकेज',
+  },
+];
+
+export const SERVICE_CITIES = [
+  { en: 'Kashipur', hi: 'काशीपुर' },
+  { en: 'Rudrapur', hi: 'रुद्रपुर' },
+  { en: 'Haldwani', hi: 'हल्द्वानी' },
+  { en: 'Ramnagar', hi: 'रामनगर' },
+  { en: 'Jaspur', hi: 'जसपुर' },
+  { en: 'Bazpur', hi: 'बाज़पुर' },
+  { en: 'Pantnagar', hi: 'पंतनगर' },
+  { en: 'Pan-India Remote', hi: 'संपूर्ण भारत (ऑनलाइन)' },
+];
+
+export interface PitchGuideItem {
+  id: string;
+  number: string;
+  title: string;
+  titleEn: string;
+  pitchHindi: string;
+  pitchEnglish: string;
+  recommendedDemoId: number;
+  highlightBenefit: string;
+}
+
+export const CLIENT_PITCH_GUIDES: PitchGuideItem[] = [
+  {
+    id: 'pitch-food',
+    number: '01',
+    title: 'फ़ूड, बेकरी और ग्रोसरी बिज़नेस को क्या लाभ मिलता है?',
+    titleEn: 'How Food, Bakery & Kirana Businesses Benefit',
+    pitchHindi:
+      '“Zomato/Swiggy को 25–30% कमीशन देने के बजाय आपकी अपनी डिजिटल मेन्यू वेबसाइट और WhatsApp ऑर्डरिंग सिस्टम होगा। ग्राहक लिंक खोलकर सीधे अपना केक, थाली या राशन लिस्ट चुनेंगे और पूरा ऑर्डर आपके WhatsApp पर 0% कमीशन के साथ आएगा।”',
+    pitchEnglish:
+      'Instead of paying 25–30% marketplace commission on every order, your customers browse your own digital menu and send confirmed orders straight to your WhatsApp with 0% commission.',
+    recommendedDemoId: 1,
+    highlightBenefit: '0% Commission · Direct Repeat Customers',
+  },
+  {
+    id: 'pitch-fashion',
+    number: '02',
+    title: 'फ़ैशन, साड़ी और बुटीक शोरूम कैसे बढ़ते हैं?',
+    titleEn: 'How Saree Showrooms & Boutiques Grow Walk-Ins',
+    pitchHindi:
+      '“बार-बार ग्राहक को WhatsApp पर 50 फ़ोटो अलग-अलग भेजने की ज़रूरत नहीं। आपकी कैटलॉग वेबसाइट पर नया ब्राइडल या फ़ेस्टिव कलेक्शन प्राइस के साथ दिखेगा—ग्राहक पसंदीदा ड्रेस चुनकर फिटिंग अपॉइंटमेंट सीधे WhatsApp पर बुक कर पाएंगे।”',
+    pitchEnglish:
+      'Replace endless manual photo forwarding with a curated lookbook website where families shortlist designs, check ranges, and book showroom fittings directly via WhatsApp.',
+    recommendedDemoId: 4,
+    highlightBenefit: 'Curated Lookbook · Fitting Appointments',
+  },
+  {
+    id: 'pitch-education',
+    number: '03',
+    title: 'कोचिंग, स्कूल और एजुकेशन संस्थानों में ऑटोमेशन कैसे काम करता है?',
+    titleEn: 'How Coaching & Academies Automate Admissions',
+    pitchHindi:
+      '“हर नए छात्र या अभिभावक के फोन पर बार-बार बैच टाइमिंग और फ़ीस समझाने में समय खर्च नहीं होगा। आपकी वेबसाइट और WhatsApp ऑटोमेशन बॉट 24 घंटे खुद कोर्स डिटेल, सिलेबस और फ्री डेमो क्लास की बुकिंग कलेक्ट करेगा।”',
+    pitchEnglish:
+      'Automate repetitive fee, syllabus, and batch-timing calls. Parents and students explore batches online and book free demo classes 24×7 with instant WhatsApp confirmation.',
+    recommendedDemoId: 6,
+    highlightBenefit: '24×7 Demo Bookings · Automated Fee Info',
+  },
+];
+
+export interface FaqItem {
+  id: string;
+  qEn: string;
+  qHi: string;
+  aEn: string;
+  aHi: string;
+}
+
+export const STUDIO_FAQS: FaqItem[] = [
+  {
+    id: 'faq-1',
+    qEn: 'How much time does it take to launch a business website & WhatsApp bot?',
+    qHi: 'वेबसाइट और WhatsApp ऑटोमेशन बॉट लाइव होने में कितना समय लगता है?',
+    aEn: 'Standard bilingual storefront & WhatsApp enquiry systems go live within 5–7 working days after your discovery audit and catalog/photo onboarding.',
+    aHi: 'फ़्री ऑडिट और आपके कैटलॉग/फ़ोटो मिलने के बाद 5 से 7 कार्यदिवसों में आपकी द्विभाषी वेबसाइट और WhatsApp बॉट लाइव हो जाता है।',
+  },
+  {
+    id: 'faq-2',
+    qEn: 'Why are pricing plans listed as Custom Quote instead of fixed rates?',
+    qHi: 'पैकेज की कीमतें फिक्स्ड होने के बजाय "कस्टम कोट" क्यों रखी गई हैं?',
+    aEn: 'Every shop, clinic, or coaching academy has different city competition, creative volume, and ad budget goals. Custom quotes ensure you only pay for services you actively need.',
+    aHi: 'हर दुकान, क्लिनिक या कोचिंग संस्थान की ज़रूरत, शहर और विज्ञापन बजट अलग होता है। कस्टम कोट से आप केवल उन्हीं सेवाओं का शुल्क देते हैं जिनकी आपको वास्तव में ज़रूरत है।',
+  },
+  {
+    id: 'faq-3',
+    qEn: 'Do you create content and ads in both Hindi and English?',
+    qHi: 'क्या आप रील्स, पोस्ट और विज्ञापन हिंदी व अंग्रेज़ी दोनों भाषाओं में बनाते हैं?',
+    aEn: 'Yes. All websites, Instagram reels, ad copy, and WhatsApp bot flows are crafted natively in Hindi, English, or Hinglish tailored to Indian buyers.',
+    aHi: 'हाँ। हम वेबसाइट, इंस्टाग्राम रील्स, विज्ञापन और WhatsApp बॉट के जवाब आपकी पसंद के अनुसार शुद्ध हिंदी, अंग्रेज़ी या हिंग्लिश में तैयार करते हैं।',
+  },
+  {
+    id: 'faq-4',
+    qEn: 'Do you serve businesses outside Kashipur as well?',
+    qHi: 'क्या आप काशीपुर के बाहर दूसरे शहरों में भी सेवाएं देते हैं?',
+    aEn: 'Yes. While our studio desk is on Sugar Factory Road, Kashipur (Uttarakhand), we manage campaigns across Rudrapur, Haldwani, Ramnagar, Jaspur, Bazpur, and Pan-India remotely.',
+    aHi: 'जी हाँ। हमारा ऑफिस शुगर फ़ैक्टरी रोड, काशीपुर में है और हम रुद्रपुर, हल्द्वानी, रामनगर, जसपुर, बाज़पुर सहित पूरे भारत के बिज़नेस के लिए काम करते हैं।',
+  },
+];
+

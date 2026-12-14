@@ -114,35 +114,161 @@ function base64ToInt16(base64: string): Int16Array {
 }
 
 function getStaticHostReply(query: string, mode: AdvisorMode): string {
-  const q = query.toLowerCase();
-  const isHindi = mode === 'Hindi';
+  const q = query.trim().toLowerCase();
 
-  if (q.includes('map') || q.includes('seo') || q.includes('रैंकिंग') || q.includes('google')) {
-    if (isHindi) {
-      return 'गूगल मैप्स में टॉप 3 रैंकिंग के लिए सही कैटेगरी, शहर के कीवर्ड, नियमित फोटो व ऑफर अपडेट और ग्राहकों से वेरिफ़ाइड रिव्यू ज़रूरी हैं। हमारा Starter Presence और Growth Engine प्लान 90 दिनों में लोकल कॉल्स बढ़ाने के लिए कस्टमाइज़ किया जाता है।';
+  const isGreeting =
+    /^(hi|hii+|hello|hey|namaste|namaskar|हेलो|नमस्ते|नमस्कार|हाय|प्रणाम)(\s|[!?.।])*$/i.test(
+      q
+    ) ||
+    q.includes('kaise ho') ||
+    q.includes('kya haal');
+
+  if (isGreeting) {
+    if (mode === 'Hindi') {
+      return 'नमस्ते! शिवे ग्रोथ स्टूडियो के वॉइस स्ट्रैटेजिस्ट में आपका स्वागत है। बताइए आपका बिज़नेस किस बारे में है? आप मुझसे Meta/Google Ads बजट, Google Maps रैंकिंग, कस्टम वेबसाइट या WhatsApp ऑटोमेशन के बारे में पूछ सकते हैं।';
     }
-    return 'To rank in the top 3 on Google Maps across your city, optimize your primary business category, upload weekly photos and offers, and build steady customer reviews. Our Starter Presence and Growth Engine plans handle complete local SEO with Custom Quote pricing.';
+    if (mode === 'English') {
+      return 'Namaste and welcome to Shivay Growth Studio! Tell me about your business—you can ask me about Meta or Google Ads budgets, Google Maps ranking, custom 3D websites, or WhatsApp automation.';
+    }
+    return 'Namaste! Shivay Growth Studio mein aapka swagat hai. Batayein aapka business kya hai—aap Meta/Google Ads budget, Google Maps ranking, custom website ya WhatsApp automation ke baare mein pooch sakte hain!';
   }
 
-  if (q.includes('plan') || q.includes('price') || q.includes('compare') || q.includes('प्लान') || q.includes('तुलना')) {
-    if (isHindi) {
-      return 'हमारे पास तीन कस्टम प्लान हैं: Starter Presence लोकल Google Maps व रील्स शुरुआत के लिए, Growth Engine कस्टम वेबसाइट + Meta/Google Ads + WhatsApp बॉट के लिए, और Full-Stack Studio कस्टम CRM व UPI पेमेंट रिमाइंडर के लिए। सभी प्लान आपके शहर और बजट के अनुसार Custom Quote पर तैयार होते हैं।';
+  if (q.includes('map') || q.includes('seo') || q.includes('रैंकिंग') || q.includes('गूगल')) {
+    if (mode === 'Hindi') {
+      return 'गूगल मैप्स में टॉप 3 रैंकिंग के लिए सही कैटेगरी, शहर के कीवर्ड, साप्ताहिक फोटो व ऑफर अपडेट और ग्राहकों से वेरिफ़ाइड रिव्यू ज़रूरी हैं। हमारा Starter Presence और Growth Engine प्लान 90 दिनों में लोकल कॉल्स बढ़ाने के लिए कस्टमाइज़ किया जाता है।';
     }
-    return 'We offer three Custom Quote plans: Starter Presence for Google Maps and reels foundation, Growth Engine for a bilingual website plus local ads and WhatsApp bot, and Full-Stack Studio for custom web apps, CRM, and automated UPI reminders.';
+    if (mode === 'English') {
+      return 'To rank in the top 3 on Google Maps across your city, optimize your primary business category, upload weekly photos and offers, and collect steady customer reviews. Our Starter Presence and Growth Engine plans handle full local SEO with Custom Quote pricing.';
+    }
+    return 'Google Maps mein top 3 ranking ke liye sahi business category, city keywords, weekly photos/offers aur verified customer reviews sabse important hain. Hamara Starter Presence aur Growth Engine plan 90 days mein direct map calls badhane ke liye design kiya gaya hai.';
   }
 
-  if (q.includes('whatsapp') || q.includes('automation') || q.includes('bakery') || q.includes('partypilot')) {
-    if (isHindi) {
+  if (
+    q.includes('plan') ||
+    q.includes('price') ||
+    q.includes('cost') ||
+    q.includes('quote') ||
+    q.includes('compare') ||
+    q.includes('kitna') ||
+    q.includes('प्लान') ||
+    q.includes('तुलना') ||
+    q.includes('कितना')
+  ) {
+    if (mode === 'Hindi') {
+      return 'हमारे पास तीन कस्टम प्लान हैं: Starter Presence लोकल Google Maps व रील्स शुरुआत के लिए, Growth Engine कस्टम वेबसाइट + Meta/Google Ads + WhatsApp बॉट के लिए, और Full-Stack Studio कस्टम CRM व UPI पेमेंट रिमाइंडर के लिए। सभी प्लान आपके बजट के अनुसार Custom Quote पर तैयार होते हैं।';
+    }
+    if (mode === 'English') {
+      return 'We offer three Custom Quote plans: Starter Presence for Google Maps and reels foundation, Growth Engine for a bilingual website plus local ads and WhatsApp bot, and Full-Stack Studio for custom web apps, CRM, and automated UPI reminders.';
+    }
+    return 'Hamare 3 Custom Quote plans hain: Starter Presence (Google Maps aur Reels foundation), Growth Engine (Most Popular: bilingual website + local Meta/Google Ads + WhatsApp bot), aur Full-Stack Studio (custom web app, CRM aur automated UPI payment reminders).';
+  }
+
+  if (
+    q.includes('whatsapp') ||
+    q.includes('automation') ||
+    q.includes('bakery') ||
+    q.includes('cake') ||
+    q.includes('partypilot') ||
+    q.includes('vyapar') ||
+    q.includes('ऑटोमेशन') ||
+    q.includes('बेकरी')
+  ) {
+    if (mode === 'Hindi') {
       return 'हमारा VyaparWA CRM और PartyPilot सिस्टम 24×7 ऑटोमेटेड रेट-लिस्ट जवाब, कस्टम केक व ऑर्डर बुकिंग और UPI पेमेंट रिमाइंडर भेजता है, जिससे हर हफ्ते 14+ घंटे की बचत होती है।';
     }
-    return 'Our VyaparWA CRM and PartyPilot automation workflows send 24/7 digital catalogues, capture custom cake or shop orders neatly on WhatsApp, and automate UPI fee reminders—saving 14+ hours every week.';
+    if (mode === 'English') {
+      return 'Our VyaparWA CRM and PartyPilot automation workflows send 24/7 digital catalogues, capture custom cake or shop orders neatly on WhatsApp, and automate UPI fee reminders—saving 14+ hours weekly.';
+    }
+    return 'Hamara VyaparWA CRM aur PartyPilot automation 24/7 digital catalogue replies, custom cake/shop order booking aur automated UPI payment reminders handle karta hai—jisse har hafte 14+ hours ki bachat hoti hai.';
   }
 
-  if (isHindi) {
-    return 'लोकल बिज़नेस में बेहतरीन ROI के लिए करीब 60% बजट 5–25 किमी लोकल एरिया Meta/Instagram रील्स पर और 40% Google सर्च व Maps पर लगाएं। कस्टम प्लान के लिए नीचे "Get Free Growth Audit" पर क्लिक करें या WhatsApp +91 92596 38078 पर संपर्क करें।';
+  if (
+    q.includes('website') ||
+    q.includes('web') ||
+    q.includes('site') ||
+    q.includes('app') ||
+    q.includes('3d') ||
+    q.includes('वेबसाइट')
+  ) {
+    if (mode === 'Hindi') {
+      return 'हम 0% कमीशन वाली तेज़ 3D मोबाइल-फ़्रेंडली द्विभाषी वेबसाइट और ऑर्डरिंग पोर्टल बनाते हैं—जहाँ से ग्राहक बिना किसी ऐप शुल्क के सीधे आपके WhatsApp पर ऑर्डर या बुकिंग भेजते हैं।';
+    }
+    if (mode === 'English') {
+      return 'We build sub-second, mobile-first bilingual websites and 3D digital storefronts with 0% commission—sending structured carts and enquiries straight to your WhatsApp.';
+    }
+    return 'Hum 0% commission wali fast 3D mobile-friendly bilingual websites aur digital storefronts banate hain, jahan se customers bina kisi app fee ke seedhe aapke WhatsApp par order aur booking bhej sakte hain.';
   }
 
-  return 'For high local ROI in Indian cities, allocate roughly 60% of your monthly ad budget to hyper-local 5–25 km Meta Reels & Click-to-WhatsApp ads and 40% to Google Search & Maps. Click "Get Free Growth Audit" or WhatsApp +91 92596 38078 for your tailored Custom Quote.';
+  if (q.includes('reel') || q.includes('instagram') || q.includes('video') || q.includes('रील')) {
+    if (mode === 'Hindi') {
+      return 'हम भारतीय त्योहारों और लोकल भाषा (हिंदी + अंग्रेज़ी) में हाई-कन्वर्टिंग Instagram Reels और Click-to-WhatsApp विज्ञापन बनाते हैं जो सिर्फ व्यूज़ नहीं बल्कि दुकान पर असली ग्राहक लाते हैं।';
+    }
+    if (mode === 'English') {
+      return 'We script and run high-converting Hindi and English Instagram Reels paired with 5–25 km hyper-local Click-to-WhatsApp ads designed to drive walk-ins and enquiries.';
+    }
+    return 'Hum local Hindi-English Instagram Reels aur 5-25 km radius Click-to-WhatsApp ads chalate hain jo sirf views nahi balki aapki dukaan aur business par real enquiries aur walk-ins laate hain.';
+  }
+
+  if (
+    q.includes('address') ||
+    q.includes('location') ||
+    q.includes('contact') ||
+    q.includes('phone') ||
+    q.includes('number') ||
+    q.includes('kahan') ||
+    q.includes('पता') ||
+    q.includes('नंबर') ||
+    q.includes('काशीपुर')
+  ) {
+    if (mode === 'Hindi') {
+      return 'हमारा ऑफिस पता है: C/o Yash Cloth House, Front of Vaishali Colony, Sugar Factory Road, Kashipur, Uttarakhand 244713। आप +91 92596 38078 या +91 73024 51931 पर सोमवार से शनिवार सुबह 9 से रात 8 बजे तक कॉल या WhatsApp कर सकते हैं।';
+    }
+    if (mode === 'English') {
+      return 'Our studio desk is located at C/o Yash Cloth House, Front of Vaishali Colony, Sugar Factory Road, Kashipur, Uttarakhand 244713. Call or WhatsApp +91 92596 38078 or +91 73024 51931 (Mon–Sat, 9 AM to 8 PM), or email shivaygrowthstudio@gmail.com.';
+    }
+    return 'Hamara studio office Kashipur, Uttarakhand (C/o Yash Cloth House, Front of Vaishali Colony, Sugar Factory Road, 244713) par hai. Aap Mon–Sat subah 9 se raat 8 baje tak +91 92596 38078 ya +91 73024 51931 par call/WhatsApp kar sakte hain.';
+  }
+
+  if (
+    q.includes('service') ||
+    q.includes('demo') ||
+    q.includes('kya karte') ||
+    q.includes('सेवा') ||
+    q.includes('डेमो')
+  ) {
+    if (mode === 'Hindi') {
+      return 'हम 9 डिजिटल मार्केटिंग सेवाएं देते हैं: सोशल मीडिया मैनेजमेंट, Meta Ads, Google Ads व SEO, Google Business Profile, कस्टम वेबसाइट (19 लाइव इंडस्ट्री डेमो के साथ), WhatsApp ऑटोमेशन बॉट, ब्रांडिंग, रील्स प्रोडक्शन और मासिक रिपोर्टिंग।';
+    }
+    if (mode === 'English') {
+      return 'We provide 9 complete services: Social Media Management, Meta Ads, Google Ads & SEO, Google Business Profile, Custom Websites (with 19 live Indian industry demos), WhatsApp Automation CRM, Branding, Reels Production, and Monthly ROI Reporting.';
+    }
+    return 'Hum 9 complete digital growth services dete hain: Social Media Management, Meta Ads, Google Ads & SEO, Google Maps Ranking, Custom Websites (19 live Indian demos ke saath), WhatsApp Automation CRM, Branding, Reels Production aur Monthly Reporting.';
+  }
+
+  if (
+    q.includes('ad') ||
+    q.includes('budget') ||
+    q.includes('roi') ||
+    q.includes('meta') ||
+    q.includes('बजट') ||
+    q.includes('विज्ञापन')
+  ) {
+    if (mode === 'Hindi') {
+      return 'लोकल बिज़नेस में बेहतरीन ROI के लिए करीब 60% बजट 5–25 किमी लोकल एरिया Meta/Instagram रील्स पर और 40% Google सर्च व Maps पर लगाएं। कस्टम प्लान के लिए "Get Free Growth Audit" पर क्लिक करें या WhatsApp +91 92596 38078 पर बात करें।';
+    }
+    if (mode === 'English') {
+      return 'For strong local ROI in Indian cities, split roughly 60% of your ad budget into 5–25 km Meta Reels & Click-to-WhatsApp ads and 40% into high-intent Google Search & Maps. Click "Get Free Growth Audit" for a custom plan.';
+    }
+    return 'Local business mein best ROI ke liye lagbhag 60% budget 5-25 km hyper-local Meta Reels aur Click-to-WhatsApp ads par aur 40% Google Search & Maps par lagayein. Custom plan ke liye "Get Free Growth Audit" par click karein ya WhatsApp +91 92596 38078 par message karein.';
+  }
+
+  if (mode === 'Hindi') {
+    return 'बहुत अच्छा! हम रेस्टोरेंट, बेकरी, साड़ी शोरूम, कोचिंग और क्लिनिक के लिए कस्टम वेबसाइट, Meta/Google Ads और WhatsApp ऑटोमेशन बनाते हैं। आप बजट, SEO या प्लान में से किस पर बात करना चाहेंगे?';
+  }
+  if (mode === 'English') {
+    return 'Great question! Shivay Growth Studio builds bilingual websites, local Meta/Google ad funnels, Google Maps SEO, and WhatsApp automation for Indian businesses. Which service or budget goal would you like to plan first?';
+  }
+  return 'Bahut badhiya! Shivay Growth Studio local Indian businesses ke liye custom websites, Meta/Google Ads, Google Maps SEO aur WhatsApp automation banata hai. Aap kis service ya business goal ke baare mein jaanna chahenge?';
 }
 
 export function VoiceAdvisorCard({
@@ -370,8 +496,21 @@ export function VoiceAdvisorCard({
         return;
       }
       window.speechSynthesis.cancel();
+      const hasHindiScript = /[\u0900-\u097F]/.test(text);
+      const preferredLang = hasHindiScript || targetMode === 'Hindi' ? 'hi-IN' : 'en-IN';
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = targetMode === 'Hindi' ? 'hi-IN' : 'en-IN';
+      utterance.lang = preferredLang;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice =
+        voices.find((v) => v.lang.toLowerCase() === preferredLang.toLowerCase()) ||
+        voices.find((v) =>
+          v.lang.toLowerCase().startsWith(preferredLang.slice(0, 2).toLowerCase())
+        );
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      }
+
       utterance.rate = 0.98;
       setIsSpeaking(true);
       startWaveLoop();
@@ -596,7 +735,7 @@ export function VoiceAdvisorCard({
     }
 
     const recognition = new SpeechRec();
-    recognition.lang = modeRef.current === 'Hindi' ? 'hi-IN' : 'en-IN';
+    recognition.lang = modeRef.current === 'English' ? 'en-IN' : 'hi-IN';
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
     recognitionRef.current = recognition;
@@ -1042,8 +1181,8 @@ export function VoiceAdvisorCard({
 
         <p className="mt-3 text-center text-xs text-neutral-500 dark:text-indigo-200/65">
           {language === 'hi'
-            ? 'तुरंत ऑडियो जवाब · Starter, Growth और Full-Stack Studio (कस्टम कोट) की तुलना करें'
-            : 'Instant audio response · Compare Starter, Growth & Full-Stack Studio plans'}
+            ? 'तुरंत ऑडियो जवाब · कस्टम ग्रोथ प्लान तुलना'
+            : 'Instant audio response · Compare Custom Quote plans'}
         </p>
       </div>
     </div>

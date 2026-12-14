@@ -275,6 +275,7 @@ export function Studio3DShowcase({
   const [autoOrbit, setAutoOrbit] = useState(true);
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [viewMode, setViewMode] = useState<'webgl' | 'cards'>('webgl');
 
   const activeIdRef = useRef(activeId);
   const explodedRef = useRef(exploded);
@@ -684,24 +685,61 @@ export function Studio3DShowcase({
             </h2>
           </div>
 
-          <p className="text-xs text-neutral-600 dark:text-neutral-400">
-            {language === 'hi'
-              ? 'ड्रैग करें, ज़ूम करें या किसी भी 3D मॉडल पर टैप करें'
-              : 'Drag to orbit, pinch to zoom, or tap any 3D pillar'}
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              {language === 'hi'
+                ? 'ड्रैग करें, ज़ूम करें या किसी भी 3D मॉडल पर टैप करें'
+                : 'Drag to orbit, pinch to zoom, or tap any 3D pillar'}
+            </p>
+            <div
+              role="group"
+              aria-label="3D display mode"
+              className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1 dark:border-neutral-800 dark:bg-neutral-900"
+            >
+              <button
+                type="button"
+                onClick={() => setViewMode('webgl')}
+                aria-pressed={viewMode === 'webgl'}
+                className={`min-h-[30px] rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  viewMode === 'webgl'
+                    ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                    : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white'
+                }`}
+              >
+                {language === 'hi' ? '3D सीन' : '3D Scene'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('cards')}
+                aria-pressed={viewMode === 'cards'}
+                className={`min-h-[30px] rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  viewMode === 'cards'
+                    ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
+                    : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white'
+                }`}
+              >
+                {language === 'hi' ? '3D कार्ड्स' : '3D Cards'}
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* 3D Canvas Viewport Container */}
-        <div className="surface-3d relative mt-6 h-[420px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-slate-100 sm:h-[480px] dark:border-neutral-800 dark:bg-[#090D16]">
-          {!webglError ? (
-            <div ref={mountRef} className="h-full w-full touch-none" />
-          ) : (
-            /* Rich Interactive CSS-3D Isometric Fallback Stage */
-            <div className="scene-3d-stage flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/60 to-slate-200 px-4 pb-16 dark:from-[#090D16] dark:via-[#0F172A] dark:to-[#111827]">
+        {/* 3D Canvas Viewport Container (Unobstructed) */}
+        <div className="surface-3d relative mt-5 h-[360px] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-slate-100 sm:h-[460px] dark:border-neutral-800 dark:bg-[#090D16]">
+          <div
+            ref={mountRef}
+            className={`h-full w-full touch-none ${
+              webglError || viewMode === 'cards' ? 'hidden' : 'block'
+            }`}
+          />
+
+          {(webglError || viewMode === 'cards') && (
+            /* Interactive CSS-3D Isometric Pedestal Stage */
+            <div className="scene-3d-stage flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/60 to-slate-200 px-4 py-12 dark:from-[#090D16] dark:via-[#0F172A] dark:to-[#111827]">
               <div
-                className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-5"
+                className="grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-5"
                 style={{
-                  transform: `rotateX(${exploded ? 14 : 22}deg) rotateY(${
+                  transform: `rotateX(${exploded ? 12 : 20}deg) rotateY(${
                     autoOrbit ? -6 : 0
                   }deg)`,
                   transformStyle: 'preserve-3d',
@@ -710,7 +748,7 @@ export function Studio3DShowcase({
               >
                 {STUDIO_3D_PILLARS.map((pillar, idx) => {
                   const isSelected = activeId === pillar.id;
-                  const zOffset = isSelected ? 26 : exploded ? 14 + (idx % 2) * 10 : 4;
+                  const zOffset = isSelected ? 28 : exploded ? 16 + (idx % 2) * 10 : 4;
                   const hex = `#${pillar.accentHex.toString(16).padStart(6, '0')}`;
                   return (
                     <button
@@ -719,9 +757,9 @@ export function Studio3DShowcase({
                       onClick={() => setActiveId(pillar.id)}
                       style={{
                         transform: `translateZ(${zOffset}px)`,
-                        boxShadow: `0 ${isSelected ? 14 : 8}px 0 -2px ${hex}55, 0 18px 28px rgba(0,0,0,0.28)`,
+                        boxShadow: `0 ${isSelected ? 14 : 8}px 0 -2px ${hex}66, 0 18px 28px rgba(0,0,0,0.35)`,
                       }}
-                      className={`flex flex-col items-start rounded-xl border p-3 text-left transition-all duration-200 ${
+                      className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-200 ${
                         isSelected
                           ? 'border-[#1D4ED8] bg-white text-neutral-950 dark:border-[#60A5FA] dark:bg-[#17223B] dark:text-white'
                           : 'border-neutral-300 bg-white/90 text-neutral-800 dark:border-neutral-700 dark:bg-[#111726]/95 dark:text-neutral-200'
@@ -744,90 +782,81 @@ export function Studio3DShowcase({
             </div>
           )}
 
-          {/* Top-Left Spec Card */}
-          <div className="pointer-events-none absolute top-4 left-4 z-10 max-w-[260px] rounded-xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm dark:border-neutral-800 dark:bg-[#0F172A]/95">
+          {/* Top-Left Compact Spec Label */}
+          <div className="pointer-events-none absolute top-3 left-3 z-10 max-w-[220px] rounded-xl border border-neutral-200/80 bg-white/95 px-3 py-2 shadow-sm dark:border-neutral-800 dark:bg-[#0F172A]/90">
             <div className="font-tabular text-[11px] font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-              {activePillar.index} · {language === 'hi' ? activePillar.metricHi : activePillar.metricEn}
-            </div>
-            <div className="mt-0.5 font-display text-sm font-bold text-neutral-950 dark:text-white">
-              {language === 'hi' ? activePillar.labelHi : activePillar.labelEn}
+              {activePillar.index} · {language === 'hi' ? activePillar.labelHi : activePillar.labelEn}
             </div>
           </div>
 
-          {/* Collapsible Bottom Control Dock */}
-          <div className="pointer-events-auto absolute bottom-3 left-1/2 z-10 flex w-[94%] max-w-3xl -translate-x-1/2 flex-col items-center">
+          {/* Bottom-Right Compact Scene Controls */}
+          <div className="pointer-events-auto absolute right-3 bottom-3 z-10 flex items-center gap-1.5">
+            {!dockCollapsed && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setExploded((prev) => !prev)}
+                  aria-pressed={exploded}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold shadow-md transition-colors whitespace-nowrap ${
+                    exploded
+                      ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#3B82F6] dark:bg-blue-950/90 dark:text-[#60A5FA]'
+                      : 'border-neutral-200 bg-white/95 text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-[#0F172A]/95 dark:text-neutral-200'
+                  }`}
+                >
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{language === 'hi' ? 'लेयर्स' : 'Explode'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setAutoOrbit((prev) => !prev)}
+                  aria-pressed={autoOrbit}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold shadow-md transition-colors whitespace-nowrap ${
+                    autoOrbit
+                      ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#3B82F6] dark:bg-blue-950/90 dark:text-[#60A5FA]'
+                      : 'border-neutral-200 bg-white/95 text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-[#0F172A]/95 dark:text-neutral-200'
+                  }`}
+                >
+                  <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{language === 'hi' ? 'रोटेट' : 'Orbit'}</span>
+                </button>
+              </>
+            )}
+
             <button
               type="button"
+              aria-label={dockCollapsed ? 'Show scene controls' : 'Hide scene controls'}
               onClick={() => setDockCollapsed((prev) => !prev)}
-              className="mb-1.5 inline-flex items-center gap-1 rounded-t-lg border border-neutral-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-neutral-700 shadow-sm hover:text-neutral-950 dark:border-neutral-700 dark:bg-[#0F172A]/95 dark:text-neutral-200"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-neutral-200 bg-white/95 px-2 text-neutral-700 shadow-md dark:border-neutral-700 dark:bg-[#0F172A]/95 dark:text-neutral-200"
             >
               {dockCollapsed ? (
-                <>
-                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{language === 'hi' ? 'कंट्रोल दिखाएं' : 'Show Controls'}</span>
-                </>
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <>
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{language === 'hi' ? 'कंट्रोल छुपाएं' : 'Hide Controls'}</span>
-                </>
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
               )}
             </button>
-
-            {!dockCollapsed && (
-              <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white/95 p-2 shadow-lg dark:border-neutral-800 dark:bg-[#0F172A]/95">
-                <div className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0">
-                  {STUDIO_3D_PILLARS.map((pillar) => {
-                    const selected = activeId === pillar.id;
-                    return (
-                      <button
-                        key={pillar.id}
-                        type="button"
-                        onClick={() => setActiveId(pillar.id)}
-                        className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                          selected
-                            ? 'bg-[#1D4ED8] text-white dark:bg-[#2563EB]'
-                            : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
-                        }`}
-                      >
-                        {pillar.index}. {language === 'hi' ? pillar.labelHi : pillar.labelEn}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setExploded((prev) => !prev)}
-                    aria-pressed={exploded}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                      exploded
-                        ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#3B82F6] dark:bg-blue-950/60 dark:text-[#60A5FA]'
-                        : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
-                    }`}
-                  >
-                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{language === 'hi' ? 'लेयर्स' : 'Explode'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setAutoOrbit((prev) => !prev)}
-                    aria-pressed={autoOrbit}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                      autoOrbit
-                        ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8] dark:border-[#3B82F6] dark:bg-blue-950/60 dark:text-[#60A5FA]'
-                        : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
-                    }`}
-                  >
-                    <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{language === 'hi' ? 'रोटेट' : 'Orbit'}</span>
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
+        </div>
+
+        {/* 5 Service Tabs Bar Below Canvas (Zero Mid-Canvas Occlusion on Mobile) */}
+        <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+          {STUDIO_3D_PILLARS.map((pillar) => {
+            const selected = activeId === pillar.id;
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                onClick={() => setActiveId(pillar.id)}
+                className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  selected
+                    ? 'btn-3d-blue border-[#1D4ED8] bg-[#1D4ED8] text-white dark:border-[#3B82F6] dark:bg-[#2563EB]'
+                    : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-[#111726] dark:text-neutral-300 dark:hover:bg-neutral-800'
+                }`}
+              >
+                {pillar.index}. {language === 'hi' ? pillar.labelHi : pillar.labelEn}
+              </button>
+            );
+          })}
         </div>
 
         {/* Selected 3D Service Details Strip */}

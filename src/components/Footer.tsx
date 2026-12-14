@@ -73,8 +73,23 @@ export function Footer({
             </h4>
             <ul className="mt-3 space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
               <li>
+                <a href="#about" className="hover:text-neutral-950 dark:hover:text-white">
+                  {language === 'hi' ? 'हमारे बारे में' : 'About Studio'}
+                </a>
+              </li>
+              <li>
                 <a href="#studio3d" className="hover:text-neutral-950 dark:hover:text-white">
                   {language === 'hi' ? '3D सर्विस हब' : '3D Service Hub'}
+                </a>
+              </li>
+              <li>
+                <a href="#services" className="hover:text-neutral-950 dark:hover:text-white">
+                  {language === 'hi' ? '9 डिजिटल सेवाएं' : '9 Digital Services'}
+                </a>
+              </li>
+              <li>
+                <a href="#work" className="hover:text-neutral-950 dark:hover:text-white">
+                  {language === 'hi' ? 'इंडस्ट्री कार्य' : 'Sector Highlights'}
                 </a>
               </li>
               <li>
@@ -94,12 +109,12 @@ export function Footer({
               </li>
               <li>
                 <a href="#demos" className="hover:text-neutral-950 dark:hover:text-white">
-                  {language === 'hi' ? 'इंडस्ट्री डेमो' : 'Industry Demos'}
+                  {language === 'hi' ? '19 लाइव डेमो' : '19 Live Demos'}
                 </a>
               </li>
               <li>
                 <a href="#pricing" className="hover:text-neutral-950 dark:hover:text-white">
-                  {language === 'hi' ? 'मासिक पैकेज' : 'Monthly Plans'}
+                  {language === 'hi' ? 'कस्टम पैकेज व FAQ' : 'Packages & FAQ'}
                 </a>
               </li>
             </ul>

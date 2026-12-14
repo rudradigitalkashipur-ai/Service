@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Search } from 'lucide-react';
 import {
   BUSINESS_DEMOS,
   BusinessDemo,
@@ -84,12 +84,35 @@ function SystemSchematicVisual({ category }: { category: DemoCategory }) {
 
 export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
   const [activeFilter, setActiveFilter] = useState<'all' | DemoCategory>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showAllDemos, setShowAllDemos] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
-  const visibleDemos =
-    activeFilter === 'all'
-      ? BUSINESS_DEMOS
-      : BUSINESS_DEMOS.filter((demo) => demo.category === activeFilter);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredDemos = BUSINESS_DEMOS.filter((demo) => {
+    const matchesCat = activeFilter === 'all' || demo.category === activeFilter;
+    if (!matchesCat) return false;
+    if (!normalizedQuery) return true;
+    const haystack = [
+      demo.name,
+      demo.nameHi,
+      demo.categoryLabel,
+      demo.categoryLabelHi,
+      demo.location,
+      demo.desc,
+      demo.descHi,
+      demo.outcome,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(normalizedQuery);
+  });
+
+  const isFilteredOrExpanded =
+    activeFilter !== 'all' || normalizedQuery.length > 0 || showAllDemos;
+
+  const visibleDemos = isFilteredOrExpanded ? filteredDemos : filteredDemos.slice(0, 9);
 
   return (
     <section
@@ -99,8 +122,10 @@ export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-              {language === 'hi' ? 'भारतीय इंडस्ट्री डेमो पोर्टफ़ोलियो' : 'Indian Industry Live Demos'}
+            <p className="font-tabular text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
+              {language === 'hi'
+                ? `भारतीय इंडस्ट्री डेमो पोर्टफ़ोलियो · ${BUSINESS_DEMOS.length} लाइव प्रोजेक्ट्स`
+                : `Indian Industry Live Demos · ${BUSINESS_DEMOS.length} Interactive Systems`}
             </p>
             <h2 className="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
               {language === 'hi'
@@ -109,7 +134,33 @@ export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
             </h2>
           </div>
 
-          {/* Functional Segmented Filter Bar */}
+          <div className="w-full max-w-xs shrink-0">
+            <label htmlFor="demo-search" className="sr-only">
+              {language === 'hi' ? 'डेमो खोजें' : 'Search demos'}
+            </label>
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                aria-hidden="true"
+              />
+              <input
+                id="demo-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  language === 'hi'
+                    ? 'जैसे: Tiffin, Saree, IAS, Bakery...'
+                    : 'Search Tiffin, Saree, IAS, Clinic...'
+                }
+                className="min-h-[42px] w-full rounded-xl border border-neutral-300 bg-white pr-3.5 pl-10 text-sm text-neutral-950 placeholder:text-neutral-400 focus:border-[#1D4ED8] focus:outline-none dark:border-neutral-700 dark:bg-[#111726] dark:text-white dark:focus:border-[#3B82F6]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Functional Segmented Filter Bar */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <div
             role="tablist"
             aria-label={language === 'hi' ? 'इंडस्ट्री के अनुसार फ़िल्टर करें' : 'Filter demos by industry'}
@@ -135,71 +186,126 @@ export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
               );
             })}
           </div>
+
+          <p className="font-tabular text-xs text-neutral-500 dark:text-neutral-400">
+            {language === 'hi'
+              ? `${visibleDemos.length} / ${filteredDemos.length} डेमो दिख रहे हैं`
+              : `Showing ${visibleDemos.length} of ${filteredDemos.length} live demos`}
+          </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleDemos.map((demo) => {
-            const hasPhoto = Boolean(demo.imageSrc) && !failedImages[demo.id];
+        {visibleDemos.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-neutral-200 bg-neutral-50 p-8 text-center dark:border-neutral-800 dark:bg-[#111726]">
+            <p className="text-sm text-neutral-600 dark:text-neutral-300">
+              {language === 'hi'
+                ? 'इस खोज से मिलता-जुलता कोई डेमो नहीं मिला।'
+                : 'No live demos matched your search filter.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveFilter('all');
+                setSearchQuery('');
+              }}
+              className="mt-4 inline-flex min-h-[40px] items-center rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1E40AF]"
+            >
+              {language === 'hi' ? 'सभी डेमो रीसेट करें' : 'Reset Filters'}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleDemos.map((demo) => {
+              const hasPhoto = Boolean(demo.imageSrc) && !failedImages[demo.id];
 
-            return (
-              <Tilt3D key={demo.id} maxTilt={3.5}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-colors duration-150 hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#111726] dark:shadow-[0_12px_30px_rgba(0,0,0,0.35)] dark:hover:border-neutral-700">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900">
-                    {hasPhoto && demo.imageSrc ? (
-                      <img
-                        src={demo.imageSrc}
-                        alt={`${language === 'hi' ? demo.nameHi : demo.name}`}
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [demo.id]: true }))
-                        }
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <SystemSchematicVisual category={demo.category} />
-                    )}
-                  </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-                        <span>{language === 'hi' ? demo.categoryLabelHi : demo.categoryLabel}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{language === 'hi' ? demo.locationHi : demo.location}</span>
-                      </div>
-
-                      <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">
-                        {language === 'hi' ? demo.nameHi : demo.name}
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-                        {language === 'hi' ? demo.descHi : demo.desc}
-                      </p>
+              return (
+                <Tilt3D key={demo.id} maxTilt={3.5}>
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-colors duration-150 hover:border-neutral-300 dark:border-neutral-800 dark:bg-[#111726] dark:shadow-[0_12px_30px_rgba(0,0,0,0.35)] dark:hover:border-neutral-700">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900">
+                      {hasPhoto && demo.imageSrc ? (
+                        <img
+                          src={demo.imageSrc}
+                          alt={`${language === 'hi' ? demo.nameHi : demo.name}`}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [demo.id]: true }))
+                          }
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <SystemSchematicVisual category={demo.category} />
+                      )}
                     </div>
 
-                    <div className="mt-6 border-t border-neutral-100 pt-4 dark:border-neutral-800/80">
-                      <div className="text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
-                        {language === 'hi' ? demo.outcomeHi : demo.outcome}
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                          <span>{language === 'hi' ? demo.categoryLabelHi : demo.categoryLabel}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{language === 'hi' ? demo.locationHi : demo.location}</span>
+                        </div>
+
+                        <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">
+                          {language === 'hi' ? demo.nameHi : demo.name}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                          {language === 'hi' ? demo.descHi : demo.desc}
+                        </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onSelectDemo(demo)}
-                        className="mt-3 inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
-                      >
-                        <span>
-                          {language === 'hi' ? 'लाइव डेमो चलाएं' : 'Launch Interactive Demo'}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </button>
+                      <div className="mt-6 border-t border-neutral-100 pt-4 dark:border-neutral-800/80">
+                        <div className="text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">
+                          {language === 'hi' ? demo.outcomeHi : demo.outcome}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => onSelectDemo(demo)}
+                          className="mt-3 inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] whitespace-nowrap dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8]"
+                        >
+                          <span>
+                            {language === 'hi' ? 'लाइव डेमो चलाएं' : 'Launch Interactive Demo'}
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              </Tilt3D>
-            );
-          })}
-        </div>
+                  </article>
+                </Tilt3D>
+              );
+            })}
+          </div>
+        )}
+
+        {activeFilter === 'all' && normalizedQuery.length === 0 && filteredDemos.length > 9 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllDemos((prev) => !prev)}
+              className="btn-3d-neutral inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-300 bg-white px-6 py-2.5 text-xs font-semibold text-neutral-900 hover:bg-neutral-50 whitespace-nowrap dark:border-neutral-700 dark:bg-[#111726] dark:text-white dark:hover:bg-neutral-800"
+            >
+              {showAllDemos ? (
+                <>
+                  <span>
+                    {language === 'hi' ? 'कम डेमो दिखाएं' : 'Show Fewer Demos'}
+                  </span>
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  <span>
+                    {language === 'hi'
+                      ? `सभी ${filteredDemos.length} भारतीय बिज़नेस डेमो देखें (${filteredDemos.length - 9} और)`
+                      : `View All ${filteredDemos.length} Industry Demos (${filteredDemos.length - 9} More)`}
+                  </span>
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
 }
+

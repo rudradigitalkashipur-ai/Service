@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
   Globe,
   Languages,
   MapPin,
@@ -23,10 +24,11 @@ interface HeroSectionProps {
   onChangeTheme: (theme: ThemeMode) => void;
   onPrimaryAction: () => void;
   onOpenWhatsappDemo: () => void;
+  onOpenPitchGuide: () => void;
 }
 
 const STUDIO_METRICS = [
-  { value: '19+', labelEn: 'Indian Business Demos', labelHi: 'भारतीय बिज़नेस डेमो' },
+  { value: '19', labelEn: 'Indian Business Demos', labelHi: 'भारतीय बिज़नेस डेमो' },
   { value: '0%', labelEn: 'Order Commission Fee', labelHi: 'ऐप कमीशन शुल्क' },
   { value: 'HI + EN', labelEn: 'Bilingual Content Delivery', labelHi: 'हिंदी व अंग्रेज़ी कंटेंट' },
   { value: '24/7', labelEn: 'Automated WhatsApp Desk', labelHi: 'ऑटोमेटेड WhatsApp डेस्क' },
@@ -39,6 +41,7 @@ export function HeroSection({
   onChangeTheme,
   onPrimaryAction,
   onOpenWhatsappDemo,
+  onOpenPitchGuide,
 }: HeroSectionProps) {
   const [activeTab, setActiveTab] = useState<HeroTab>('website');
   const [heroImgError, setHeroImgError] = useState(false);
@@ -255,14 +258,23 @@ export function HeroSection({
                 </button>
               </div>
 
-              <div className="mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-5">
                 <a
                   href="#services"
                   className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-neutral-900 transition-colors hover:text-[#1D4ED8] hover:underline underline-offset-4 dark:text-white dark:hover:text-[#FACC15]"
                 >
-                  <span>{language === 'hi' ? 'सभी सेवाएं देखें' : 'Explore Services'}</span>
+                  <span>{language === 'hi' ? '9 डिजिटल सेवाएं देखें' : 'Explore 9 Services'}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={onOpenPitchGuide}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] transition-colors hover:underline underline-offset-4 dark:text-[#60A5FA]"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>{language === 'hi' ? 'ग्रोथ प्लेबुक पढ़ें' : 'Growth Playbook'}</span>
+                </button>
               </div>
             </div>
 

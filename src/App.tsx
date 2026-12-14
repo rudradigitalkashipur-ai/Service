@@ -17,17 +17,19 @@ import { Studio3DShowcase } from './components/Studio3DShowcase';
 import { AutomationSuiteSection } from './components/AutomationSuiteSection';
 import { ServicesAndProcess } from './components/ServicesAndProcess';
 import { DemoShowcase } from './components/DemoShowcase';
+import { AboutAndWorkSection } from './components/AboutAndWorkSection';
 import { ProofAndPricing } from './components/ProofAndPricing';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DemoPreviewModal, ModalPanelView } from './components/DemoPreviewModal';
+import { PitchGuideModal } from './components/PitchGuideModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 
 export default function App() {
   const [language, setLanguage] = useState<Language>('en');
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
-      const saved = localStorage.getItem('sgs-theme');
+      const saved = localStorage.getItem('sgs-theme-v2');
       return saved === 'light' ? 'light' : 'dark';
     } catch {
       return 'dark';
@@ -35,6 +37,7 @@ export default function App() {
   });
   const [activeDemo, setActiveDemo] = useState<BusinessDemo | null>(null);
   const [modalInitialPanel, setModalInitialPanel] = useState<ModalPanelView>('web');
+  const [pitchGuideOpen, setPitchGuideOpen] = useState(false);
   const [requestedDemoName, setRequestedDemoName] = useState('');
   const [requestedService, setRequestedService] = useState('');
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
@@ -47,7 +50,7 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('sgs-theme', theme);
+      localStorage.setItem('sgs-theme-v2', theme);
     } catch {
       // Ignore storage errors in restricted environments
     }
@@ -63,6 +66,13 @@ export default function App() {
   function handleOpenDemo(demo: BusinessDemo, panel: ModalPanelView = 'web') {
     setModalInitialPanel(panel);
     setActiveDemo(demo);
+  }
+
+  function handleOpenDemoById(demoId: number, panel: ModalPanelView = 'web') {
+    const found = BUSINESS_DEMOS.find((d) => d.id === demoId) ?? BUSINESS_DEMOS[0];
+    if (found) {
+      handleOpenDemo(found, panel);
+    }
   }
 
   function handleOpenWhatsappDemo() {
@@ -100,6 +110,7 @@ export default function App() {
           onChangeTheme={setTheme}
           onPrimaryAction={scrollToContact}
           onOpenWhatsappDemo={handleOpenWhatsappDemo}
+          onOpenPitchGuide={() => setPitchGuideOpen(true)}
         />
 
         <Studio3DShowcase
@@ -121,6 +132,13 @@ export default function App() {
         <DemoShowcase
           language={language}
           onSelectDemo={(demo) => handleOpenDemo(demo, 'web')}
+        />
+
+        <AboutAndWorkSection
+          language={language}
+          onOpenPitchGuide={() => setPitchGuideOpen(true)}
+          onOpenDemoById={(id) => handleOpenDemoById(id, 'web')}
+          onRequestConsultation={scrollToContact}
         />
 
         <ProofAndPricing language={language} onSelectPlan={handleSelectPlan} />
@@ -148,6 +166,13 @@ export default function App() {
         language={language}
         onClose={() => setActiveDemo(null)}
         onRequestSolution={handleRequestSolution}
+      />
+
+      <PitchGuideModal
+        open={pitchGuideOpen}
+        language={language}
+        onClose={() => setPitchGuideOpen(false)}
+        onOpenDemoById={(id) => handleOpenDemoById(id, 'web')}
       />
     </div>
   );
