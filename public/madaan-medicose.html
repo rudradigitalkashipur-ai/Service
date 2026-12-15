@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064c36">
+  <title>Madaan Medicose | Trusted Healthcare & 3D Pharmacy Demo</title>
+  <meta name="description" content="Madaan Medicose pharmacy website and WhatsApp automation portfolio demo in Kashipur.">
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              850: '#087b52',
+              950: '#064c36',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js for 3D Interactive Medical Showcase -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 80% 20%, #15966b 0%, #064c36 65%, #043324 100%);
+    }
+    #hero-3d-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #hero-3d-container canvas:active {
+      cursor: grabbing;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Custom Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+      <div class="flex items-center gap-3 text-rose-600 mb-3">
+        <span class="text-2xl">⚠️</span>
+        <h3 class="font-display font-bold text-lg text-slate-900" id="confirm-title">Confirm Action</h3>
+      </div>
+      <p class="text-slate-600 text-sm leading-relaxed mb-6" id="confirm-message">Are you sure?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-md transition">Yes, Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 glass-nav border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="./" class="text-xs font-bold text-emerald-800 hover:underline">← Studio</a>
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-emerald-850 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
+            💊
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-lg sm:text-xl text-emerald-950 tracking-tight block leading-none" id="header-logo-name">Madaan Medicose</span>
+            <small class="text-[11px] font-medium text-emerald-700 tracking-wide">Kashipur Pharmacy Demo</small>
+          </div>
+        </a>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-5">
+        <a href="#catalogue" class="hidden md:inline-block text-sm font-semibold text-slate-700 hover:text-emerald-850 transition">Catalogue</a>
+        <a href="#prescription" class="hidden md:inline-block text-sm font-semibold text-slate-700 hover:text-emerald-850 transition">Prescription</a>
+        <a href="#delivery" class="hidden md:inline-block text-sm font-semibold text-slate-700 hover:text-emerald-850 transition">Delivery</a>
+        <a href="#profile" class="hidden md:inline-block text-sm font-semibold text-slate-700 hover:text-emerald-850 transition">Store</a>
+        <button onclick="showCart()" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-sm shadow-md shadow-emerald-900/20 transition active:scale-95">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Enquiry</span>
+          <span id="cartCount" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section with Interactive 3D Showcase -->
+  <section class="hero-gradient text-white relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-teal-300/10 blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-emerald-200 font-bold tracking-widest text-[11px] uppercase mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          TRUSTED PHARMACY PORTAL
+        </div>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.15] tracking-tight text-white mb-4">
+          आपकी सेहत का <span class="text-amber-300">भरोसेमंद</span> साथी
+        </h1>
+        <p class="text-emerald-50/90 text-base sm:text-lg leading-relaxed max-w-xl mb-7">
+          Medicines और healthcare products की जानकारी पाएं। अपनी जरूरत के लिए सीधे WhatsApp पर enquiry भेजें और तुरंत उपलब्धता की पुष्टि करें।
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="go('catalogue')" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5 active:scale-95">
+            Explore Catalogue →
+          </button>
+          <button onclick="go('prescription')" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5 active:scale-95">
+            📷 Prescription Enquiry
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-3 shadow-2xl relative">
+          <div id="hero-3d-container" class="w-full h-[270px] sm:h-[320px] rounded-2xl overflow-hidden relative bg-gradient-to-b from-emerald-900/40 to-emerald-950/80"></div>
+          <div class="mt-2.5 flex items-center justify-between px-2 text-xs text-emerald-100/80">
+            <span class="flex items-center gap-1.5 font-medium">
+              <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+              Interactive 3D Care Capsule
+            </span>
+            <span class="text-[11px] bg-black/25 px-2.5 py-1 rounded-full">Drag to rotate 360°</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Quick Features Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-display font-bold text-2xl text-emerald-950">हमारी सुविधाएँ</h2>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Fast & Reliable</span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div onclick="go('catalogue')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition text-center group">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center group-hover:scale-110 transition">💊</div>
+          <b class="block mt-3 text-slate-900 text-sm sm:text-base">Product Catalogue</b>
+          <small class="text-slate-500 text-xs mt-1 block">Products की जानकारी</small>
+        </div>
+        <div onclick="go('prescription')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition text-center group">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-2xl flex items-center justify-center group-hover:scale-110 transition">📷</div>
+          <b class="block mt-3 text-slate-900 text-sm sm:text-base">Prescription Enquiry</b>
+          <small class="text-slate-500 text-xs mt-1 block">पर्ची की फोटो चुनें</small>
+        </div>
+        <div onclick="go('delivery')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition text-center group">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-50 text-2xl flex items-center justify-center group-hover:scale-110 transition">🛵</div>
+          <b class="block mt-3 text-slate-900 text-sm sm:text-base">Delivery Enquiry</b>
+          <small class="text-slate-500 text-xs mt-1 block">डिलीवरी की जानकारी</small>
+        </div>
+        <div onclick="contactWhatsApp()" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition text-center group">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-green-50 text-2xl flex items-center justify-center group-hover:scale-110 transition">💬</div>
+          <b class="block mt-3 text-slate-900 text-sm sm:text-base">WhatsApp Support</b>
+          <small class="text-slate-500 text-xs mt-1 block">सीधे संपर्क करें</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGUE SECTION -->
+    <section id="catalogue" class="scroll-mt-24">
+      <div class="mb-5">
+        <h2 class="font-display font-bold text-2xl text-emerald-950">💊 Medicine & Healthcare Catalogue</h2>
+        <p class="text-slate-500 text-sm mt-1">नीचे दिए गए उत्पाद Portfolio Demo के लिए उदाहरण हैं। वास्तविक उपलब्धता और कीमत दुकान से confirm करें।</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-6 space-y-3">
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input id="search" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition" placeholder="Product का नाम या category खोजें..." oninput="renderProducts()">
+        </div>
+        <div id="filters" class="flex gap-2 overflow-x-auto no-scrollbar pt-1"></div>
+      </div>
+
+      <div id="products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- CART & PRESCRIPTION TWO-COLUMN GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section id="cartSection" class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 flex flex-col justify-between scroll-mt-24">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+            <h2 class="font-display font-bold text-xl text-emerald-950 flex items-center gap-2">
+              <span>🛒</span> Your Enquiry Cart
+            </h2>
+            <button onclick="clearCart()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 px-3 py-1.5 rounded-lg transition">Clear All</button>
+          </div>
+          <div id="cartItems" class="divide-y divide-slate-100 max-h-64 overflow-y-auto pr-1 text-sm">
+            आपका cart खाली है।
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 space-y-4">
+          <div class="flex items-center justify-between bg-emerald-50/80 px-4 py-3 rounded-xl">
+            <span class="text-sm font-semibold text-emerald-900">Estimated Demo Total</span>
+            <span id="cartTotal" class="font-display font-extrabold text-lg text-emerald-850">₹0</span>
+          </div>
+
+          <div class="space-y-3">
+            <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm" id="buyerName" placeholder="आपका नाम (Your Name)">
+            <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm" id="buyerPhone" type="tel" placeholder="मोबाइल नंबर (Mobile Number)">
+            <button onclick="sendOrder()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-sm shadow-md shadow-emerald-900/15 transition active:scale-[0.99]">
+              💬 WhatsApp पर Order Enquiry भेजें
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="prescription" class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 mb-4">
+          <h2 class="font-display font-bold text-xl text-emerald-950 flex items-center gap-2">
+            <span>📷</span> Prescription Enquiry
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-1">Prescription की फोटो चुनें और enquiry सीधे WhatsApp पर भेजें।</p>
+        </div>
+
+        <div class="space-y-3.5">
+          <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm" id="presName" placeholder="आपका नाम">
+          <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm" id="presPhone" type="tel" placeholder="मोबाइल नंबर">
+
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-dashed border-emerald-300">
+            <label class="block text-xs font-bold text-emerald-900 mb-2">Prescription Photo (Demo Preview)</label>
+            <input type="file" id="presFile" accept="image/*" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-900 hover:file:bg-emerald-200 cursor-pointer w-full">
+            <img id="presPreview" class="hidden mt-3 max-h-36 rounded-xl border border-slate-200 shadow-sm object-contain" alt="Selected prescription preview">
+          </div>
+
+          <textarea class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm min-h-[80px]" id="presNote" placeholder="अन्य enquiry details (जैसे दवा का नाम या मात्रा)"></textarea>
+
+          <button onclick="sendPrescription()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-sm shadow-md shadow-emerald-900/15 transition active:scale-[0.99]">
+            Send Prescription Enquiry
+          </button>
+        </div>
+
+        <div class="mt-4 bg-amber-50 border border-amber-200/70 text-amber-900 p-3.5 rounded-xl text-xs leading-relaxed">
+          <strong>नोट:</strong> फोटो इस Demo में सर्वर पर upload नहीं होती। WhatsApp खुलने पर ग्राहक को फोटो अलग से attach करनी होगी।
+        </div>
+      </section>
+    </div>
+
+    <!-- DELIVERY & REFILL GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section id="delivery" class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 scroll-mt-24">
+        <div class="border-b border-slate-100 pb-4 mb-4">
+          <h2 class="font-display font-bold text-xl text-emerald-950 flex items-center gap-2">
+            <span>🛵</span> Home Delivery Enquiry
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm mt-1">अपने क्षेत्र में होम डिलीवरी की उपलब्धता जांचें।</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="delName" placeholder="आपका नाम">
+            <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="delPhone" type="tel" placeholder="मोबाइल नंबर">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="delPin" placeholder="Pincode (उदा. 244713)">
+            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm bg-white" id="delTime">
+              <option value="">Preferred time (optional)</option>
+              <option>Morning (9 AM - 12 PM)</option>
+              <option>Afternoon (12 PM - 5 PM)</option>
+              <option>Evening (5 PM - 9 PM)</option>
+            </select>
+          </div>
+          <textarea class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm min-h-[80px]" id="delAddress" placeholder="पूरा पता (House no, Street, Landmark)"></textarea>
+          <button onclick="sendDelivery()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+            Check Delivery / WhatsApp Enquiry
+          </button>
+        </div>
+      </section>
+
+      <section id="refill" class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-100 flex flex-col justify-between scroll-mt-24">
+        <div>
+          <div class="border-b border-slate-100 pb-4 mb-4">
+            <h2 class="font-display font-bold text-xl text-emerald-950 flex items-center gap-2">
+              <span>🔁</span> Monthly Refill Reminder
+            </h2>
+            <p class="text-slate-500 text-xs sm:text-sm mt-1">अपनी नियमित दवाइयों की खरीदारी के लिए reminder request भेजें।</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="refName" placeholder="आपका नाम">
+              <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="refPhone" type="tel" placeholder="मोबाइल नंबर">
+            </div>
+            <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="refProduct" placeholder="Product या Medicine का नाम">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Next Refill Date</label>
+              <input class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 outline-none text-sm" id="refDate" type="date">
+            </div>
+            <button onclick="sendRefill()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-sm shadow-md transition active:scale-[0.99]">
+              Submit Refill Request
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-emerald-50 border border-emerald-200/70 text-emerald-900 p-3.5 rounded-xl text-xs leading-relaxed">
+          Demo में request ब्राउज़र में सेव होगी और WhatsApp enquiry भी खुलेगी।
+        </div>
+      </section>
+    </div>
+
+    <!-- STORE PROFILE & GOOGLE MAPS -->
+    <section id="profile" class="scroll-mt-24 space-y-6">
+      <h2 class="font-display font-bold text-2xl text-emerald-950">📍 Store Profile & Google Maps</h2>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100">
+        <div class="hero-gradient text-white p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center text-3xl border border-white/20">
+              💊
+            </div>
+            <div>
+              <h3 id="profileName" class="font-display font-extrabold text-2xl">Madaan Medicose</h3>
+              <p class="text-emerald-100 text-sm">Your Trusted Healthcare Partner</p>
+            </div>
+          </div>
+          <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-emerald-100 text-xs font-bold">
+            Portfolio Business Profile Demo
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <div class="text-xs font-bold text-emerald-850 uppercase tracking-wider mb-1">📍 Address</div>
+            <div id="profileAddress" class="text-sm font-medium text-slate-700">Kashipur, Uttarakhand (Demo)</div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <div class="text-xs font-bold text-emerald-850 uppercase tracking-wider mb-1">📞 Phone</div>
+            <div id="profilePhone" class="text-sm font-medium text-slate-700">Demo number</div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <div class="text-xs font-bold text-emerald-850 uppercase tracking-wider mb-1">🕒 Hours</div>
+            <div id="profileHours" class="text-sm font-medium text-slate-700">Confirm with store</div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <div class="text-xs font-bold text-emerald-850 uppercase tracking-wider mb-1">⭐ Reviews</div>
+            <div class="text-sm font-medium text-slate-500">Google listing connected</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a id="mapLink" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-sm shadow-sm transition">
+            📍 Get Directions
+          </a>
+          <a id="callLink" class="px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-sm transition">
+            📞 Call Store
+          </a>
+          <button onclick="contactWhatsApp()" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-sm transition">
+            💬 WhatsApp Chat
+          </button>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="font-display font-bold text-base text-slate-900 mb-3">Store Location Map</h4>
+          <iframe id="mapFrame" class="w-full h-72 rounded-2xl border border-slate-200" loading="lazy" title="Madaan Medicose demo map"
+            src="https://maps.google.com/maps?q=Madaan%20Medicose%20Kashipur%20Uttarakhand&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-950 text-white py-12 px-4 text-center mt-12">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 text-2xl font-display font-extrabold">
+        <span>💊</span> <span id="footer-logo-name">Madaan Medicose</span>
+      </div>
+      <p class="text-emerald-200 text-sm">Your Trusted Healthcare Partner</p>
+      <div class="pt-2">
+        <button onclick="contactWhatsApp()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+          💬 Chat on WhatsApp
+        </button>
+      </div>
+      <div class="pt-6 border-t border-emerald-900 text-xs text-emerald-300/80 space-y-1">
+        <p>Website & Automation Demo by Shivay Growth Studio</p>
+        <p>Demo content only. Confirm all store details before publishing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        warning: "bg-amber-500 text-slate-950 border-amber-400",
+        error: "bg-rose-600 text-white border-rose-500",
+        info: "bg-slate-900 text-white border-slate-700"
+      };
+      const icons = { success: "✅", warning: "⚠️", error: "❌", info: "ℹ️" };
+
+      toast.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-2xl shadow-xl border text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span class="text-base">${icons[type] || icons.info}</span><div class="flex-1 leading-snug">${safe(message)}</div>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    const DEFAULT_WA = "919259638078";
+    const DEFAULT_PHONE = "9259638078";
+    const $ = id => document.getElementById(id);
+
+    let settings = JSON.parse(localStorage.getItem("madaanSettings") || "null") || {
+      name: "Madaan Medicose",
+      address: "Kashipur, Uttarakhand",
+      phone: DEFAULT_PHONE,
+      wa: DEFAULT_WA,
+      hours: "Mon-Sat: 9 AM - 9 PM"
+    };
+
+    let products = JSON.parse(localStorage.getItem("madaanProducts") || "null") || [
+      { id: 1, name: "Digital Thermometer", price: 120, category: "Healthcare", icon: "🌡️" },
+      { id: 2, name: "Hand Sanitizer (500ml)", price: 60, category: "General", icon: "🧴" },
+      { id: 3, name: "Multivitamin Supplement", price: 199, category: "Wellness", icon: "💊" },
+      { id: 4, name: "Baby Care Essentials Kit", price: 249, category: "Baby Care", icon: "🍼" },
+      { id: 5, name: "Digital BP Monitor", price: 999, category: "Healthcare", icon: "🩺" },
+      { id: 6, name: "Complete First Aid Kit", price: 299, category: "General", icon: "🧰" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("madaanCart") || "[]");
+    let selectedCategory = "All";
+
+    function save(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function go(id) {
+      const el = $(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function wa(message) {
+      let number = (settings.wa || DEFAULT_WA).replace(/\D/g, "");
+      let url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener");
+    }
+
+    function contactWhatsApp() {
+      wa("Hello Madaan Medicose, please share store details and product availability.");
+    }
+
+    function renderProducts() {
+      let q = $("search").value.toLowerCase();
+      let categories = ["All", ...new Set(products.map(p => p.category))];
+
+      $("filters").innerHTML = categories.map(c => {
+        const active = c === selectedCategory;
+        return `<button onclick="selectedCategory='${c}';renderProducts()" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+          active
+            ? "bg-emerald-850 text-white shadow-sm"
+            : "bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900"
+        }">${safe(c)}</button>`;
+      }).join("");
+
+      let list = products.filter(p =>
+        (selectedCategory === "All" || p.category === selectedCategory) &&
+        (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+
+      $("products").innerHTML = list.length ? list.map(p => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-2xl flex items-center justify-center group-hover:scale-110 transition">
+                ${p.icon || "💊"}
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                ${safe(p.category)}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900 mt-4">${safe(p.name)}</h3>
+            <p class="text-xs text-slate-500 mt-1">Demo Catalogue Item</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="font-display font-extrabold text-lg text-emerald-850">₹${Number(p.price).toLocaleString("en-IN")}</div>
+            <button onclick="addToCart(${p.id})" class="px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-950 text-white font-bold text-xs shadow-sm transition active:scale-95">
+              + Add Enquiry
+            </button>
+          </div>
+        </div>`).join("") : `<div class="col-span-full text-center py-10 text-slate-500 bg-white rounded-2xl border border-slate-100">कोई product नहीं मिला।</div>`;
+    }
+
+    function addToCart(id) {
+      let p = products.find(x => x.id === id);
+      if (!p) return;
+      let old = cart.find(x => x.id === id);
+      if (old) old.qty++;
+      else cart.push({ ...p, qty: 1 });
+      save("madaanCart", cart);
+      renderCart();
+      showToast(`${p.name} enquiry cart में जोड़ा गया।`, "success");
+    }
+
+    function changeQty(id, n) {
+      let p = cart.find(x => x.id === id);
+      if (!p) return;
+      p.qty += n;
+      if (p.qty <= 0) cart = cart.filter(x => x.id !== id);
+      save("madaanCart", cart);
+      renderCart();
+    }
+
+    function renderCart() {
+      $("cartCount").innerText = cart.reduce((s, p) => s + p.qty, 0);
+      $("cartItems").innerHTML = cart.length ? cart.map(p => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-slate-800">${safe(p.name)}</div>
+            <div class="text-xs text-slate-500">₹${p.price} × ${p.qty} = ₹${p.price * p.qty}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeQty(${p.id},-1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 transition">−</button>
+            <span class="w-6 text-center font-bold text-xs">${p.qty}</span>
+            <button onclick="changeQty(${p.id},1)" class="w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 font-bold text-emerald-900 transition">+</button>
+          </div>
+        </div>`).join("") : `<p class="py-6 text-center text-slate-400">आपका cart खाली है।</p>`;
+
+      $("cartTotal").innerText = "₹" + cart.reduce((s, p) => s + p.price * p.qty, 0).toLocaleString("en-IN");
+    }
+
+    function showCart() {
+      go("cartSection");
+    }
+
+    function clearCart() {
+      if (!cart.length) return;
+      cart = [];
+      save("madaanCart", cart);
+      renderCart();
+      showToast("Cart खाली कर दिया गया है।", "info");
+    }
+
+    function sendOrder() {
+      if (!cart.length) return showToast("पहले catalogue से कम से कम एक product चुनें।", "warning");
+      let name = $("buyerName").value.trim(), phone = $("buyerPhone").value.trim();
+      if (!name || !phone) return showToast("कृपया अपना नाम और मोबाइल नंबर भरें।", "warning");
+
+      let detail = cart.map(p => p.name + " x " + p.qty).join(", ");
+      let total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+      let msg = `${settings.name} Order Enquiry\nName: ${name}\nPhone: ${phone}\nProducts:\n${detail}\nEstimated total: ₹${total}\nPlease confirm availability.`;
+
+      showToast("Order enquiry WhatsApp पर भेजी जा रही है...", "success");
+      wa(msg);
+    }
+
+    function sendPrescription() {
+      let name = $("presName").value.trim(), phone = $("presPhone").value.trim();
+      if (!name || !phone) return showToast("कृपया नाम और मोबाइल नंबर भरें।", "warning");
+
+      let file = $("presFile").files[0];
+      let note = $("presNote").value.trim();
+      showToast("Prescription enquiry तैयार है। WhatsApp खुल रहा है...", "success");
+      wa(`Prescription Enquiry\nName: ${name}\nPhone: ${phone}\nDetails: ${note || "N/A"}\nI will attach my prescription image separately.`);
+    }
+
+    function sendDelivery() {
+      let name = $("delName").value.trim(), phone = $("delPhone").value.trim();
+      let pin = $("delPin").value.trim(), address = $("delAddress").value.trim();
+      let time = $("delTime").value;
+      if (!name || !phone || !address) return showToast("कृपया नाम, मोबाइल नंबर और पूरा पता भरें।", "warning");
+
+      showToast("Delivery enquiry WhatsApp पर भेजी जा रही है...", "success");
+      wa(`Home Delivery Enquiry\nName: ${name}\nPhone: ${phone}\nPincode: ${pin}\nAddress: ${address}\nPreferred time: ${time || "Anytime"}\nPlease confirm delivery availability.`);
+    }
+
+    function sendRefill() {
+      let name = $("refName").value.trim(), phone = $("refPhone").value.trim();
+      let product = $("refProduct").value.trim(), date = $("refDate").value;
+      if (!name || !phone || !product) return showToast("कृपया नाम, मोबाइल नंबर और product का नाम भरें।", "warning");
+
+      showToast("Refill request तैयार है...", "success");
+      wa(`Monthly Refill Request\nName: ${name}\nPhone: ${phone}\nProduct: ${product}\nRequested reminder date: ${date || "Not specified"}`);
+    }
+
+    $("presFile").addEventListener("change", e => {
+      let file = e.target.files[0];
+      if (!file) return;
+      let url = URL.createObjectURL(file);
+      $("presPreview").src = url;
+      $("presPreview").classList.remove("hidden");
+    });
+
+    function renderProfile() {
+      $("header-logo-name").textContent = settings.name;
+      $("footer-logo-name").textContent = settings.name;
+      $("profileName").textContent = settings.name;
+      $("profileAddress").textContent = settings.address;
+      $("profilePhone").textContent = settings.phone;
+      $("profileHours").textContent = settings.hours;
+
+      let query = encodeURIComponent(settings.name + " " + settings.address);
+      $("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + query;
+      $("mapFrame").src = "https://maps.google.com/maps?q=" + query + "&output=embed";
+      $("callLink").href = "tel:" + String(settings.phone || "").replace(/[^\d+]/g, "");
+    }
+
+    function safe(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function init3DShowcase() {
+      const container = document.getElementById("hero-3d-container");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.3, 6.2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(ambientLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.2);
+      dirLight1.position.set(5, 8, 6);
+      scene.add(dirLight1);
+
+      const mainGroup = new THREE.Group();
+      scene.add(mainGroup);
+
+      const capsuleGroup = new THREE.Group();
+      const radius = 0.65;
+      const halfLen = 0.85;
+
+      const emeraldMat = new THREE.MeshPhysicalMaterial({
+        color: 0x10b981,
+        metalness: 0.1,
+        roughness: 0.2,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1
+      });
+
+      const whiteMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf8fafc,
+        metalness: 0.05,
+        roughness: 0.2,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1
+      });
+
+      const topCyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, halfLen, 32), emeraldMat);
+      topCyl.position.y = halfLen / 2;
+      const topSphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), emeraldMat);
+      topSphere.position.y = halfLen;
+
+      const botCyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, halfLen, 32), whiteMat);
+      botCyl.position.y = -halfLen / 2;
+      const botSphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), whiteMat);
+      botSphere.position.y = -halfLen;
+
+      const ringGeo = new THREE.TorusGeometry(radius + 0.015, 0.03, 16, 48);
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 });
+      const seamRing = new THREE.Mesh(ringGeo, goldMat);
+      seamRing.rotation.x = Math.PI / 2;
+
+      capsuleGroup.add(topCyl, topSphere, botCyl, botSphere, seamRing);
+      capsuleGroup.rotation.z = Math.PI / 5;
+      mainGroup.add(capsuleGroup);
+
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+      let targetRotX = 0;
+      let targetRotY = 0;
+
+      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        targetRotY += (x - prevX) * 0.01;
+        targetRotX += (y - prevY) * 0.01;
+        prevX = x; prevY = y;
+      };
+      const onUp = () => { isDragging = false; };
+
+      const dom = renderer.domElement;
+      dom.addEventListener("mousedown", e => onDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onUp);
+
+      window.addEventListener("resize", () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      let clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        capsuleGroup.position.y = Math.sin(t * 2) * 0.14;
+        if (!isDragging) targetRotY += 0.008;
+        mainGroup.rotation.y += (targetRotY - mainGroup.rotation.y) * 0.08;
+        mainGroup.rotation.x += (targetRotX - mainGroup.rotation.x) * 0.08;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    window.onload = function () {
+      renderProducts();
+      renderCart();
+      renderProfile();
+      init3DShowcase();
+    };
+  </script>
+</body>
+</html>

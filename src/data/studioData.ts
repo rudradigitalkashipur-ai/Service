@@ -207,7 +207,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     descHi: 'डिलीवरी या पिकअप विकल्प, लाइव कार्ट और किचन डेस्क पर सीधे WhatsApp बिल भेजने वाला डिजिटल मेन्यू।',
     outcome: '0% Aggregator Commission',
     outcomeHi: '0% कमीशन सीधे ऑर्डर',
-    imageSrc: STUDIO_IMAGES.food,
+    imageSrc: './assets/aistudio/Screenshot_2026-12-14-16-39-07-267_com.google.android.apps.maps-edit_1c1e46ab.jpg',
     standaloneUrl: './weekend-kitchen.html',
     whatsappGreeting:
       'Namaste! Welcome to Weekend Kitchen Kashipur. Select any dish or tiffin combo below to send your order directly to our kitchen.',
@@ -310,7 +310,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     descHi: 'पारंपरिक रेस्टोरेंट की विरासत, फैमिली डाइनिंग और बैंक्वेट टेबल बुकिंग के लिए डिज़ाइन किया गया सिस्टम।',
     outcome: '+140% Table Enquiries in 90 Days',
     outcomeHi: '90 दिनों में +140% टेबल बुकिंग',
-    imageSrc: STUDIO_IMAGES.food,
+    imageSrc: './assets/aistudio/Screenshot_2026-12-14-16-39-07-267_com.google.android.apps.maps-edit_1c1e46ab.jpg',
     standaloneUrl: './shivay-since-1964.html',
     whatsappGreeting:
       'Welcome to Shivay Since 1964. Would you like to reserve a family dining table or request our banquet menu?',
@@ -365,7 +365,7 @@ export const BUSINESS_DEMOS: BusinessDemo[] = [
     descHi: 'ग्राहक 250g/500g/1kg पैक और मासिक राशन कॉम्बो चुनकर सीधे दुकान के WhatsApp पर ऑर्डर भेज सकते हैं।',
     outcome: '3x Faster Repeat Neighbourhood Orders',
     outcomeHi: '3 गुना तेज़ रिपीट कस्टमर ऑर्डर',
-    imageSrc: STUDIO_IMAGES.food,
+    imageSrc: './assets/aistudio/Screenshot_2026-12-14-16-39-07-267_com.google.android.apps.maps-edit_1c1e46ab.jpg',
     standaloneUrl: './prakash-mart.html',
     whatsappGreeting:
       'Namaste from Prakash Mart! Pick your monthly ration pack or fresh daily stock for same-day local delivery.',
