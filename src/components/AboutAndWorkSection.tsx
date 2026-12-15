@@ -160,6 +160,23 @@ export function AboutAndWorkSection({
                   : 'Shivay Growth Studio goes beyond likes and views — our focus is direct customers, 0% commission ordering portals, and measurable monthly revenue growth.'}
               </p>
 
+              {/* Founder & Lead Strategist Card */}
+              <div className="mt-5 rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-[#111726]">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1D4ED8] text-white font-bold text-base shadow-md">
+                    AV
+                  </div>
+                  <div>
+                    <h4 className="font-display text-sm font-bold text-neutral-950 dark:text-white">
+                      Anuj Vishnoi
+                    </h4>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      {language === 'hi' ? 'संस्थापक एवं मुख्य विकास रणनीतिकार' : 'Founder & Lead Growth Strategist'} · Kashipur Desk
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               <ul className="mt-6 divide-y divide-neutral-200 border-t border-b border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
                 {ABOUT_COMMITMENTS.map((item) => (
                   <li

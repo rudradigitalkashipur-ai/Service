@@ -1,6 +1,6 @@
 export type Language = 'en' | 'hi';
 export type ThemeMode = 'light' | 'dark';
-export type DemoCategory = 'food' | 'fashion' | 'education' | 'automation' | 'healthcare';
+export type DemoCategory = 'food' | 'fashion' | 'education' | 'automation' | 'healthcare' | 'realestate' | 'gym' | 'salon' | 'mobile' | 'agencies';
 
 export const WHATSAPP_NUMBER = '919259638078';
 export const WHATSAPP_BUSINESS = '919259638078';
@@ -184,9 +184,14 @@ export interface BusinessDemo {
 
 export const CATEGORY_FILTERS: { id: 'all' | DemoCategory; en: string; hi: string }[] = [
   { id: 'all', en: 'All Industries', hi: 'सभी इंडस्ट्रीज' },
+  { id: 'gym', en: 'Gym', hi: 'जिम (Gym)' },
+  { id: 'salon', en: 'Salon', hi: 'सैलून (Salon)' },
+  { id: 'realestate', en: 'Real Estate', hi: 'रियल एस्टेट (Real Estate)' },
+  { id: 'education', en: 'School', hi: 'स्कूल व कोचिंग (School)' },
+  { id: 'mobile', en: 'Mobile', hi: 'मोबाइल स्टोर (Mobile)' },
+  { id: 'agencies', en: 'Agencies', hi: 'एजेंसियाँ (Agencies)' },
   { id: 'food', en: 'Food & Grocery', hi: 'फ़ूड व किराना' },
   { id: 'fashion', en: 'Fashion & Saree', hi: 'फ़ैशन व साड़ी' },
-  { id: 'education', en: 'Coaching & IAS', hi: 'कोचिंग व शिक्षा' },
   { id: 'automation', en: 'WhatsApp CRM', hi: 'WhatsApp CRM' },
   { id: 'healthcare', en: 'Clinics', hi: 'क्लिनिक व स्वास्थ्य' },
 ];
@@ -1771,4 +1776,31 @@ export const STUDIO_FAQS: FaqItem[] = [
     aHi: 'जी हाँ। हमारा ऑफिस शुगर फ़ैक्टरी रोड, काशीपुर में है और हम रुद्रपुर, हल्द्वानी, रामनगर, जसपुर, बाज़पुर सहित पूरे भारत के बिज़नेस के लिए काम करते हैं।',
   },
 ];
+
+export const industryCategories = [
+  "Gym", "Salon", "Real Estate", "School", "Mobile", "Agencies"
+];
+
+export const liveDemos = {
+  "Food & Grocery": [
+    { name: "Weekend Kitchen", image: "/images/weekend-kitchen.jpg", status: "update-image", link: "./foodcosta.html" },
+    { name: "Shivay 1964", image: "/images/shivay-1964.jpg", status: "update-image", link: "./shivay-since-1964.html" },
+    { name: "Prakash Mart", image: "/images/prakash-mart.jpg", status: "update-image", link: "./prakash-mart.html" },
+    { name: "Veggie Hub", image: "/images/veggie-hub.jpg", status: "update-image", link: "./kashipur-vegetable-hub.html" },
+    { name: "Kashipur Vegetable Hub", image: "/images/kashipur-veg.jpg", status: "update-image", link: "./kashipur-vegetable-hub.html" },
+    { name: "Tiwari Ji Tiffin", image: "/images/tiwari-tiffin.jpg", status: "ok", link: "./tiwari-ji-tiffin.html" },
+    { name: "XYZ Basket Shopping", image: "/images/xyz-basket.jpg", status: "ok", link: "./xyz-basket.html" }
+  ],
+  "Fitness & Wellness": [
+    { name: "Local Gym & Studio", image: "/images/gym-missing.jpg", status: "add-image", link: "./smilecare-dental.html" },
+    { name: "Product & Kirana Brand", image: "/images/kirana-brand.jpg", status: "update-image", link: "./prakash-mart.html" }
+  ],
+  "Real Estate": [
+    { name: "Property & Plot Listings", image: "/images/real-estate-missing.jpg", status: "add-image", link: "./property-listing.html" }
+  ],
+  "All Industry Dummy": [
+    { name: "Dummy Working Website Demo", link: "./foodcosta.html", status: "working-demo" }
+  ]
+};
+
 
