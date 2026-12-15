@@ -6,6 +6,7 @@ import {
   CATEGORY_FILTERS,
   DemoCategory,
   Language,
+  VERCEL_ECOSYSTEM_LINKS,
 } from '../data/studioData';
 import { Tilt3D } from './Tilt3D';
 
@@ -159,8 +160,71 @@ export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
           </div>
         </div>
 
+        {/* Top Featured Banner: Vercel Cloud Production Demos */}
+        <div className="mt-8 rounded-3xl border border-blue-500/30 bg-gradient-to-br from-[#0c132c] via-[#091124] to-[#040814] p-5 sm:p-7 text-white shadow-2xl">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
+                <span className="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-400 tracking-wider uppercase">
+                  {language === 'hi' ? 'लाइव Vercel क्लाउड डिप्लॉयमेंट' : 'Live Vercel Cloud Ecosystem'}
+                </span>
+              </div>
+              <h3 className="mt-2 text-xl font-display font-extrabold tracking-tight text-white sm:text-2xl">
+                {language === 'hi' ? '⚡ 8 लाइव प्रोडक्शन डेमो (डायरेक्ट Vercel वर्किंग ऐप्स)' : '⚡ 8 Live Production Demos (Direct Vercel Working Apps)'}
+              </h3>
+            </div>
+            <p className="text-xs text-neutral-300 max-w-sm">
+              {language === 'hi'
+                ? 'बेकरी, फार्मेसी, जिम, रेस्टोरेंट, क्लॉथिंग SaaS, विजेट्स और ऑटोमेशन के तैयार लाइव वर्किंग प्रोजेक्ट्स।'
+                : 'Production-ready apps for Bakery, Medical, Gym, Dining, Apparel SaaS, Widgets & BakeFlow.'}
+            </p>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {Object.entries(VERCEL_ECOSYSTEM_LINKS).map(([key, url]) => {
+              const titles: Record<string, { icon: string; en: string; hi: string }> = {
+                yashCloth: { icon: '👗', en: 'Yash Cloth House · Saree & Suit', hi: 'यश क्लॉथ हाउस · साड़ी व सूट' },
+                bakery: { icon: '🎂', en: 'Bakery & Cake Hub', hi: 'बेकरी व केक हब' },
+                medical: { icon: '💊', en: 'Medical & Pharmacy', hi: 'मदान मेडिकोज़ फार्मेसी' },
+                gym: { icon: '🏋️', en: 'Gym & Fitness Club', hi: 'जिम व फिटनेस क्लब' },
+                restaurant: { icon: '🍽️', en: 'Restaurant & Dining', hi: 'रेस्टोरेंट व डाइनिंग' },
+                clothingSaas: { icon: '👔', en: 'Shree Vinayak · Clothing SaaS', hi: 'श्री विनायक · क्लॉथिंग SaaS' },
+                widgetDemo: { icon: '⚡', en: 'Interactive Widgets', hi: 'इंटरैक्टिव विजेट्स' },
+                bakeflow: { icon: '🥐', en: 'BakeFlow Automation', hi: 'बेकफ़्लो ऑटोमेशन' },
+              };
+              const t = titles[key] || { icon: '🌐', en: key, hi: key };
+              return (
+                <a
+                  key={key}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-blue-400 hover:bg-blue-900/30 hover:scale-[1.02]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl">{t.icon}</span>
+                    <span className="inline-flex items-center text-[10px] font-semibold text-emerald-400">
+                      ● Live Vercel
+                    </span>
+                  </div>
+                  <div className="mt-2.5">
+                    <h4 className="font-display text-xs font-bold text-white group-hover:text-blue-300">
+                      {language === 'hi' ? t.hi : t.en}
+                    </h4>
+                    <span className="mt-1 flex items-center gap-1 text-[11px] text-blue-400 font-medium">
+                      <span>{language === 'hi' ? 'लाइव ऐप खोलें' : 'Open Live App'}</span>
+                      <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Functional Segmented Filter Bar */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
           <div
             role="tablist"
             aria-label={language === 'hi' ? 'इंडस्ट्री के अनुसार फ़िल्टर करें' : 'Filter demos by industry'}
@@ -269,12 +333,29 @@ export function DemoShowcase({ language, onSelectDemo }: DemoShowcaseProps) {
                           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                         </button>
 
+                        {demo.vercelUrl && (
+                          <a
+                            href={demo.vercelUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-3d-neutral mt-2 inline-flex min-h-[40px] w-full items-center justify-between rounded-xl border border-blue-400/40 bg-blue-50/80 px-4 py-2 text-xs font-semibold text-blue-900 hover:bg-blue-100 whitespace-nowrap dark:border-blue-500/40 dark:bg-blue-950/40 dark:text-blue-200 dark:hover:bg-blue-900/50"
+                          >
+                            <span className="flex items-center gap-1.5">
+                              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                              {language === 'hi'
+                                ? '🌐 Vercel लाइव ऐप खोलें'
+                                : '🌐 Open Vercel Live App'}
+                            </span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
+
                         {demo.standaloneUrl && (
                           <a
                             href={demo.standaloneUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-3d-neutral mt-2.5 inline-flex min-h-[40px] w-full items-center justify-between rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-900 hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                            className="btn-3d-neutral mt-2 inline-flex min-h-[40px] w-full items-center justify-between rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-900 hover:bg-neutral-100 whitespace-nowrap dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
                           >
                             <span>
                               {language === 'hi'

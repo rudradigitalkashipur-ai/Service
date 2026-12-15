@@ -230,6 +230,16 @@ export function HeroSection({
 
               {/* Hero Action Buttons */}
               <div className="mt-6 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#demos"
+                  className="btn-3d-blue inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] whitespace-nowrap shrink-0 sm:w-auto shadow-md"
+                >
+                  <Globe className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {language === 'hi' ? '🚀 लाइव डेमो देखें (27+ Demos)' : '🚀 Explore Live Demos (27+)'}
+                  </span>
+                </a>
+
                 <button
                   type="button"
                   onClick={onPrimaryAction}
@@ -252,8 +262,8 @@ export function HeroSection({
                   />
                   <span>
                     {language === 'hi'
-                      ? 'लाइव वॉइस एडवाइज़र से बात करें'
-                      : 'Talk to Live Voice Advisor'}
+                      ? 'लाइव वॉइस एडवाइज़र'
+                      : 'Voice Advisor'}
                   </span>
                 </button>
               </div>
